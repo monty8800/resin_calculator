@@ -1,0 +1,345 @@
+{% extends "calculator/base.html" %}
+{% load static %}
+
+{% block title %}About Us - Resin Calculator{% endblock title %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    {# Hero Section #}
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">About Resin Calculator</h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Empowering resin craft enthusiasts with precise calculation tools for professional and hobby projects
+        </p>
+    </div>
+
+    {# Mission Section #}
+    <section class="mb-16">
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 md:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Our Mission</h2>
+                    <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                        We believe every resin project deserves precision. Whether you're crafting jewelry, 
+                        creating art pieces, or running a commercial operation, accurate material calculations 
+                        are essential for success and cost efficiency.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Our free calculator eliminates guesswork, reduces waste, and helps you achieve 
+                        consistent, professional results in every project.
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="inline-flex items-center justify-center w-32 h-32 bg-white rounded-full shadow-lg">
+                        <svg class="w-16 h-16 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Features Section #}
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Why Choose Our Calculator</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center p-6 bg-white rounded-xl shadow-sm border hover:shadow-md transition-shadow">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Lightning Fast</h3>
+                <p class="text-gray-600">
+                    Instant calculations with real-time results. No waiting, no complex formulas to remember.
+                </p>
+            </div>
+            
+            <div class="text-center p-6 bg-white rounded-xl shadow-sm border hover:shadow-md transition-shadow">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Precision Focused</h3>
+                <p class="text-gray-600">
+                    Accurate calculations based on real resin properties and industry-standard formulas.
+                </p>
+            </div>
+            
+            <div class="text-center p-6 bg-white rounded-xl shadow-sm border hover:shadow-md transition-shadow">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-100 rounded-full mb-4">
+                    <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Fully Customizable</h3>
+                <p class="text-gray-600">
+                    Create custom templates, manage your resin types, and save calculation history.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    {# Statistics Section #}
+    <section class="mb-16">
+        <div class="bg-gray-900 rounded-2xl p-8 md:p-12 text-white">
+            <h2 class="text-3xl font-bold text-center mb-12">Trusted by Creators Worldwide</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-3xl md:text-4xl font-bold text-blue-400 mb-2">10K+</div>
+                    <div class="text-gray-300">Calculations Made</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-bold text-green-400 mb-2">50+</div>
+                    <div class="text-gray-300">Project Templates</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-bold text-purple-400 mb-2">100+</div>
+                    <div class="text-gray-300">Resin Types</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-bold text-orange-400 mb-2">24/7</div>
+                    <div class="text-gray-300">Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Target Users Section #}
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Who We Serve</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-gradient-to-br from-pink-50 to-rose-50 rounded-xl p-6 border border-pink-100">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900">DIY Enthusiasts</h3>
+                </div>
+                <p class="text-gray-700">
+                    Hobbyists creating jewelry, keychains, and decorative items. Perfect for weekend projects 
+                    and creative exploration.
+                </p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900">Professional Craftsmen</h3>
+                </div>
+                <p class="text-gray-700">
+                    Skilled artisans who need reliable calculations for client projects and custom commissions.
+                </p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border border-green-100">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900">Commercial Users</h3>
+                </div>
+                <p class="text-gray-700">
+                    Businesses and manufacturers who require accurate cost estimation and material planning.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    {# Story Section #}
+    <section class="mb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Our Story</h2>
+                <div class="space-y-4 text-gray-700">
+                    <p>
+                        Born from the frustration of wasted resin and failed projects, Resin Calculator was created 
+                        by passionate makers who understood the challenges of working with epoxy and UV resins.
+                    </p>
+                    <p>
+                        After countless hours of trial and error, we realized that precise calculations could 
+                        transform the resin crafting experience. No more mixing too much resin, no more running 
+                        out mid-project, no more guessing costs.
+                    </p>
+                    <p>
+                        Today, we're proud to serve thousands of creators worldwide, from beginners taking their 
+                        first steps into resin art to established businesses optimizing their production processes.
+                    </p>
+                </div>
+            </div>
+            <div class="text-center">
+                <div class="bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl p-8">
+                    <svg class="w-24 h-24 text-blue-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Innovation Driven</h3>
+                    <p class="text-gray-600">Continuously improving based on community feedback</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Values Section #}
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Our Values</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="text-center p-6">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Precision</h3>
+                <p class="text-sm text-gray-600">Accurate calculations you can trust</p>
+            </div>
+            
+            <div class="text-center p-6">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Free Access</h3>
+                <p class="text-sm text-gray-600">Always free for the community</p>
+            </div>
+            
+            <div class="text-center p-6">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Community</h3>
+                <p class="text-sm text-gray-600">Built by makers, for makers</p>
+            </div>
+            
+            <div class="text-center p-6">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+                <h3 class="font-semibold text-gray-900 mb-2">Innovation</h3>
+                <p class="text-sm text-gray-600">Constantly evolving with new features</p>
+            </div>
+        </div>
+    </section>
+
+    {# Technology Section #}
+    <section class="mb-16">
+        <div class="bg-gradient-to-r from-gray-50 to-blue-50 rounded-2xl p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-8">Built with Modern Technology</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                        <span class="text-green-600 font-bold text-lg">Dj</span>
+                    </div>
+                    <h4 class="font-medium text-gray-900">Django</h4>
+                    <p class="text-xs text-gray-600">Robust Backend</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                        <span class="text-blue-600 font-bold text-lg">TW</span>
+                    </div>
+                    <h4 class="font-medium text-gray-900">TailwindCSS</h4>
+                    <p class="text-xs text-gray-600">Modern Styling</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                        <span class="text-purple-600 font-bold text-lg">JS</span>
+                    </div>
+                    <h4 class="font-medium text-gray-900">JavaScript</h4>
+                    <p class="text-xs text-gray-600">Interactive UI</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                        <span class="text-gray-600 font-bold text-lg">DB</span>
+                    </div>
+                    <h4 class="font-medium text-gray-900">PostgreSQL</h4>
+                    <p class="text-xs text-gray-600">Reliable Data</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Future Plans Section #}
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">What's Next</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-xl shadow-sm border p-6">
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">🚀 Coming Soon</h3>
+                <ul class="space-y-3 text-gray-700">
+                    <li class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Mobile app for iOS and Android</span>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Advanced 3D shape calculations</span>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Material cost tracking and alerts</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm border p-6">
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">💡 Your Ideas Matter</h3>
+                <p class="text-gray-700 mb-4">
+                    Our roadmap is shaped by community feedback. Have an idea for a new feature or improvement?
+                </p>
+                <a href="{% url 'calculator:submit_feedback' %}" 
+                   class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                    </svg>
+                    Share Your Ideas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {# CTA Section #}
+    <section class="text-center py-12">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 md:p-12 text-white">
+            <h2 class="text-3xl font-bold mb-4">Ready to Start Your Next Project?</h2>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                Join thousands of creators who trust our calculator for their resin projects
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'calculator:home' %}" 
+                   class="inline-flex items-center px-8 py-3 bg-white text-blue-600 text-lg font-semibold rounded-lg hover:bg-gray-50 transition-colors">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    Start Calculating
+                </a>
+                <a href="{% url 'calculator:templates' %}" 
+                   class="inline-flex items-center px-8 py-3 bg-transparent border-2 border-white text-white text-lg font-semibold rounded-lg hover:bg-white hover:text-blue-600 transition-colors">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Browse Templates
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock content %}

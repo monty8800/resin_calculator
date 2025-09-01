@@ -8,11 +8,11 @@
 
 注意事项：
 - 体积/重量/成本的计算在 `CalculationHistory.save()` 中自动完成
-- `ProjectTemplate` 提供常用体积换算属性与尺寸展示方法
 """
 
 from django.db import models
 from django.contrib.auth import get_user_model
+from django.utils.translation import gettext_lazy as _
 from django.core.validators import MinValueValidator
 from decimal import Decimal
 
@@ -115,8 +115,8 @@ class ProjectTemplate(models.Model):
 class CalculationHistory(models.Model):
     """计算历史记录模型"""
     UNIT_CHOICES = [
-        ('metric', '公制'),
-        ('imperial', '英制'),
+        ('metric', 'Metric'),
+        ('imperial', 'Imperial'),
     ]
     
     user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, 
@@ -174,3 +174,87 @@ class CalculationHistory(models.Model):
                 self.estimated_cost = weight_ounces * self.resin_type.cost_per_ounce
         
         super().save(*args, **kwargs)
+
+
+class UserFeedback(models.Model):
+    """用户反馈模型"""
+    
+    FEEDBACK_TYPE_CHOICES = [
+        ('bug', _('Bug Report')),
+        ('feature', _('Feature Request')),
+        ('improvement', _('Improvement Suggestion')),
+        ('general', _('General Feedback')),
+    ]
+    
+    PRIORITY_CHOICES = [
+        ('low', _('Low')),
+        ('medium', _('Medium')),
+        ('high', _('High')),
+        ('urgent', _('Urgent')),
+    ]
+    
+    STATUS_CHOICES = [
+        ('new', _('New')),
+        ('in_progress', _('In Progress')),
+        ('resolved', _('Resolved')),
+        ('closed', _('Closed')),
+    ]
+    
+    # 基本信息
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, 
+                            verbose_name="用户", help_text="提交反馈的用户，匿名用户可为空")
+    email = models.EmailField(verbose_name="联系邮箱", help_text="用于回复反馈")
+    subject = models.CharField(max_length=200, verbose_name="反馈主题")
+    feedback_type = models.CharField(max_length=20, choices=FEEDBACK_TYPE_CHOICES, 
+                                   default='general', verbose_name="反馈类型")
+    
+    # 反馈内容
+    description = models.TextField(verbose_name="详细描述")
+    steps_to_reproduce = models.TextField(blank=True, verbose_name="重现步骤", 
+                                        help_text="如果是Bug报告，请描述重现步骤")
+    expected_behavior = models.TextField(blank=True, verbose_name="期望行为")
+    actual_behavior = models.TextField(blank=True, verbose_name="实际行为")
+    
+    # 技术信息
+    browser_info = models.CharField(max_length=200, blank=True, verbose_name="浏览器信息")
+    device_info = models.CharField(max_length=200, blank=True, verbose_name="设备信息")
+    page_url = models.URLField(blank=True, verbose_name="页面URL")
+    ip_address = models.GenericIPAddressField(blank=True, null=True, verbose_name="IP地址")
+    user_location = models.CharField(max_length=100, blank=True, verbose_name="用户地理位置", help_text="基于IP地址解析的地理位置信息")
+    
+    # 管理信息
+    priority = models.CharField(max_length=10, choices=PRIORITY_CHOICES, 
+                              default='medium', verbose_name="优先级")
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, 
+                            default='new', verbose_name="处理状态")
+    admin_notes = models.TextField(blank=True, verbose_name="管理员备注")
+    
+    # 时间戳
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="创建时间")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="更新时间")
+    resolved_at = models.DateTimeField(null=True, blank=True, verbose_name="解决时间")
+    
+    class Meta:
+        verbose_name = "用户反馈"
+        verbose_name_plural = "用户反馈"
+        ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['status', 'priority']),
+            models.Index(fields=['feedback_type']),
+            models.Index(fields=['created_at']),
+        ]
+    
+    def __str__(self):
+        return f"{self.subject} - {self.get_feedback_type_display()}"
+    
+    @property
+    def is_anonymous(self):
+        """判断是否为匿名反馈"""
+        return self.user is None
+    
+    @property
+    def submitter_name(self):
+        """获取提交者名称"""
+        if self.user:
+            return self.user.get_full_name() or self.user.username
+        return "Anonymous User"

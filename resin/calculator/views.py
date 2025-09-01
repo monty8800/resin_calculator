@@ -19,11 +19,51 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
-from .models import ResinType, CalculationHistory, ProjectTemplate
-from .forms import CalculatorForm, ProjectTemplateForm, ResinTypeForm
+from .models import ResinType, CalculationHistory, ProjectTemplate, UserFeedback
+from .forms import CalculatorForm, ProjectTemplateForm, ResinTypeForm, UserFeedbackForm
 from django.contrib.auth import get_user_model
+import requests
 
 User = get_user_model()
+
+def get_client_ip(request):
+    """
+    获取客户端真实IP地址
+    考虑代理服务器和负载均衡器的情况
+    """
+    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+    if x_forwarded_for:
+        ip = x_forwarded_for.split(',')[0].strip()
+    else:
+        ip = request.META.get('REMOTE_ADDR')
+    return ip
+
+
+def get_location_from_ip(ip_address):
+    """
+    根据IP地址获取地理位置信息
+    使用免费的IP地理位置API服务
+    """
+    if not ip_address or ip_address in ['127.0.0.1', 'localhost']:
+        return "本地开发环境"
+    
+    try:
+        # 使用免费的ipapi.co服务获取地理位置
+        response = requests.get(f'https://ipapi.co/{ip_address}/json/', timeout=5)
+        if response.status_code == 200:
+            data = response.json()
+            city = data.get('city', '')
+            region = data.get('region', '')
+            country = data.get('country_name', '')
+            
+            # 组合地理位置信息
+            location_parts = [part for part in [city, region, country] if part]
+            return ', '.join(location_parts) if location_parts else "未知位置"
+    except Exception:
+        pass
+    
+    return "位置解析失败"
+
 
 def calculator_home(request):
     """树脂计算器主页"""
@@ -266,7 +306,7 @@ def edit_resin_type(request, resin_type_id):
     
     context = {
         'form': form,
-        'title': f'编辑树脂类型 - {resin_type.name}',
+        'title': f'Edit Resin Type - {resin_type.name}',
         'resin_type': resin_type,
     }
     
@@ -664,3 +704,120 @@ def admin_all_calculations(request):
         'total_calculations': calculations.count(),
     }
     return render(request, 'calculator/admin_calculations.html', context)
+
+
+def submit_feedback(request):
+    """提交用户反馈"""
+    if request.method == 'POST':
+        form = UserFeedbackForm(request.POST, user=request.user)
+        if form.is_valid():
+            feedback = form.save()
+            
+            # 自动收集技术信息
+            feedback.browser_info = request.META.get('HTTP_USER_AGENT', '')
+            feedback.page_url = request.META.get('HTTP_REFERER', '')
+            
+            # 收集IP地址和地理位置信息
+            client_ip = get_client_ip(request)
+            feedback.ip_address = client_ip
+            feedback.user_location = get_location_from_ip(client_ip)
+            
+            feedback.save()
+            
+            messages.success(request, '感谢您的反馈！我们会尽快处理并回复您。')
+            return redirect('calculator:home')
+    else:
+        form = UserFeedbackForm(user=request.user)
+    
+    context = {
+        'form': form,
+    }
+    return render(request, 'calculator/feedback_form.html', context)
+
+
+@staff_member_required
+def admin_feedback_list(request):
+    """管理员查看反馈列表"""
+    status_filter = request.GET.get('status', '')
+    feedback_type_filter = request.GET.get('type', '')
+    search_query = request.GET.get('search', '')
+    
+    feedbacks = UserFeedback.objects.all()
+    
+    # 状态筛选
+    if status_filter:
+        feedbacks = feedbacks.filter(status=status_filter)
+    
+    # 类型筛选
+    if feedback_type_filter:
+        feedbacks = feedbacks.filter(feedback_type=feedback_type_filter)
+    
+    # 搜索
+    if search_query:
+        feedbacks = feedbacks.filter(
+            Q(subject__icontains=search_query) |
+            Q(description__icontains=search_query) |
+            Q(email__icontains=search_query)
+        )
+    
+    # 分页
+    paginator = Paginator(feedbacks, 20)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    context = {
+        'page_obj': page_obj,
+        'search_query': search_query,
+        'status_filter': status_filter,
+        'feedback_type_filter': feedback_type_filter,
+        'status_choices': UserFeedback.STATUS_CHOICES,
+        'type_choices': UserFeedback.FEEDBACK_TYPE_CHOICES,
+        'total_feedbacks': feedbacks.count(),
+    }
+    return render(request, 'calculator/admin_feedback.html', context)
+
+
+@staff_member_required
+def admin_feedback_detail(request, feedback_id):
+    """管理员查看反馈详情并处理"""
+    feedback = get_object_or_404(UserFeedback, id=feedback_id)
+    
+    if request.method == 'POST':
+        # 更新反馈状态、优先级和管理员备注
+        feedback.status = request.POST.get('status', feedback.status)
+        feedback.priority = request.POST.get('priority', feedback.priority)
+        feedback.admin_notes = request.POST.get('admin_notes', feedback.admin_notes)
+        
+        # 如果状态改为已解决，记录解决时间
+        if feedback.status == 'resolved' and not feedback.resolved_at:
+            feedback.resolved_at = timezone.now()
+        
+        feedback.save()
+        messages.success(request, '反馈状态已更新')
+        return redirect('calculator:admin_feedback_detail', feedback_id=feedback.id)
+    
+    context = {
+        'feedback': feedback,
+        'status_choices': UserFeedback.STATUS_CHOICES,
+        'priority_choices': UserFeedback.PRIORITY_CHOICES,
+    }
+    return render(request, 'calculator/admin_feedback_detail.html', context)
+
+
+def privacy_policy(request):
+    """隐私政策页面"""
+    return render(request, 'calculator/privacy_policy.html')
+
+
+def terms_of_service(request):
+    """服务条款页面"""
+    return render(request, 'calculator/terms_of_service.html')
+
+
+def about_us(request):
+    """关于我们页面"""
+    return render(request, 'calculator/about_us.html')
+
+def user_guide(request):
+    """用户指南页面"""
+    return render(request, 'calculator/user_guide.html')

@@ -47,4 +47,15 @@ urlpatterns = [
     
     # 删除计算记录
     path('calculation/<int:calculation_id>/delete/', views.delete_calculation, name='delete_calculation'),
+    
+    # 用户反馈功能
+    path('feedback/', views.submit_feedback, name='submit_feedback'),
+    path('admin/feedback/', views.admin_feedback_list, name='admin_feedback_list'),
+    path('admin/feedback/<int:feedback_id>/', views.admin_feedback_detail, name='admin_feedback_detail'),
+    
+    # 法律页面
+    path('privacy-policy/', views.privacy_policy, name='privacy_policy'),
+    path('terms-of-service/', views.terms_of_service, name='terms_of_service'),
+    path('about-us/', views.about_us, name='about_us'),
+    path('user-guide/', views.user_guide, name='user_guide'),
 ]

@@ -10,14 +10,16 @@
 """
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 from decimal import Decimal
-from .models import ResinType, ProjectTemplate, CalculationHistory
+from .models import CalculationHistory, ProjectTemplate, ResinType, UserFeedback
 
 
 class CalculatorForm(forms.Form):
     """树脂计算器表单"""
     UNIT_CHOICES = [
-        ('metric', 'cm'),
+        ('metric', _('cm')),
+        ('imperial', _('inches')),
         ('imperial', 'inches'),
     ]
     
@@ -201,3 +203,68 @@ class ProjectTemplateForm(forms.ModelForm):
                 'placeholder': 'Template description (optional)'
             }),
         }
+
+
+class UserFeedbackForm(forms.ModelForm):
+    """用户反馈表单"""
+    
+    class Meta:
+        model = UserFeedback
+        fields = ['email', 'subject', 'feedback_type', 'description', 
+                 'steps_to_reproduce', 'expected_behavior', 'actual_behavior']
+        
+        widgets = {
+            'email': forms.EmailInput(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'placeholder': 'your.email@example.com'
+            }),
+            'subject': forms.TextInput(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'placeholder': 'Brief description of your feedback'
+            }),
+            'feedback_type': forms.Select(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'
+            }),
+            'description': forms.Textarea(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'rows': 4,
+                'placeholder': 'Please provide detailed information about your feedback...'
+            }),
+            'steps_to_reproduce': forms.Textarea(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'rows': 3,
+                'placeholder': 'Step 1: ...\nStep 2: ...\nStep 3: ...'
+            }),
+            'expected_behavior': forms.Textarea(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'rows': 2,
+                'placeholder': 'What did you expect to happen?'
+            }),
+            'actual_behavior': forms.Textarea(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'rows': 2,
+                'placeholder': 'What actually happened?'
+            }),
+        }
+    
+    def __init__(self, *args, **kwargs):
+        self.user = kwargs.pop('user', None)
+        super().__init__(*args, **kwargs)
+        
+        # 如果用户已登录，预填邮箱并设为只读
+        if self.user and self.user.is_authenticated:
+            self.fields['email'].initial = self.user.email
+            if self.user.email:
+                self.fields['email'].widget.attrs['readonly'] = True
+                self.fields['email'].help_text = "Using your account email"
+    
+    def save(self, commit=True):
+        feedback = super().save(commit=False)
+        
+        # 设置用户关联
+        if self.user and self.user.is_authenticated:
+            feedback.user = self.user
+        
+        if commit:
+            feedback.save()
+        return feedback

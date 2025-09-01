@@ -1,0 +1,199 @@
+{% extends "calculator/base.html" %}
+{% load static %}
+
+{% block title %}Feedback Detail - {{ feedback.subject }} - Admin{% endblock title %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <header class="mb-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Feedback Detail</h1>
+                <p class="text-gray-600 mt-1">Review and manage feedback: {{ feedback.subject }}</p>
+            </div>
+            <a href="{% url 'calculator:admin_feedback_list' %}" 
+               class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 border border-gray-300 rounded-md hover:bg-gray-200">
+                ← Back to List
+            </a>
+        </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {# 反馈详情 #}
+        <div class="lg:col-span-2 space-y-6">
+            {# 基本信息 #}
+            <div class="bg-white rounded-lg shadow-sm border p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Feedback Information</h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Subject</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ feedback.subject }}</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Type</label>
+                        <span class="mt-1 inline-flex px-2 py-1 text-xs font-semibold rounded-full 
+                            {% if feedback.feedback_type == 'bug' %}bg-red-100 text-red-800
+                            {% elif feedback.feedback_type == 'feature' %}bg-green-100 text-green-800
+                            {% elif feedback.feedback_type == 'improvement' %}bg-blue-100 text-blue-800
+                            {% else %}bg-gray-100 text-gray-800{% endif %}">
+                            {{ feedback.get_feedback_type_display }}
+                        </span>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Description</label>
+                        <div class="mt-1 text-sm text-gray-900 whitespace-pre-wrap">{{ feedback.description }}</div>
+                    </div>
+                    
+                    {% if feedback.steps_to_reproduce %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Steps to Reproduce</label>
+                        <div class="mt-1 text-sm text-gray-900 whitespace-pre-wrap">{{ feedback.steps_to_reproduce }}</div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if feedback.expected_behavior %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Expected Behavior</label>
+                        <div class="mt-1 text-sm text-gray-900 whitespace-pre-wrap">{{ feedback.expected_behavior }}</div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if feedback.actual_behavior %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Actual Behavior</label>
+                        <div class="mt-1 text-sm text-gray-900 whitespace-pre-wrap">{{ feedback.actual_behavior }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {# 技术信息 #}
+            {% if feedback.browser_info or feedback.device_info or feedback.page_url %}
+            <div class="bg-white rounded-lg shadow-sm border p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Technical Information</h2>
+                
+                <div class="space-y-3">
+                    {% if feedback.browser_info %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Browser</label>
+                        <p class="mt-1 text-sm text-gray-900 font-mono">{{ feedback.browser_info }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    {% if feedback.page_url %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Page URL</label>
+                        <p class="mt-1 text-sm text-blue-600">
+                            <a href="{{ feedback.page_url }}" target="_blank" class="hover:underline">{{ feedback.page_url }}</a>
+                        </p>
+                    </div>
+                    {% endif %}
+                    
+                    {% if feedback.ip_address %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">IP Address</label>
+                        <p class="mt-1 text-sm text-gray-900 font-mono">{{ feedback.ip_address }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    {% if feedback.user_location %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">User Location</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ feedback.user_location }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        {# 管理操作 #}
+        <div class="space-y-6">
+            {# 状态管理 #}
+            <div class="bg-white rounded-lg shadow-sm border p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Manage Feedback</h2>
+                
+                <form method="post" class="space-y-4">
+                    {% csrf_token %}
+                    
+                    <div>
+                        <label for="status" class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                        <select name="status" id="status" 
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            {% for value, label in status_choices %}
+                                <option value="{{ value }}" {% if feedback.status == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="priority" class="block text-sm font-medium text-gray-700 mb-2">Priority</label>
+                        <select name="priority" id="priority" 
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            {% for value, label in priority_choices %}
+                                <option value="{{ value }}" {% if feedback.priority == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="admin_notes" class="block text-sm font-medium text-gray-700 mb-2">Admin Notes</label>
+                        <textarea name="admin_notes" id="admin_notes" rows="4" 
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                  placeholder="Internal notes for this feedback...">{{ feedback.admin_notes }}</textarea>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        Update Feedback
+                    </button>
+                </form>
+            </div>
+
+            {# 反馈信息 #}
+            <div class="bg-white rounded-lg shadow-sm border p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Feedback Info</h2>
+                
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Submitter</label>
+                        <p class="mt-1 text-sm text-gray-900">
+                            {{ feedback.submitter_name }}
+                            {% if feedback.is_anonymous %}
+                                <span class="text-gray-500">(Anonymous)</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Email</label>
+                        <p class="mt-1 text-sm text-gray-900">
+                            <a href="mailto:{{ feedback.email }}" class="text-blue-600 hover:underline">{{ feedback.email }}</a>
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Created</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ feedback.created_at|date:"F d, Y H:i" }}</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Last Updated</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ feedback.updated_at|date:"F d, Y H:i" }}</p>
+                    </div>
+                    
+                    {% if feedback.resolved_at %}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Resolved</label>
+                        <p class="mt-1 text-sm text-gray-900">{{ feedback.resolved_at|date:"F d, Y H:i" }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
