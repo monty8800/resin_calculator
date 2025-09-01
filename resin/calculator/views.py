@@ -1,0 +1,246 @@
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from django.http import JsonResponse
+from django.views.decorators.http import require_http_methods
+from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from decimal import Decimal
+import json
+
+from .models import ResinType, ProjectTemplate, CalculationHistory
+from .forms import CalculatorForm, ResinTypeForm
+
+
+def calculator_home(request):
+    """树脂计算器主页"""
+    form = CalculatorForm()
+    templates = ProjectTemplate.objects.filter(is_active=True)
+    resin_types = ResinType.objects.all()
+    
+    calculation_result = None
+    
+    if request.method == 'POST':
+        form = CalculatorForm(request.POST)
+        if form.is_valid():
+            # 获取表单数据
+            cleaned_data = form.cleaned_data
+            
+            # 创建计算历史记录
+            history = CalculationHistory(
+                project_name=cleaned_data.get('project_name', ''),
+                template=cleaned_data.get('template'),
+                length=cleaned_data['length'],
+                width=cleaned_data['width'],
+                height=cleaned_data['height'],
+                unit_system=cleaned_data['unit_system'],
+                resin_type=cleaned_data.get('resin_type'),
+                notes=cleaned_data.get('notes', ''),
+            )
+            
+            # 为游客用户保存会话标识
+            if request.user.is_authenticated:
+                history.user = request.user
+            else:
+                if not request.session.session_key:
+                    request.session.create()
+                history.session_key = request.session.session_key
+            
+            history.save()
+            
+            # 准备计算结果
+            calculation_result = {
+                'volume_cm3': float(history.volume_cm3),
+                'volume_ml': float(history.volume_ml),
+                'weight_grams': float(history.weight_grams) if history.weight_grams else None,
+                'estimated_cost': float(history.estimated_cost) if history.estimated_cost else None,
+                'unit_system': history.unit_system,
+                'resin_type': history.resin_type.name if history.resin_type else None,
+            }
+            
+            # 转换显示单位
+            if cleaned_data['unit_system'] == 'imperial':
+                # 转换为英制单位显示
+                calculation_result['volume_in3'] = float(history.volume_cm3) / 16.387064  # 1立方英寸 = 16.387064立方厘米
+                calculation_result['volume_fl_oz'] = float(history.volume_ml) / 29.5735  # 1液体盎司 = 29.5735毫升
+            
+            messages.success(request, '计算完成！结果已保存到历史记录。')
+    
+    context = {
+        'form': form,
+        'templates': templates,
+        'resin_types': resin_types,
+        'calculation_result': calculation_result,
+    }
+    
+    return render(request, 'calculator/home.html', context)
+
+
+def get_template_data(request, template_id):
+    """获取模板数据的AJAX视图"""
+    try:
+        template = get_object_or_404(ProjectTemplate, id=template_id, is_active=True)
+        data = {
+            'length': float(template.length),
+            'width': float(template.width),
+            'height': float(template.height),
+            'name': template.name,
+            'description': template.description,
+        }
+        return JsonResponse(data)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=400)
+
+
+def calculation_history(request):
+    """计算历史记录页面"""
+    if request.user.is_authenticated:
+        # 已登录用户显示其历史记录
+        history_list = CalculationHistory.objects.filter(user=request.user)
+    else:
+        # 游客用户显示当前会话的历史记录
+        session_key = request.session.session_key
+        if session_key:
+            history_list = CalculationHistory.objects.filter(session_key=session_key)
+        else:
+            history_list = CalculationHistory.objects.none()
+    
+    # 分页
+    paginator = Paginator(history_list, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    context = {
+        'page_obj': page_obj,
+        'total_calculations': history_list.count(),
+    }
+    
+    return render(request, 'calculator/history.html', context)
+
+
+def calculation_detail(request, calculation_id):
+    """计算详情页面"""
+    if request.user.is_authenticated:
+        calculation = get_object_or_404(
+            CalculationHistory, 
+            id=calculation_id, 
+            user=request.user
+        )
+    else:
+        session_key = request.session.session_key
+        calculation = get_object_or_404(
+            CalculationHistory, 
+            id=calculation_id, 
+            session_key=session_key
+        )
+    
+    context = {
+        'calculation': calculation,
+    }
+    
+    return render(request, 'calculator/detail.html', context)
+
+
+@login_required
+def manage_resin_types(request):
+    """管理树脂类型页面（仅登录用户）"""
+    resin_types = ResinType.objects.all()
+    
+    context = {
+        'resin_types': resin_types,
+    }
+    
+    return render(request, 'calculator/manage_resin_types.html', context)
+
+
+@login_required
+def add_resin_type(request):
+    """添加树脂类型"""
+    if request.method == 'POST':
+        form = ResinTypeForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, '树脂类型添加成功！')
+            return redirect('calculator:manage_resin_types')
+    else:
+        form = ResinTypeForm()
+    
+    context = {
+        'form': form,
+        'title': '添加树脂类型',
+    }
+    
+    return render(request, 'calculator/resin_type_form.html', context)
+
+
+@login_required
+def edit_resin_type(request, resin_type_id):
+    """编辑树脂类型"""
+    resin_type = get_object_or_404(ResinType, id=resin_type_id)
+    
+    if request.method == 'POST':
+        form = ResinTypeForm(request.POST, instance=resin_type)
+        if form.is_valid():
+            form.save()
+            messages.success(request, '树脂类型更新成功！')
+            return redirect('calculator:manage_resin_types')
+    else:
+        form = ResinTypeForm(instance=resin_type)
+    
+    context = {
+        'form': form,
+        'title': f'编辑树脂类型 - {resin_type.name}',
+        'resin_type': resin_type,
+    }
+    
+    return render(request, 'calculator/resin_type_form.html', context)
+
+
+@login_required
+@require_http_methods(["POST"])
+def delete_resin_type(request, resin_type_id):
+    """删除树脂类型"""
+    resin_type = get_object_or_404(ResinType, id=resin_type_id)
+    resin_type.delete()
+    messages.success(request, f'树脂类型 "{resin_type.name}" 已删除。')
+    return redirect('calculator:manage_resin_types')
+
+
+def templates_list(request):
+    """项目模板列表页面"""
+    templates = ProjectTemplate.objects.filter(is_active=True)
+    
+    # 按类型分组
+    templates_by_type = {}
+    for template in templates:
+        template_type = template.get_template_type_display()
+        if template_type not in templates_by_type:
+            templates_by_type[template_type] = []
+        templates_by_type[template_type].append(template)
+    
+    context = {
+        'templates_by_type': templates_by_type,
+    }
+    
+    return render(request, 'calculator/templates.html', context)
+
+
+@require_http_methods(["POST"])
+def delete_calculation(request, calculation_id):
+    """删除计算记录"""
+    if request.user.is_authenticated:
+        calculation = get_object_or_404(
+            CalculationHistory, 
+            id=calculation_id, 
+            user=request.user
+        )
+    else:
+        session_key = request.session.session_key
+        calculation = get_object_or_404(
+            CalculationHistory, 
+            id=calculation_id, 
+            session_key=session_key
+        )
+    
+    calculation.delete()
+    messages.success(request, '计算记录已删除。')
+    return redirect('calculator:history')

@@ -1,0 +1,7 @@
+# PostgreSQL
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=resin
+POSTGRES_USER=kHdYtYhhzTinpoNoeVZyhWXyBxsmHOHM
+POSTGRES_PASSWORD=vUXzfy702a73T8GFqi0KmGGTXTXj00yYrcmYqikg5GWEFYwbcyw3fjn5d8ZJmLj3

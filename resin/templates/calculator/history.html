@@ -1,0 +1,175 @@
+{% extends "calculator/base.html" %}
+
+{% block title %}计算历史记录{% endblock title %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-sm border">
+    <div class="px-6 py-4 border-b border-gray-200">
+        <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-900">计算历史记录</h1>
+            <div class="text-sm text-gray-500">
+                共 {{ total_calculations }} 条记录
+            </div>
+        </div>
+    </div>
+
+    {% if page_obj.object_list %}
+        <div class="divide-y divide-gray-200">
+            {% for calculation in page_obj.object_list %}
+            <div class="p-6 hover:bg-gray-50">
+                <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-3">
+                            <h3 class="text-lg font-medium text-gray-900">
+                                {% if calculation.project_name %}
+                                    {{ calculation.project_name }}
+                                {% else %}
+                                    计算记录 #{{ calculation.id }}
+                                {% endif %}
+                            </h3>
+                            {% if calculation.template %}
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                    {{ calculation.template.get_template_type_display }}
+                                </span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mt-2 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                            <div>
+                                <span class="text-gray-500">尺寸:</span>
+                                <span class="font-medium text-gray-900">
+                                    {{ calculation.length|floatformat:1 }} × {{ calculation.width|floatformat:1 }} × {{ calculation.height|floatformat:1 }} cm
+                                </span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500">体积:</span>
+                                <span class="font-medium text-gray-900">{{ calculation.volume_ml|floatformat:2 }} ml</span>
+                            </div>
+                            {% if calculation.weight_grams %}
+                            <div>
+                                <span class="text-gray-500">重量:</span>
+                                <span class="font-medium text-gray-900">{{ calculation.weight_grams|floatformat:2 }} g</span>
+                            </div>
+                            {% endif %}
+                            {% if calculation.estimated_cost %}
+                            <div>
+                                <span class="text-gray-500">成本:</span>
+                                <span class="font-medium text-gray-900">${{ calculation.estimated_cost|floatformat:2 }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        {% if calculation.resin_type %}
+                        <div class="mt-2 text-sm">
+                            <span class="text-gray-500">树脂类型:</span>
+                            <span class="font-medium text-gray-700">{{ calculation.resin_type.name }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if calculation.notes %}
+                        <div class="mt-2 text-sm text-gray-600">
+                            <span class="text-gray-500">备注:</span>
+                            {{ calculation.notes }}
+                        </div>
+                        {% endif %}
+                        
+                        <div class="mt-3 text-xs text-gray-500">
+                            计算时间: {{ calculation.created_at|date:"Y-m-d H:i" }}
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2 ml-4">
+                        <a href="{% url 'calculator:detail' calculation.id %}" 
+                           class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                            查看详情
+                        </a>
+                        <form method="post" action="{% url 'calculator:delete_calculation' calculation.id %}" 
+                              onsubmit="return confirm('确定要删除这条计算记录吗？')" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" class="text-red-600 hover:text-red-800 text-sm font-medium">
+                                删除
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- 分页 -->
+        {% if page_obj.has_other_pages %}
+        <div class="px-6 py-4 border-t border-gray-200">
+            <nav class="flex items-center justify-between">
+                <div class="flex-1 flex justify-between sm:hidden">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}" 
+                           class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                            上一页
+                        </a>
+                    {% endif %}
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}" 
+                           class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                            下一页
+                        </a>
+                    {% endif %}
+                </div>
+                <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                    <div>
+                        <p class="text-sm text-gray-700">
+                            显示第 <span class="font-medium">{{ page_obj.start_index }}</span> 到 
+                            <span class="font-medium">{{ page_obj.end_index }}</span> 条，
+                            共 <span class="font-medium">{{ page_obj.paginator.count }}</span> 条记录
+                        </p>
+                    </div>
+                    <div>
+                        <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+                            {% if page_obj.has_previous %}
+                                <a href="?page={{ page_obj.previous_page_number }}" 
+                                   class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                    上一页
+                                </a>
+                            {% endif %}
+                            
+                            {% for num in page_obj.paginator.page_range %}
+                                {% if page_obj.number == num %}
+                                    <span class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-blue-50 text-sm font-medium text-blue-600">
+                                        {{ num }}
+                                    </span>
+                                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                    <a href="?page={{ num }}" 
+                                       class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                                        {{ num }}
+                                    </a>
+                                {% endif %}
+                            {% endfor %}
+                            
+                            {% if page_obj.has_next %}
+                                <a href="?page={{ page_obj.next_page_number }}" 
+                                   class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                    下一页
+                                </a>
+                            {% endif %}
+                        </nav>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        {% endif %}
+    {% else %}
+        <div class="p-12 text-center">
+            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+            <h3 class="mt-4 text-lg font-medium text-gray-900">暂无计算记录</h3>
+            <p class="mt-2 text-gray-500">开始使用计算器来创建您的第一条记录吧！</p>
+            <div class="mt-6">
+                <a href="{% url 'calculator:home' %}" 
+                   class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700">
+                    开始计算
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock content %}

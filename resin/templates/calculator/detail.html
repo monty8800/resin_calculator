@@ -1,0 +1,253 @@
+{% extends "calculator/base.html" %}
+
+{% block title %}计算详情 - {{ calculation.project_name|default:"计算记录" }}{% endblock title %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-lg shadow-sm border">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">
+                        {% if calculation.project_name %}
+                            {{ calculation.project_name }}
+                        {% else %}
+                            计算记录 #{{ calculation.id }}
+                        {% endif %}
+                    </h1>
+                    <p class="text-sm text-gray-500 mt-1">
+                        计算时间: {{ calculation.created_at|date:"Y年m月d日 H:i" }}
+                    </p>
+                </div>
+                <div class="flex space-x-2">
+                    <a href="{% url 'calculator:history' %}" 
+                       class="text-gray-600 hover:text-gray-800 text-sm font-medium">
+                        ← 返回历史记录
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 项目信息 -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">项目信息</h3>
+                    <div class="space-y-3">
+                        {% if calculation.template %}
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">使用模板:</span>
+                            <span class="font-medium">{{ calculation.template }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">单位制:</span>
+                            <span class="font-medium">{{ calculation.get_unit_system_display }}</span>
+                        </div>
+                        
+                        {% if calculation.resin_type %}
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">树脂类型:</span>
+                            <span class="font-medium">{{ calculation.resin_type.name }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        {% if calculation.notes %}
+                        <div>
+                            <span class="text-gray-600">备注:</span>
+                            <p class="mt-1 text-gray-900">{{ calculation.notes }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- 尺寸信息 -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">尺寸信息</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">长度:</span>
+                            <span class="font-medium">{{ calculation.length|floatformat:3 }} cm</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">宽度:</span>
+                            <span class="font-medium">{{ calculation.width|floatformat:3 }} cm</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">高度:</span>
+                            <span class="font-medium">{{ calculation.height|floatformat:3 }} cm</span>
+                        </div>
+                        
+                        {% if calculation.unit_system == 'imperial' %}
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="text-sm text-gray-500 mb-2">英制单位显示:</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">长度:</span>
+                                    <span>{{ calculation.length|floatformat:3|div:2.54|floatformat:3 }} in</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">宽度:</span>
+                                    <span>{{ calculation.width|floatformat:3|div:2.54|floatformat:3 }} in</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">高度:</span>
+                                    <span>{{ calculation.height|floatformat:3|div:2.54|floatformat:3 }} in</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- 计算结果 -->
+            <div class="mt-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">计算结果</h3>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">{{ calculation.volume_cm3|floatformat:3 }}</div>
+                            <div class="text-sm text-gray-600">立方厘米 (cm³)</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">{{ calculation.volume_ml|floatformat:3 }}</div>
+                            <div class="text-sm text-gray-600">毫升 (ml)</div>
+                        </div>
+                        {% if calculation.weight_grams %}
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-600">{{ calculation.weight_grams|floatformat:3 }}</div>
+                            <div class="text-sm text-gray-600">克 (g)</div>
+                        </div>
+                        {% endif %}
+                        {% if calculation.estimated_cost %}
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600">${{ calculation.estimated_cost|floatformat:4 }}</div>
+                            <div class="text-sm text-gray-600">预估成本</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    {% if calculation.unit_system == 'imperial' %}
+                    <div class="mt-6 pt-6 border-t border-blue-200">
+                        <p class="text-sm text-blue-700 mb-3">英制单位显示:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-blue-600">体积:</span>
+                                <span class="font-medium">{{ calculation.volume_cm3|floatformat:3|div:16.387064|floatformat:3 }} in³</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-blue-600">体积:</span>
+                                <span class="font-medium">{{ calculation.volume_ml|floatformat:3|div:29.5735|floatformat:3 }} fl oz</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- 树脂类型详情 -->
+            {% if calculation.resin_type %}
+            <div class="mt-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">树脂类型详情</h3>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <span class="text-sm text-gray-600">密度:</span>
+                            <div class="font-medium">{{ calculation.resin_type.density }} g/cm³</div>
+                        </div>
+                        {% if calculation.resin_type.cost_per_gram %}
+                        <div>
+                            <span class="text-sm text-gray-600">单价:</span>
+                            <div class="font-medium">${{ calculation.resin_type.cost_per_gram }}/g</div>
+                        </div>
+                        {% endif %}
+                        {% if calculation.resin_type.description %}
+                        <div class="md:col-span-2">
+                            <span class="text-sm text-gray-600">描述:</span>
+                            <div class="text-sm text-gray-700 mt-1">{{ calculation.resin_type.description }}</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- 操作按钮 -->
+            <div class="mt-8 flex justify-between">
+                <form method="post" action="{% url 'calculator:delete_calculation' calculation.id %}" 
+                      onsubmit="return confirm('确定要删除这条计算记录吗？')">
+                    {% csrf_token %}
+                    <button type="submit" class="text-red-600 hover:text-red-800 text-sm font-medium">
+                        删除记录
+                    </button>
+                </form>
+                
+                <div class="space-x-4">
+                    <button onclick="copyResults()" 
+                            class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-700">
+                        复制结果
+                    </button>
+                    <a href="{% url 'calculator:home' %}" 
+                       class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700">
+                        新建计算
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyResults() {
+    const projectName = "{% if calculation.project_name %}{{ calculation.project_name }}{% else %}计算记录 #{{ calculation.id }}{% endif %}";
+    const dimensions = "{{ calculation.length|floatformat:3 }} × {{ calculation.width|floatformat:3 }} × {{ calculation.height|floatformat:3 }} cm";
+    const volume = "{{ calculation.volume_ml|floatformat:3 }} ml";
+    {% if calculation.weight_grams %}
+    const weight = "{{ calculation.weight_grams|floatformat:3 }} g";
+    {% endif %}
+    {% if calculation.estimated_cost %}
+    const cost = "${{ calculation.estimated_cost|floatformat:4 }}";
+    {% endif %}
+    
+    let resultText = `${projectName}\n尺寸: ${dimensions}\n体积: ${volume}`;
+    {% if calculation.weight_grams %}
+    resultText += `\n重量: ${weight}`;
+    {% endif %}
+    {% if calculation.estimated_cost %}
+    resultText += `\n成本: ${cost}`;
+    {% endif %}
+    {% if calculation.resin_type %}
+    resultText += `\n树脂: {{ calculation.resin_type.name }}`;
+    {% endif %}
+    
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(resultText).then(() => {
+            showNotification('计算结果已复制到剪贴板');
+        });
+    } else {
+        // 降级处理
+        const textArea = document.createElement("textarea");
+        textArea.value = resultText;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showNotification('计算结果已复制到剪贴板');
+    }
+}
+
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-md shadow-lg z-50';
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
+}
+</script>
+{% endblock content %}
