@@ -158,28 +158,69 @@
             </div>
         </div>
 
-        <!-- 树脂类型信息 -->
-        {% if resin_types %}
+        <!-- 最近计算记录 -->
+        {% if recent_calculations %}
         <div class="bg-white rounded-lg shadow-sm border p-6">
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">Available Resin Types</h3>
-            <div class="space-y-2">
-                {% for resin in resin_types|slice:":3" %}
-                <div class="p-3 bg-gray-50 rounded-md">
-                    <div class="font-medium text-gray-900">{{ resin.name }}</div>
-                    <div class="text-sm text-gray-500">Density: {{ resin.density }} g/cm³</div>
-                    {% if resin.cost_per_gram %}
-                    <div class="text-sm text-gray-500">Cost: ${{ resin.cost_per_gram }}/g</div>
-                    {% endif %}
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Calculations</h3>
+            <div class="space-y-3">
+                {% for calc in recent_calculations %}
+                <div class="p-3 bg-gray-50 rounded-md hover:bg-gray-100 transition-colors">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="font-medium text-gray-900">
+                                {% if calc.project_name %}
+                                    {{ calc.project_name }}
+                                {% else %}
+                                    Calculation #{{ calc.id }}
+                                {% endif %}
+                            </div>
+                            <div class="text-sm text-gray-500 mt-1">
+                                {{ calc.length|floatformat:1 }} × {{ calc.width|floatformat:1 }} × {{ calc.height|floatformat:1 }} cm
+                            </div>
+                            <div class="text-sm text-gray-600 mt-1">
+                                Volume: {{ calc.volume_cm3|floatformat:1 }} cm³ ({{ calc.volume_ml|floatformat:1 }} ml)
+                            </div>
+                            {% if calc.resin_type %}
+                            <div class="text-xs text-gray-500 mt-1">
+                                Resin: {{ calc.resin_type.name }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs text-gray-400">
+                                {{ calc.created_at|date:"M d, H:i" }}
+                            </div>
+                            <a href="{% url 'calculator:detail' calc.id %}" 
+                               class="text-xs text-blue-600 hover:text-blue-800 mt-1 inline-block">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
                 </div>
                 {% endfor %}
             </div>
-            {% if request.user.is_authenticated %}
             <div class="mt-4">
-                <a href="{% url 'calculator:manage_resin_types' %}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                    Manage Resin Types →
-                </a>
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'calculator:my_history' %}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                        View All History →
+                    </a>
+                {% else %}
+                    <a href="{% url 'calculator:history' %}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                        View All History →
+                    </a>
+                {% endif %}
             </div>
-            {% endif %}
+        </div>
+        {% else %}
+        <div class="bg-white rounded-lg shadow-sm border p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Calculations</h3>
+            <div class="text-center py-8">
+                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                </svg>
+                <h4 class="mt-2 text-sm font-medium text-gray-900">No calculations yet</h4>
+                <p class="mt-1 text-sm text-gray-500">Start by calculating your first resin project above.</p>
+            </div>
         </div>
         {% endif %}
     </div>

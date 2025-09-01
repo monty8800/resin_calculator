@@ -145,3 +145,39 @@ class ResinTypeForm(forms.ModelForm):
                 'rows': 3
             }),
         }
+
+
+class ProjectTemplateForm(forms.ModelForm):
+    """Project template form"""
+    class Meta:
+        model = ProjectTemplate
+        fields = ['name', 'template_type', 'length', 'width', 'height', 'description']
+        widgets = {
+            'name': forms.TextInput(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'placeholder': 'Template name'
+            }),
+            'template_type': forms.Select(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'
+            }),
+            'length': forms.NumberInput(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'step': '0.001',
+                'placeholder': '0.000'
+            }),
+            'width': forms.NumberInput(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'step': '0.001',
+                'placeholder': '0.000'
+            }),
+            'height': forms.NumberInput(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'step': '0.001',
+                'placeholder': '0.000'
+            }),
+            'description': forms.Textarea(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
+                'rows': 3,
+                'placeholder': 'Template description (optional)'
+            }),
+        }

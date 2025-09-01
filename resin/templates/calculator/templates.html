@@ -3,75 +3,223 @@
 {% block title %}Project Templates{% endblock title %}
 
 {% block content %}
-<div class="bg-white rounded-lg shadow-sm border">
-    <div class="px-6 py-4 border-b border-gray-200">
-        <h1 class="text-2xl font-bold text-gray-900">Project Templates</h1>
-        <p class="mt-1 text-sm text-gray-500">Select preset templates to quickly start your resin project calculations</p>
-    </div>
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="bg-white shadow rounded-lg mb-6">
+            <div class="px-6 py-8">
+                <h1 class="text-2xl font-bold text-gray-900">Project Templates</h1>
+                <p class="mt-1 text-sm text-gray-500">Select preset templates to quickly start your resin project calculations</p>
+            </div>
+        </div>
 
-    {% if templates_by_type %}
-        <div class="p-6">
-            {% for template_type, templates in templates_by_type.items %}
-            <div class="mb-8">
-                <h2 class="text-lg font-semibold text-gray-900 mb-4">{{ template_type }}</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {% for template in templates %}
-                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                        <div class="flex justify-between items-start mb-3">
-                            <h3 class="font-medium text-gray-900">{{ template.name }}</h3>
-                            <span class="text-xs text-gray-500">{{ template.volume_cm3|floatformat:1 }} cm³</span>
+        <!-- Search and Filter -->
+        <div class="bg-white shadow rounded-lg mb-6">
+            <div class="px-6 py-4">
+                <form method="get" class="flex flex-col md:flex-row gap-4">
+                    <!-- Search Input -->
+                    <div class="flex-1">
+                        <label for="search" class="sr-only">Search templates</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </div>
+                            <input type="text" name="search" id="search" 
+                                   value="{{ search_query }}"
+                                   placeholder="Search templates by name or description..."
+                                   class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
                         </div>
-                        
-                        <div class="space-y-2 text-sm text-gray-600">
-                            <div class="flex justify-between">
-                                <span>Length:</span>
-                                <span>{{ template.length }} cm</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span>Width:</span>
-                                <span>{{ template.width }} cm</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span>Height:</span>
-                                <span>{{ template.height }} cm</span>
-                            </div>
-                        </div>
-                        
-                        {% if template.description %}
-                        <p class="mt-3 text-xs text-gray-500">{{ template.description }}</p>
-                        {% endif %}
-                        
-                        <div class="mt-4 flex space-x-2">
-                            <button onclick="useTemplate({{ template.id }})" 
-                                    class="flex-1 bg-blue-600 text-white px-3 py-2 rounded text-sm font-medium hover:bg-blue-700">
-                                Use Template
-                            </button>
-                            <button onclick="copyDimensions({{ template.length }}, {{ template.width }}, {{ template.height }})" 
-                                    class="px-3 py-2 border border-gray-300 rounded text-sm text-gray-700 hover:bg-gray-50">
-                                Copy Dimensions
-                            </button>
+                    </div>
+                    
+                    <!-- Filter Dropdown -->
+                    <div class="md:w-48">
+                        <label for="filter" class="sr-only">Filter templates</label>
+                        <select name="filter" id="filter" 
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="all" {% if template_filter == 'all' %}selected{% endif %}>All Templates</option>
+                            <option value="system" {% if template_filter == 'system' %}selected{% endif %}>System Templates</option>
+                            <option value="user" {% if template_filter == 'user' %}selected{% endif %}>User Templates</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Search Button -->
+                    <button type="submit" 
+                            class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Search
+                    </button>
+                    
+                    {% if search_query or template_filter != 'all' %}
+                    <a href="{% url 'calculator:templates' %}" 
+                       class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">
+                        Clear
+                    </a>
+                    {% endif %}
+                </form>
+                
+                <!-- Stats -->
+                <div class="mt-4 flex flex-wrap gap-4 text-sm text-gray-600">
+                    <span>Total: {{ total_count }} templates</span>
+                    <span>System: {{ system_count }}</span>
+                    <span>User: {{ user_count }}</span>
+                </div>
+            </div>
+        </div>
+
+        {% if page_obj %}
+            <!-- System Templates -->
+            {% if system_templates %}
+            <div class="bg-white shadow rounded-lg mb-6">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <div class="flex items-center">
+                        <svg class="h-5 w-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                        <h2 class="text-lg font-semibold text-gray-900">System Templates</h2>
+                    </div>
+                </div>
+                <div class="p-6">
+                    {% for template_type, templates in system_templates.items %}
+                    <div class="mb-8 last:mb-0">
+                        <h3 class="text-md font-medium text-gray-700 mb-4">{{ template_type }}</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {% for template in templates %}
+                            {% include 'calculator/template_card.html' %}
+                            {% endfor %}
                         </div>
                     </div>
                     {% endfor %}
                 </div>
             </div>
-            {% endfor %}
-        </div>
-    {% else %}
-        <div class="p-12 text-center">
-            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-            </svg>
-            <h3 class="mt-4 text-lg font-medium text-gray-900">No templates available</h3>
-            <p class="mt-2 text-gray-500">Please contact administrator to add project templates.</p>
-        </div>
-    {% endif %}
+            {% endif %}
+
+            <!-- User Templates -->
+            {% if user_templates %}
+            <div class="bg-white shadow rounded-lg mb-6">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <div class="flex items-center">
+                        <svg class="h-5 w-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        <h2 class="text-lg font-semibold text-gray-900">User Templates</h2>
+                    </div>
+                </div>
+                <div class="p-6">
+                    {% for template_type, templates in user_templates.items %}
+                    <div class="mb-8 last:mb-0">
+                        <h3 class="text-md font-medium text-gray-700 mb-4">{{ template_type }}</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {% for template in templates %}
+                            {% include 'calculator/template_card.html' %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Pagination -->
+            {% if page_obj.has_other_pages %}
+            <div class="bg-white shadow rounded-lg">
+                <div class="px-6 py-4">
+                    <nav class="flex items-center justify-between">
+                        <div class="flex-1 flex justify-between sm:hidden">
+                            {% if page_obj.has_previous %}
+                                <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if template_filter != 'all' %}&filter={{ template_filter }}{% endif %}" 
+                                   class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                                    Previous
+                                </a>
+                            {% endif %}
+                            {% if page_obj.has_next %}
+                                <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if template_filter != 'all' %}&filter={{ template_filter }}{% endif %}" 
+                                   class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                                    Next
+                                </a>
+                            {% endif %}
+                        </div>
+                        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                            <div>
+                                <p class="text-sm text-gray-700">
+                                    Showing page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                                    ({{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ page_obj.paginator.count }} templates)
+                                </p>
+                            </div>
+                            <div>
+                                <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+                                    {% if page_obj.has_previous %}
+                                        <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if template_filter != 'all' %}&filter={{ template_filter }}{% endif %}" 
+                                           class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                            <span class="sr-only">Previous</span>
+                                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                            </svg>
+                                        </a>
+                                    {% endif %}
+                                    
+                                    {% for num in page_obj.paginator.page_range %}
+                                        {% if page_obj.number == num %}
+                                            <span class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-blue-50 text-sm font-medium text-blue-600">
+                                                {{ num }}
+                                            </span>
+                                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                            <a href="?page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}{% if template_filter != 'all' %}&filter={{ template_filter }}{% endif %}" 
+                                               class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                                                {{ num }}
+                                            </a>
+                                        {% endif %}
+                                    {% endfor %}
+                                    
+                                    {% if page_obj.has_next %}
+                                        <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if template_filter != 'all' %}&filter={{ template_filter }}{% endif %}" 
+                                           class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                            <span class="sr-only">Next</span>
+                                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                                            </svg>
+                                        </a>
+                                    {% endif %}
+                                </nav>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            {% endif %}
+
+        {% else %}
+            <div class="bg-white shadow rounded-lg">
+                <div class="p-12 text-center">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                    <h3 class="mt-4 text-lg font-medium text-gray-900">No templates found</h3>
+                    <p class="mt-2 text-gray-500">
+                        {% if search_query %}
+                            No templates match your search criteria. Try adjusting your search terms.
+                        {% else %}
+                            No templates are available at the moment.
+                        {% endif %}
+                    </p>
+                    {% if search_query or template_filter != 'all' %}
+                    <div class="mt-6">
+                        <a href="{% url 'calculator:templates' %}" 
+                           class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+                            View All Templates
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
 </div>
 
 <script>
 function useTemplate(templateId) {
     // Navigate to calculator page and use template
-    window.location.href = `/calculator/?template=${templateId}`;
+    window.location.href = `/?template=${templateId}`;
 }
 
 function copyDimensions(length, width, height) {

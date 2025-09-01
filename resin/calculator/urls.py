@@ -9,7 +9,7 @@ urlpatterns = [
     path('history/', views.calculation_history, name='history'),
     path('my-history/', views.my_calculation_history, name='my_history'),
     path('calculation/<int:calculation_id>/', views.calculation_detail, name='detail'),
-    path('templates/', views.templates_list, name='templates'),
+    path('templates/', views.project_templates, name='templates'),
     
     # AJAX接口
     path('api/template/<int:template_id>/', views.get_template_data, name='template_data'),
@@ -19,6 +19,12 @@ urlpatterns = [
     path('resin-types/add/', views.add_resin_type, name='add_resin_type'),
     path('resin-types/<int:resin_type_id>/edit/', views.edit_resin_type, name='edit_resin_type'),
     path('resin-types/<int:resin_type_id>/delete/', views.delete_resin_type, name='delete_resin_type'),
+    
+    # 项目模板管理（需要登录）
+    path('project-templates/', views.manage_project_templates, name='manage_project_templates'),
+    path('project-templates/add/', views.add_project_template, name='add_project_template'),
+    path('project-templates/<int:template_id>/edit/', views.edit_project_template, name='edit_project_template'),
+    path('project-templates/<int:template_id>/delete/', views.delete_project_template, name='delete_project_template'),
     
     # 删除计算记录
     path('calculation/<int:calculation_id>/delete/', views.delete_calculation, name='delete_calculation'),

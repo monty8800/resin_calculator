@@ -47,6 +47,8 @@ class ProjectTemplate(models.Model):
                                validators=[MinValueValidator(Decimal('0.001'))])
     description = models.TextField(blank=True, verbose_name="Description")
     is_active = models.BooleanField(default=True, verbose_name="Is Active")
+    created_by = models.ForeignKey('users.User', on_delete=models.CASCADE, null=True, blank=True, verbose_name="Created By")
+    is_system = models.BooleanField(default=False, verbose_name="Is System Template")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created At")
     
     class Meta:

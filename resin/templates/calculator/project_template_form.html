@@ -1,0 +1,166 @@
+{% extends "calculator/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock title %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="bg-white shadow rounded-lg mb-6">
+            <div class="px-6 py-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">{{ title }}</h1>
+                        <p class="text-gray-600 mt-1">
+                            {% if template %}
+                                Edit your project template
+                            {% else %}
+                                Create a new project template
+                            {% endif %}
+                        </p>
+                    </div>
+                    <a href="{% url 'calculator:manage_project_templates' %}" 
+                       class="text-gray-600 hover:text-gray-900">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-white shadow rounded-lg">
+            <form method="post" class="px-6 py-8">
+                {% csrf_token %}
+                
+                <!-- Template Name -->
+                <div class="mb-6">
+                    <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.name.label }}
+                    </label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.name.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Template Type -->
+                <div class="mb-6">
+                    <label for="{{ form.template_type.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.template_type.label }}
+                    </label>
+                    {{ form.template_type }}
+                    {% if form.template_type.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.template_type.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Dimensions -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Dimensions (cm)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Length -->
+                        <div>
+                            <label for="{{ form.length.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {{ form.length.label }}
+                            </label>
+                            {{ form.length }}
+                            {% if form.length.errors %}
+                                <div class="mt-1 text-sm text-red-600">
+                                    {{ form.length.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Width -->
+                        <div>
+                            <label for="{{ form.width.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {{ form.width.label }}
+                            </label>
+                            {{ form.width }}
+                            {% if form.width.errors %}
+                                <div class="mt-1 text-sm text-red-600">
+                                    {{ form.width.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Height -->
+                        <div>
+                            <label for="{{ form.height.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                                {{ form.height.label }}
+                            </label>
+                            {{ form.height }}
+                            {% if form.height.errors %}
+                                <div class="mt-1 text-sm text-red-600">
+                                    {{ form.height.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-6">
+                    <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.description.label }}
+                    </label>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.description.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Form Errors -->
+                {% if form.non_field_errors %}
+                    <div class="mb-6 rounded-md bg-red-50 p-4">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-sm font-medium text-red-800">
+                                    Please correct the following errors:
+                                </h3>
+                                <div class="mt-2 text-sm text-red-700">
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        {% for error in form.non_field_errors %}
+                                            <li>{{ error }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Action Buttons -->
+                <div class="flex items-center justify-end space-x-3">
+                    <a href="{% url 'calculator:manage_project_templates' %}" 
+                       class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Cancel
+                    </a>
+                    <button type="submit" 
+                            class="bg-blue-600 py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        {% if template %}
+                            Update Template
+                        {% else %}
+                            Create Template
+                        {% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}
