@@ -24,7 +24,14 @@ urlpatterns = [
     path('project-templates/', views.manage_project_templates, name='manage_project_templates'),
     path('project-templates/add/', views.add_project_template, name='add_project_template'),
     path('project-templates/<int:template_id>/edit/', views.edit_project_template, name='edit_project_template'),
-    path('project-templates/<int:template_id>/delete/', views.delete_project_template, name='delete_project_template'),
+    path('templates/delete/<int:template_id>/', views.delete_project_template, name='delete_project_template'),
+    
+    # 超级管理员功能路由
+    path('admin/', views.admin_dashboard, name='admin_dashboard'),
+    path('admin/users/', views.admin_users, name='admin_users'),
+    path('admin/templates/', views.admin_all_templates, name='admin_all_templates'),
+    path('admin/resins/', views.admin_all_resins, name='admin_all_resins'),
+    path('admin/calculations/', views.admin_all_calculations, name='admin_all_calculations'),
     
     # 删除计算记录
     path('calculation/<int:calculation_id>/delete/', views.delete_calculation, name='delete_calculation'),

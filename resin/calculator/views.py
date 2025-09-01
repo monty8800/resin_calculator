@@ -1,15 +1,16 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
+from django.core.paginator import Paginator
+from django.db.models import Q
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
-from django.contrib.auth.decorators import login_required
-from django.core.paginator import Paginator
-from decimal import Decimal
-import json
+from .models import ResinType, CalculationHistory, ProjectTemplate
+from .forms import CalculatorForm, ProjectTemplateForm
+from django.contrib.auth import get_user_model
 
-from .models import ResinType, ProjectTemplate, CalculationHistory
-from .forms import CalculatorForm, ResinTypeForm, ProjectTemplateForm
-
+User = get_user_model()
 
 def calculator_home(request):
     """树脂计算器主页"""
@@ -444,3 +445,200 @@ def delete_calculation(request, calculation_id):
     calculation.delete()
     messages.success(request, '计算记录已删除。')
     return redirect('calculator:history')
+
+
+# 超级管理员功能视图
+@staff_member_required
+def admin_dashboard(request):
+    """管理员仪表板页面 - 仅超级管理员"""
+    if not request.user.is_superuser:
+        messages.error(request, "Access denied. Superuser privileges required.")
+        return redirect('calculator:home')
+    
+    # 统计数据
+    total_users = User.objects.count()
+    active_users = User.objects.filter(is_active=True).count()
+    staff_users = User.objects.filter(is_staff=True).count()
+    superusers = User.objects.filter(is_superuser=True).count()
+    
+    total_templates = ProjectTemplate.objects.count()
+    system_templates = ProjectTemplate.objects.filter(is_system=True).count()
+    user_templates = ProjectTemplate.objects.filter(is_system=False).count()
+    active_templates = ProjectTemplate.objects.filter(is_active=True).count()
+    
+    total_resins = ResinType.objects.count()
+    system_resins = ResinType.objects.filter(is_system=True).count()
+    
+    total_calculations = CalculationHistory.objects.count()
+    user_calculations = CalculationHistory.objects.filter(user__isnull=False).count()
+    guest_calculations = CalculationHistory.objects.filter(user__isnull=True).count()
+    
+    # 最近活动
+    recent_users = User.objects.filter(is_active=True).order_by('-date_joined')[:5]
+    recent_calculations = CalculationHistory.objects.select_related('user', 'resin_type').order_by('-created_at')[:10]
+    recent_templates = ProjectTemplate.objects.filter(is_system=False).select_related('created_by').order_by('-created_at')[:5]
+    
+    # 本月统计
+    from django.utils import timezone
+    from datetime import datetime, timedelta
+    
+    now = timezone.now()
+    month_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    
+    monthly_calculations = CalculationHistory.objects.filter(created_at__gte=month_start).count()
+    monthly_users = User.objects.filter(date_joined__gte=month_start).count()
+    monthly_templates = ProjectTemplate.objects.filter(created_at__gte=month_start, is_system=False).count()
+    
+    context = {
+        # 总体统计
+        'total_users': total_users,
+        'active_users': active_users,
+        'staff_users': staff_users,
+        'superusers': superusers,
+        'total_templates': total_templates,
+        'system_templates': system_templates,
+        'user_templates': user_templates,
+        'active_templates': active_templates,
+        'total_resins': total_resins,
+        'system_resins': system_resins,
+        'total_calculations': total_calculations,
+        'user_calculations': user_calculations,
+        'guest_calculations': guest_calculations,
+        
+        # 本月统计
+        'monthly_calculations': monthly_calculations,
+        'monthly_users': monthly_users,
+        'monthly_templates': monthly_templates,
+        
+        # 最近活动
+        'recent_users': recent_users,
+        'recent_calculations': recent_calculations,
+        'recent_templates': recent_templates,
+    }
+    return render(request, 'calculator/admin_dashboard.html', context)
+
+
+@staff_member_required
+def admin_users(request):
+    """用户管理页面 - 仅超级管理员"""
+    if not request.user.is_superuser:
+        messages.error(request, "Access denied. Superuser privileges required.")
+        return redirect('calculator:home')
+    
+    search_query = request.GET.get('search', '')
+    users = User.objects.all()
+    
+    if search_query:
+        users = users.filter(
+            Q(username__icontains=search_query) |
+            Q(email__icontains=search_query) |
+            Q(name__icontains=search_query)
+        )
+    
+    # 分页
+    paginator = Paginator(users, 20)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    context = {
+        'page_obj': page_obj,
+        'search_query': search_query,
+        'total_users': users.count(),
+    }
+    return render(request, 'calculator/admin_users.html', context)
+
+
+@staff_member_required
+def admin_all_templates(request):
+    """所有模板管理页面 - 仅超级管理员"""
+    if not request.user.is_superuser:
+        messages.error(request, "Access denied. Superuser privileges required.")
+        return redirect('calculator:home')
+    
+    search_query = request.GET.get('search', '')
+    template_filter = request.GET.get('filter', 'all')
+    
+    templates = ProjectTemplate.objects.all()
+    
+    if search_query:
+        templates = templates.filter(
+            Q(name__icontains=search_query) |
+            Q(description__icontains=search_query)
+        )
+    
+    if template_filter == 'system':
+        templates = templates.filter(is_system=True)
+    elif template_filter == 'user':
+        templates = templates.filter(is_system=False)
+    
+    # 分页
+    paginator = Paginator(templates, 20)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    context = {
+        'page_obj': page_obj,
+        'search_query': search_query,
+        'template_filter': template_filter,
+        'total_templates': templates.count(),
+    }
+    return render(request, 'calculator/admin_templates.html', context)
+
+
+@staff_member_required
+def admin_all_resins(request):
+    """所有胶水管理页面 - 仅超级管理员"""
+    if not request.user.is_superuser:
+        messages.error(request, "Access denied. Superuser privileges required.")
+        return redirect('calculator:home')
+    
+    search_query = request.GET.get('search', '')
+    resins = ResinType.objects.all()
+    
+    if search_query:
+        resins = resins.filter(
+            Q(name__icontains=search_query) |
+            Q(description__icontains=search_query)
+        )
+    
+    # 分页
+    paginator = Paginator(resins, 20)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    context = {
+        'page_obj': page_obj,
+        'search_query': search_query,
+        'total_resins': resins.count(),
+    }
+    return render(request, 'calculator/admin_resins.html', context)
+
+
+@staff_member_required
+def admin_all_calculations(request):
+    """所有计算历史管理页面 - 仅超级管理员"""
+    if not request.user.is_superuser:
+        messages.error(request, "Access denied. Superuser privileges required.")
+        return redirect('calculator:home')
+    
+    search_query = request.GET.get('search', '')
+    calculations = CalculationHistory.objects.all().select_related('user', 'resin_type')
+    
+    if search_query:
+        calculations = calculations.filter(
+            Q(project_name__icontains=search_query) |
+            Q(user__username__icontains=search_query) |
+            Q(resin_type__name__icontains=search_query)
+        )
+    
+    # 分页
+    paginator = Paginator(calculations, 20)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    context = {
+        'page_obj': page_obj,
+        'search_query': search_query,
+        'total_calculations': calculations.count(),
+    }
+    return render(request, 'calculator/admin_calculations.html', context)
