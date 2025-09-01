@@ -158,15 +158,17 @@ def add_resin_type(request):
     if request.method == 'POST':
         form = ResinTypeForm(request.POST)
         if form.is_valid():
-            form.save()
-            messages.success(request, '树脂类型添加成功！')
+            resin_type = form.save(commit=False)
+            resin_type.created_by = request.user
+            resin_type.save()
+            messages.success(request, 'Resin type added successfully!')
             return redirect('calculator:manage_resin_types')
     else:
         form = ResinTypeForm()
     
     context = {
         'form': form,
-        'title': '添加树脂类型',
+        'title': 'Add Resin Type',
     }
     
     return render(request, 'calculator/resin_type_form.html', context)
@@ -177,18 +179,23 @@ def edit_resin_type(request, resin_type_id):
     """编辑树脂类型"""
     resin_type = get_object_or_404(ResinType, id=resin_type_id)
     
+    # 检查权限：只有创建者或管理员可以编辑，系统类型不能编辑
+    if resin_type.is_system or (resin_type.created_by and resin_type.created_by != request.user and not request.user.is_staff):
+        messages.error(request, 'You do not have permission to edit this resin type.')
+        return redirect('calculator:manage_resin_types')
+    
     if request.method == 'POST':
         form = ResinTypeForm(request.POST, instance=resin_type)
         if form.is_valid():
             form.save()
-            messages.success(request, '树脂类型更新成功！')
+            messages.success(request, 'Resin type updated successfully!')
             return redirect('calculator:manage_resin_types')
     else:
         form = ResinTypeForm(instance=resin_type)
     
     context = {
         'form': form,
-        'title': f'编辑树脂类型 - {resin_type.name}',
+        'title': f'Edit Resin Type - {resin_type.name}',
         'resin_type': resin_type,
     }
     
@@ -200,8 +207,14 @@ def edit_resin_type(request, resin_type_id):
 def delete_resin_type(request, resin_type_id):
     """删除树脂类型"""
     resin_type = get_object_or_404(ResinType, id=resin_type_id)
+    
+    # 检查权限：只有创建者或管理员可以删除，系统类型不能删除
+    if resin_type.is_system or (resin_type.created_by and resin_type.created_by != request.user and not request.user.is_staff):
+        messages.error(request, 'You do not have permission to delete this resin type.')
+        return redirect('calculator:manage_resin_types')
+    
     resin_type.delete()
-    messages.success(request, f'树脂类型 "{resin_type.name}" 已删除。')
+    messages.success(request, f'Resin type "{resin_type.name}" has been deleted.')
     return redirect('calculator:manage_resin_types')
 
 

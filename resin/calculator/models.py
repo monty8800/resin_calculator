@@ -13,6 +13,8 @@ class ResinType(models.Model):
                                 validators=[MinValueValidator(Decimal('0.001'))])
     cost_per_gram = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True, verbose_name="Cost per gram ($)")
     description = models.TextField(blank=True, verbose_name="Description")
+    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, verbose_name="Created By")
+    is_system = models.BooleanField(default=False, verbose_name="System Resin Type")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created At")
     
     class Meta:

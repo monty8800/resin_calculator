@@ -1,6 +1,6 @@
 {% load static i18n %}<!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}
-<html lang="{{ LANGUAGE_CODE }}">
+<html lang="{{ LANGUAGE_CODE }}" class="h-full">
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
@@ -36,7 +36,7 @@
     
     {% block css %}{% endblock css %}
 </head>
-<body class="bg-gray-50 min-h-screen">
+<body class="bg-gray-50 min-h-full flex flex-col">
     <!-- Navigation -->
     <nav class="bg-white shadow-sm border-b">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,15 +53,9 @@
                 </div>
                 
                 <div class="flex items-center space-x-4">
-                    <a href="{% url 'calculator:home' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
-                        Calculator
-                    </a>
-                    <a href="{% url 'calculator:templates' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
-                        Templates
-                    </a>
-                    <a href="{% url 'calculator:history' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
-                        History
-                    </a>
+                    <a href="{% url 'calculator:home' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Calculator</a>
+                    <a href="{% url 'calculator:templates' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Templates</a>
+                    <a href="{% url 'calculator:history' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">History</a>
                     
                     {% if request.user.is_authenticated %}
                         <div class="relative" x-data="{ open: false }">
@@ -72,18 +66,18 @@
                                 </svg>
                             </button>
                             <div x-show="open" @click.away="open = false" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
-                                <a href="{% url 'users:detail' request.user.username %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">个人资料</a>
-                                <a href="{% url 'calculator:manage_resin_types' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">管理树脂类型</a>
-                                <a href="{% url 'account_logout' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">退出登录</a>
+                                <a href="{% url 'users:detail' request.user.username %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile</a>
+                                <a href="{% url 'calculator:manage_resin_types' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Manage Resin Types</a>
+                                <a href="{% url 'account_logout' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Logout</a>
                             </div>
                         </div>
                     {% else %}
                         <a href="{% url 'account_login' %}" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700">
-                            登录
+                            Login
                         </a>
                         {% if ACCOUNT_ALLOW_REGISTRATION %}
                             <a href="{% url 'account_signup' %}" class="text-blue-600 border border-blue-600 px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-50">
-                                注册
+                                Sign Up
                             </a>
                         {% endif %}
                     {% endif %}
@@ -125,12 +119,12 @@
     {% endif %}
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {% block content %}{% endblock content %}
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t mt-12">
+    <footer class="bg-white border-t mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div class="text-center text-gray-600">
                 <p>&copy; {% now "Y" %} Resin Calculator. For resin craft enthusiasts.</p>
