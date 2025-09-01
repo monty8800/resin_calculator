@@ -5,11 +5,28 @@
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <title>
-        {% block title %}Resin Calculator{% endblock title %}
+        {% block title %}Resin Calculator - Professional Volume Calculator for Epoxy & UV Resin Projects{% endblock title %}
     </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Professional resin craft volume calculator with multiple project templates and unit conversion" />
+    <meta name="description" content="{% block description %}Free professional resin calculator for epoxy, UV resin, and polyurethane projects. Calculate volume, weight, and costs with templates for jewelry, bookmarks, coasters, and more. Supports metric and imperial units.{% endblock description %}" />
+    <meta name="keywords" content="{% block keywords %}resin calculator, epoxy calculator, UV resin, volume calculator, resin crafts, jewelry making, DIY projects, epoxy resin, casting calculator, resin volume{% endblock keywords %}" />
     <meta name="author" content="Resin Calculator" />
+    
+    {# Open Graph Meta Tags #}
+    <meta property="og:title" content="{% block og_title %}Resin Calculator - Professional Volume Calculator{% endblock og_title %}" />
+    <meta property="og:description" content="{% block og_description %}Free professional resin calculator for all your epoxy and UV resin projects. Calculate volume, weight, and costs with ease.{% endblock og_description %}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{% block og_url %}{{ request.build_absolute_uri }}{% endblock og_url %}" />
+    <meta property="og:site_name" content="Resin Calculator" />
+    <meta property="og:locale" content="en_US" />
+    
+    {# Twitter Card Meta Tags #}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{% block twitter_title %}Resin Calculator - Professional Volume Calculator{% endblock twitter_title %}" />
+    <meta name="twitter:description" content="{% block twitter_description %}Free professional resin calculator for epoxy and UV resin projects. Calculate volume, weight, and costs.{% endblock twitter_description %}" />
+    
+    {# Canonical URL #}
+    <link rel="canonical" href="{% block canonical_url %}{{ request.build_absolute_uri }}{% endblock canonical_url %}" />
     <link rel="icon" href="{% static 'images/favicons/favicon.ico' %}" />
     
     {# 引入 Google 字体（仅供样式使用，开发注释，不影响可见UI） #}

@@ -1,15 +1,48 @@
 {% extends "calculator/base.html" %}
 {% load static %}
 
-{% block title %}Resin Volume Calculator{% endblock title %}
+{% block title %}Resin Volume Calculator - Free Professional Calculator for Epoxy & UV Resin Projects{% endblock title %}
+
+{% block description %}Professional resin volume calculator for epoxy, UV resin, and polyurethane projects. Free tool with project templates for jewelry, bookmarks, coasters, and crafts. Calculate volume, weight, and material costs with metric and imperial unit support.{% endblock description %}
+
+{% block keywords %}resin volume calculator, epoxy calculator, UV resin calculator, resin crafts calculator, jewelry making calculator, epoxy volume, resin weight calculator, casting calculator, DIY resin projects, resin cost calculator{% endblock keywords %}
 
 
 {% block content %}
+{# 结构化数据标记 #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Resin Volume Calculator",
+  "description": "Professional resin volume calculator for epoxy, UV resin, and polyurethane projects",
+  "url": "{{ request.build_absolute_uri }}",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Volume calculation for resin projects",
+    "Weight and cost estimation",
+    "Project templates for common crafts",
+    "Metric and imperial unit support",
+    "Calculation history tracking"
+  ],
+  "audience": {
+    "@type": "Audience",
+    "audienceType": ["DIY enthusiasts", "Professional craftsmen", "Jewelry makers", "Resin artists"]
+  }
+}
+</script>
+
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
     {# 计算器主表单区域：包含项目名称、模板选择、单位制与尺寸输入、树脂类型与备注、提交按钮 #}
     <div class="lg:col-span-2">
         <div class="bg-white rounded-lg shadow-sm border p-6">
-            <div class="flex items-center mb-6">
+            <header class="flex items-center mb-6">
                 <div class="flex-shrink-0 mr-4">
                     <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
                         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -18,10 +51,10 @@
                     </div>
                 </div>
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900">Resin Volume Calculator</h1>
-                    <p class="text-gray-600 text-sm">Calculate precise resin volumes for your craft projects</p>
+                    <h1 class="text-2xl font-bold text-gray-900">Professional Resin Volume Calculator</h1>
+                    <p class="text-gray-600 mt-1">Calculate exact volume, weight, and costs for epoxy, UV resin, and polyurethane projects</p>
                 </div>
-            </div>
+            </header>
             
             <form method="post" x-data="calculatorForm()" class="space-y-6">
                 {% csrf_token %}
@@ -450,11 +483,11 @@
 </div>
 
 {# 树脂品牌展示部分 - Alpine.js 动态渲染 #}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" x-data="brandShowcase()">
-    <div class="text-center mb-8">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" x-data="brandShowcase()">
+    <header class="text-center mb-8">
         <h2 class="text-3xl font-bold text-gray-900">Popular Resin Brands</h2>
         <p class="mt-2 text-lg text-gray-600">Trusted brands for professional results</p>
-    </div>
+    </header>
     
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         <template x-for="brand in brands" :key="brand.id">
@@ -496,14 +529,14 @@
             Brand information is for reference only. Always check manufacturer specifications for your specific product.
         </p>
     </div>
-</div>
+</section>
 
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" x-data="{ openFaq: null }">
-        <div class="text-center mb-8">
-            <h2 class="text-3xl font-bold text-gray-900">Frequently Asked Questions</h2>
-            <p class="mt-2 text-lg text-gray-600">Common questions about resin calculations</p>
-        </div>
+{# FAQ部分 #}    
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" x-data="{ openFaq: null }">
+    <header class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900">Frequently Asked Questions</h2>
+        <p class="mt-2 text-lg text-gray-600">Common questions about resin calculations</p>
+    </header>
         <div class="space-y-4">
             {# FAQ 1: 单位转换 #}
             <div class="bg-white rounded-lg shadow-sm border">
@@ -848,4 +881,3 @@ function brandShowcase() {
 
 </script>
 {% endblock content %}
-
