@@ -86,7 +86,7 @@ class CalculationHistory(models.Model):
     length = models.DecimalField(max_digits=8, decimal_places=3, verbose_name="Length")
     width = models.DecimalField(max_digits=8, decimal_places=3, verbose_name="Width")
     height = models.DecimalField(max_digits=8, decimal_places=3, verbose_name="Height")
-    density = models.DecimalField(max_digits=5, decimal_places=3, verbose_name="Density (g/cm³)")
+    density = models.DecimalField(max_digits=5, decimal_places=3, verbose_name="Density (g/cm³)", default=Decimal('1.000'))
     unit_system = models.CharField(max_length=10, choices=UNIT_CHOICES, default='metric', verbose_name="Unit System")
     
     # 树脂信息

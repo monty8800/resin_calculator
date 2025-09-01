@@ -63,7 +63,7 @@ def calculator_home(request):
                 calculation_result['volume_in3'] = float(history.volume_cm3) / 16.387064  # 1立方英寸 = 16.387064立方厘米
                 calculation_result['volume_fl_oz'] = float(history.volume_ml) / 29.5735  # 1液体盎司 = 29.5735毫升
             
-            messages.success(request, '计算完成！结果已保存到历史记录。')
+            messages.success(request, 'Calculation completed! Result saved to history.')
     
     context = {
         'form': form,

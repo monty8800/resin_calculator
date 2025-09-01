@@ -1,12 +1,12 @@
 {% extends "calculator/base.html" %}
 
-{% block title %}项目模板{% endblock title %}
+{% block title %}Project Templates{% endblock title %}
 
 {% block content %}
 <div class="bg-white rounded-lg shadow-sm border">
     <div class="px-6 py-4 border-b border-gray-200">
-        <h1 class="text-2xl font-bold text-gray-900">项目模板</h1>
-        <p class="mt-1 text-sm text-gray-500">选择预设模板快速开始您的树脂项目计算</p>
+        <h1 class="text-2xl font-bold text-gray-900">Project Templates</h1>
+        <p class="mt-1 text-sm text-gray-500">Select preset templates to quickly start your resin project calculations</p>
     </div>
 
     {% if templates_by_type %}
@@ -24,15 +24,15 @@
                         
                         <div class="space-y-2 text-sm text-gray-600">
                             <div class="flex justify-between">
-                                <span>长度:</span>
+                                <span>Length:</span>
                                 <span>{{ template.length }} cm</span>
                             </div>
                             <div class="flex justify-between">
-                                <span>宽度:</span>
+                                <span>Width:</span>
                                 <span>{{ template.width }} cm</span>
                             </div>
                             <div class="flex justify-between">
-                                <span>高度:</span>
+                                <span>Height:</span>
                                 <span>{{ template.height }} cm</span>
                             </div>
                         </div>
@@ -44,11 +44,11 @@
                         <div class="mt-4 flex space-x-2">
                             <button onclick="useTemplate({{ template.id }})" 
                                     class="flex-1 bg-blue-600 text-white px-3 py-2 rounded text-sm font-medium hover:bg-blue-700">
-                                使用模板
+                                Use Template
                             </button>
                             <button onclick="copyDimensions({{ template.length }}, {{ template.width }}, {{ template.height }})" 
                                     class="px-3 py-2 border border-gray-300 rounded text-sm text-gray-700 hover:bg-gray-50">
-                                复制尺寸
+                                Copy Dimensions
                             </button>
                         </div>
                     </div>
@@ -62,15 +62,15 @@
             <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
             </svg>
-            <h3 class="mt-4 text-lg font-medium text-gray-900">暂无可用模板</h3>
-            <p class="mt-2 text-gray-500">请联系管理员添加项目模板。</p>
+            <h3 class="mt-4 text-lg font-medium text-gray-900">No templates available</h3>
+            <p class="mt-2 text-gray-500">Please contact administrator to add project templates.</p>
         </div>
     {% endif %}
 </div>
 
 <script>
 function useTemplate(templateId) {
-    // 跳转到计算器页面并使用模板
+    // Navigate to calculator page and use template
     window.location.href = `/calculator/?template=${templateId}`;
 }
 
@@ -79,7 +79,7 @@ function copyDimensions(length, width, height) {
     
     if (navigator.clipboard) {
         navigator.clipboard.writeText(dimensionsText).then(() => {
-            showNotification('尺寸已复制到剪贴板');
+            showNotification('Dimensions copied to clipboard');
         }).catch(() => {
             fallbackCopyTextToClipboard(dimensionsText);
         });
@@ -101,16 +101,16 @@ function fallbackCopyTextToClipboard(text) {
     
     try {
         document.execCommand('copy');
-        showNotification('尺寸已复制到剪贴板');
+        showNotification('Dimensions copied to clipboard');
     } catch (err) {
-        showNotification('复制失败，请手动复制');
+        showNotification('Copy failed, please copy manually');
     }
     
     document.body.removeChild(textArea);
 }
 
 function showNotification(message) {
-    // 创建临时通知
+    // Create temporary notification
     const notification = document.createElement('div');
     notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-md shadow-lg z-50';
     notification.textContent = message;
