@@ -6,7 +6,7 @@
 {% block content %}
 <div class="min-h-screen bg-gray-50 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Header -->
+        {# 头部区域：标题与简要说明 #}
         <div class="bg-white shadow rounded-lg mb-6">
             <div class="px-6 py-8">
                 <div class="flex items-center">
@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        <!-- Form -->
+        {# 表单主体：树脂属性输入区块 #}
         <div class="bg-white shadow rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200">
                 <h3 class="text-lg font-medium text-gray-900">Resin Type Details</h3>
@@ -65,7 +65,7 @@
                     {% endif %}
                     
                     <div class="grid grid-cols-1 gap-6">
-                        <!-- Resin Name -->
+                        {# 树脂名称 #}
                         <div>
                             <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700">
                                 Resin Name <span class="text-red-500">*</span>
@@ -78,7 +78,7 @@
                             {% endif %}
                         </div>
 
-                        <!-- Density -->
+                        {# 密度（g/cm³） #}
                         <div>
                             <label for="{{ form.density.id_for_label }}" class="block text-sm font-medium text-gray-700">
                                 Density (g/cm³) <span class="text-red-500">*</span>
@@ -91,7 +91,7 @@
                             </p>
                         </div>
 
-                        <!-- Cost per gram -->
+                        {# 单价（每克成本，可选） #}
                         <div>
                             <label for="{{ form.cost_per_gram.id_for_label }}" class="block text-sm font-medium text-gray-700">
                                 Cost per gram ($)
@@ -104,7 +104,7 @@
                             </p>
                         </div>
 
-                        <!-- Description -->
+                        {# 描述（可选） #}
                         <div>
                             <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-700">
                                 Description
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <!-- Form Actions -->
+                    {# 操作按钮：返回、取消、提交 #}
                     <div class="flex items-center justify-between pt-6 border-t border-gray-200">
                         <a href="{% url 'calculator:manage_resin_types' %}" class="text-sm text-gray-600 hover:text-gray-500">
                             ← Back to Resin Types
@@ -140,7 +140,7 @@
             </div>
         </div>
 
-        <!-- Help Section -->
+        {# 帮助提示区块：填写建议与说明 #}
         <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
             <div class="flex">
                 <div class="flex-shrink-0">
@@ -166,3 +166,4 @@
     </div>
 </div>
 {% endblock content %}
+

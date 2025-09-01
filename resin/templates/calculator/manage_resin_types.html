@@ -6,7 +6,7 @@
 {% block content %}
 <div class="min-h-screen bg-gray-50 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Header -->
+        {# 头部区域：页面标题与“新增树脂类型”入口 #}
         <div class="bg-white shadow rounded-lg mb-6">
             <div class="px-6 py-8">
                 <div class="flex items-center justify-between">
@@ -24,7 +24,7 @@
             </div>
         </div>
 
-        <!-- Messages -->
+        {# 页面消息提示：使用 Django messages 框架显示操作结果 #}
         {% if messages %}
             {% for message in messages %}
                 <div class="rounded-md bg-green-50 p-4 mb-6">
@@ -44,7 +44,7 @@
             {% endfor %}
         {% endif %}
 
-        <!-- Resin Types List -->
+        {# 树脂类型列表：包含密度、单价、描述、创建时间与操作 #}
         <div class="bg-white shadow rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200">
                 <h3 class="text-lg font-medium text-gray-900">Available Resin Types</h3>
@@ -153,7 +153,7 @@
             {% endif %}
         </div>
 
-        <!-- Back to Calculator -->
+        {# 返回计算器首页入口 #}
         <div class="mt-6 text-center">
             <a href="{% url 'calculator:home' %}" class="text-sm text-blue-600 hover:text-blue-500">
                 ← Back to Calculator
@@ -162,3 +162,4 @@
     </div>
 </div>
 {% endblock content %}
+

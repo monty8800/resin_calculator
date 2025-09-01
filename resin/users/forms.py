@@ -13,28 +13,28 @@ class UserAdminChangeForm(admin_forms.UserChangeForm):
 
 class UserAdminCreationForm(admin_forms.AdminUserCreationForm):
     """
-    Form for User Creation in the Admin Area.
-    To change user signup, see UserSignupForm and UserSocialSignupForm.
+    管理后台用户创建表单。
+    要修改用户注册，请查看UserSignupForm和UserSocialSignupForm。
     """
 
     class Meta(admin_forms.UserCreationForm.Meta):  # type: ignore[name-defined]
         model = User
         error_messages = {
-            "username": {"unique": _("This username has already been taken.")},
+            "username": {"unique": _("此用户名已被使用。")},
         }
 
 
 class UserSignupForm(SignupForm):
     """
-    Form that will be rendered on a user sign up section/screen.
-    Default fields will be added automatically.
-    Check UserSocialSignupForm for accounts created from social.
+    在用户注册页面/屏幕上渲染的表单。
+    默认字段将自动添加。
+    社交账户创建的账户请查看UserSocialSignupForm。
     """
 
 
 class UserSocialSignupForm(SocialSignupForm):
     """
-    Renders the form when user has signed up using social accounts.
-    Default fields will be added automatically.
-    See UserSignupForm otherwise.
+    当用户使用社交账户注册时渲染的表单。
+    默认字段将自动添加。
+    其他情况请查看UserSignupForm。
     """

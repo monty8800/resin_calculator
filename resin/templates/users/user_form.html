@@ -6,7 +6,7 @@
 {% block content %}
 <div class="min-h-screen bg-gray-50 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Header -->
+        {# 头部区域：页面标题与说明 #}
         <div class="bg-white shadow rounded-lg mb-6">
             <div class="px-6 py-8">
                 <div class="flex items-center">
@@ -23,7 +23,7 @@
             </div>
         </div>
 
-        <!-- Form -->
+        {# 表单区块：用户资料信息 #}
         <div class="bg-white shadow rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200">
                 <h3 class="text-lg font-medium text-gray-900">Profile Information</h3>
@@ -59,7 +59,7 @@
                     {% endif %}
                     
                     <div class="grid grid-cols-1 gap-6">
-                        <!-- Name -->
+                        {# 姓名字段（可选） #}
                         {% if form.name %}
                         <div>
                             <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700">
@@ -78,7 +78,7 @@
                         </div>
                         {% endif %}
 
-                        <!-- Email -->
+                        {# 邮箱字段（可选） #}
                         {% if form.email %}
                         <div>
                             <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-gray-700">
@@ -97,7 +97,7 @@
                         </div>
                         {% endif %}
 
-                        <!-- Other fields -->
+                        {# 其他动态字段：除姓名与邮箱之外的表单项 #}
                         {% for field in form %}
                             {% if field.name != 'name' and field.name != 'email' %}
                             <div>
@@ -126,7 +126,7 @@
                         {% endfor %}
                     </div>
 
-                    <!-- Form Actions -->
+                    {# 表单操作：返回、取消、提交 #}
                     <div class="flex items-center justify-between pt-6 border-t border-gray-200">
                         <a href="{% url 'users:detail' user.username %}" class="text-sm text-gray-600 hover:text-gray-500">
                             ← Back to Profile

@@ -1,4 +1,6 @@
 # General
 # ------------------------------------------------------------------------------
-USE_DOCKER=yes
+USE_DOCKER=no
 IPYTHONDIR=/app/.ipython
+
+DATABASE_URL=sqlite:///db.sqlite3

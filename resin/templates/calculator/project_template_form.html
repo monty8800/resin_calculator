@@ -6,7 +6,7 @@
 {% block content %}
 <div class="min-h-screen bg-gray-50 py-8">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Header -->
+        {# 头部区域：页面标题与返回管理列表按钮 #}
         <div class="bg-white shadow rounded-lg mb-6">
             <div class="px-6 py-8">
                 <div class="flex items-center justify-between">
@@ -30,12 +30,12 @@
             </div>
         </div>
 
-        <!-- Form -->
+        {# 表单区域：模板基本信息与尺寸设置 #}
         <div class="bg-white shadow rounded-lg">
             <form method="post" class="px-6 py-8">
                 {% csrf_token %}
                 
-                <!-- Template Name -->
+                {# 模板名称 #}
                 <div class="mb-6">
                     <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
                         {{ form.name.label }}
@@ -48,7 +48,7 @@
                     {% endif %}
                 </div>
 
-                <!-- Template Type -->
+                {# 模板类型：系统/用户 #}
                 <div class="mb-6">
                     <label for="{{ form.template_type.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
                         {{ form.template_type.label }}
@@ -61,11 +61,41 @@
                     {% endif %}
                 </div>
 
-                <!-- Dimensions -->
+                {# 单位制：公制/英制 #}
                 <div class="mb-6">
-                    <h3 class="text-lg font-medium text-gray-900 mb-4">Dimensions (cm)</h3>
+                    <label for="{{ form.unit_system.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        {{ form.unit_system.label }}
+                    </label>
+                    {{ form.unit_system }}
+                    {% if form.unit_system.errors %}
+                        <div class="mt-1 text-sm text-red-600">
+                            {{ form.unit_system.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                {# 尺寸设置：随单位制动态显示提示文本 #}
+                <div class="mb-6" x-data="{ unitSystem: '{{ form.unit_system.value|default:"imperial" }}' }" x-init="
+                    $watch('unitSystem', (value) => {
+                        const unitSelect = document.querySelector('select[name=unit_system]');
+                        if (unitSelect) {
+                            unitSelect.value = value;
+                        }
+                    });
+                    
+                    const unitSelect = document.querySelector('select[name=unit_system]');
+                    if (unitSelect) {
+                        unitSystem = unitSelect.value;
+                        unitSelect.addEventListener('change', (e) => {
+                            unitSystem = e.target.value;
+                        });
+                    }
+                ">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">
+                        <span x-text="unitSystem === 'metric' ? 'Dimensions (cm)' : 'Dimensions (inches)'"></span>
+                    </h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <!-- Length -->
+                        {# 长度 #}
                         <div>
                             <label for="{{ form.length.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
                                 {{ form.length.label }}
@@ -78,7 +108,7 @@
                             {% endif %}
                         </div>
 
-                        <!-- Width -->
+                        {# 宽度 #}
                         <div>
                             <label for="{{ form.width.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
                                 {{ form.width.label }}
@@ -91,7 +121,7 @@
                             {% endif %}
                         </div>
 
-                        <!-- Height -->
+                        {# 高度 #}
                         <div>
                             <label for="{{ form.height.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
                                 {{ form.height.label }}
@@ -106,7 +136,7 @@
                     </div>
                 </div>
 
-                <!-- Description -->
+                {# 描述 #}
                 <div class="mb-6">
                     <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
                         {{ form.description.label }}
@@ -119,7 +149,7 @@
                     {% endif %}
                 </div>
 
-                <!-- Form Errors -->
+                {# 表单级错误提示 #}
                 {% if form.non_field_errors %}
                     <div class="mb-6 rounded-md bg-red-50 p-4">
                         <div class="flex">
@@ -144,7 +174,7 @@
                     </div>
                 {% endif %}
 
-                <!-- Action Buttons -->
+                {# 操作按钮：取消与提交 #}
                 <div class="flex items-center justify-end space-x-3">
                     <a href="{% url 'calculator:manage_project_templates' %}" 
                        class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
@@ -164,3 +194,4 @@
     </div>
 </div>
 {% endblock content %}
+

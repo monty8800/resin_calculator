@@ -1,9 +1,13 @@
+{# 登录页面：用户登录入口，包含错误提示与“记住我” #}
 {% extends "account/base_entrance.html" %}
 {% load i18n %}
 
+{# 页面标题 #}
 {% block head_title %}Sign In{% endblock head_title %}
 
+{# 页面主体内容 #}
 {% block content %}
+{# 头部信息与引导链接 #}
 <div class="bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
     <div class="max-w-md w-full mx-auto space-y-6">
         <div>
@@ -23,9 +27,11 @@
             </p>
         </div>
         
+        {# 登录表单：提交到 account_login 视图 #}
         <form class="mt-6 space-y-6" method="post" action="{% url 'account_login' %}">
             {% csrf_token %}
             
+            {# 表单校验错误提示 #}
             {% if form.errors %}
                 <div class="rounded-md bg-red-50 p-4">
                     <div class="flex">
@@ -55,6 +61,7 @@
                 </div>
             {% endif %}
             
+            {# 表单字段区：用户名/邮箱、密码、记住我 #}
             <div class="space-y-4">
                 <div>
                     <label for="{{ form.login.id_for_label }}" class="block text-sm font-medium text-gray-700">
@@ -84,12 +91,14 @@
                 {% endif %}
             </div>
             
+            {# 提交按钮 #}
             <div>
                 <button type="submit" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                     Sign In
                 </button>
             </div>
             
+            {# 辅助链接：忘记密码 #}
             <div class="text-center">
                 <a href="{% url 'account_reset_password' %}" class="text-sm text-blue-600 hover:text-blue-500">
                     Forgot your password?
@@ -99,6 +108,7 @@
     </div>
 </div>
 
+{# 页面内联样式：表单输入样式微调 #}
 <style>
 /* Style form fields */
 input[type="text"], input[type="email"], input[type="password"] {

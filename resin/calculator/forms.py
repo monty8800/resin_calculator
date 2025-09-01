@@ -1,13 +1,24 @@
+"""
+表单定义
+
+包含下列表单：
+- CalculatorForm: 计算器输入表单，支持公制/英制输入，clean() 中将英制统一转换为公制存储
+- ResinTypeForm: 树脂类型的增改表单
+- ProjectTemplateForm: 项目模板的增改表单
+
+注意：仅负责输入校验与字段渲染，不包含业务逻辑。
+"""
+
 from django import forms
 from decimal import Decimal
 from .models import ResinType, ProjectTemplate, CalculationHistory
 
 
 class CalculatorForm(forms.Form):
-    """Resin calculator form"""
+    """树脂计算器表单"""
     UNIT_CHOICES = [
-        ('metric', 'Metric (cm)'),
-        ('imperial', 'Imperial (inches)'),
+        ('metric', 'cm'),
+        ('imperial', 'inches'),
     ]
     
     # 项目信息
@@ -23,7 +34,7 @@ class CalculatorForm(forms.Form):
     
     # 模板选择
     template = forms.ModelChoiceField(
-        label='Select Template',
+        label='Template',
         queryset=ProjectTemplate.objects.filter(is_active=True),
         required=False,
         empty_label='Custom dimensions',
@@ -113,9 +124,9 @@ class CalculatorForm(forms.Form):
         width = cleaned_data.get('width')
         height = cleaned_data.get('height')
         
-        # Convert imperial units to metric for storage
+        # 将英制单位转换为公制单位进行存储
         if unit_system == 'imperial' and all([length, width, height]):
-            # 1 inch = 2.54 cm
+            # 1英寸 = 2.54厘米
             cleaned_data['length'] = length * Decimal('2.54')
             cleaned_data['width'] = width * Decimal('2.54')
             cleaned_data['height'] = height * Decimal('2.54')
@@ -124,7 +135,7 @@ class CalculatorForm(forms.Form):
 
 
 class ResinTypeForm(forms.ModelForm):
-    """Resin type form"""
+    """树脂类型表单"""
     class Meta:
         model = ResinType
         fields = ['name', 'density', 'cost_per_gram', 'description']
@@ -148,16 +159,19 @@ class ResinTypeForm(forms.ModelForm):
 
 
 class ProjectTemplateForm(forms.ModelForm):
-    """Project template form"""
+    """项目模板表单"""
     class Meta:
         model = ProjectTemplate
-        fields = ['name', 'template_type', 'length', 'width', 'height', 'description']
+        fields = ['name', 'template_type', 'unit_system', 'length', 'width', 'height', 'description']
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
                 'placeholder': 'Template name'
             }),
             'template_type': forms.Select(attrs={
+                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'
+            }),
+            'unit_system': forms.Select(attrs={
                 'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'
             }),
             'length': forms.NumberInput(attrs={

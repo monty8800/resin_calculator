@@ -12,12 +12,12 @@
     <meta name="author" content="Resin Calculator" />
     <link rel="icon" href="{% static 'images/favicons/favicon.ico' %}" />
     
-    <!-- Google Fonts -->
+    {# 引入 Google 字体（仅供样式使用，开发注释，不影响可见UI） #}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- TailwindCSS -->
+    {# 引入 TailwindCSS（全局样式与主题扩展） #}
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -39,13 +39,13 @@
         }
     </script>
     
-    <!-- Alpine.js for interactions -->
+    {# 引入 Alpine.js（用于轻量交互，如下拉菜单） #}
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
     
     {% block css %}{% endblock css %}
 </head>
 <body class="bg-gray-50 min-h-full flex flex-col">
-    <!-- Navigation -->
+    {# 顶部导航栏（站点Logo、导航链接、用户菜单） #}
     <nav class="bg-white shadow-sm border-b">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
@@ -81,6 +81,7 @@
                     </a>
                     
                     {% if request.user.is_authenticated %}
+                        {# 登录后显示的用户菜单（包含资料、模板管理、树脂类型管理、管理员入口等） #}
                         <div class="relative" x-data="{ open: false }">
                             <button @click="open = !open" class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,6 +112,7 @@
                                     Manage Resin Types
                                 </a>
                                 {% if request.user.is_superuser %}
+                                {# 超级管理员专属的后台入口菜单 #}
                                 <div class="border-t border-gray-100 my-1"></div>
                                 <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide">Admin</div>
                                 <a href="{% url 'calculator:admin_dashboard' %}" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
@@ -139,7 +141,7 @@
                                 </a>
                                 <a href="{% url 'calculator:admin_all_calculations' %}" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                                     <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2zm8 0h-2a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2z"></path>
                                     </svg>
                                     All Calculations
                                 </a>
@@ -154,6 +156,7 @@
                             </div>
                         </div>
                     {% else %}
+                        {# 未登录状态下显示登录/注册按钮（Sign Up 受配置控制） #}
                         <a href="{% url 'account_login' %}" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 flex items-center space-x-1">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
@@ -174,7 +177,7 @@
         </div>
     </nav>
 
-    <!-- Messages -->
+    {# 全局消息提示（Django messages 框架） #}
     {% if messages %}
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
             {% for message in messages %}
@@ -206,12 +209,12 @@
         </div>
     {% endif %}
 
-    <!-- Main Content -->
+    {# 主内容区域：各页面通过 block content 注入 #}
     <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {% block content %}{% endblock content %}
     </main>
 
-    <!-- Footer -->
+    {# 页脚信息（版权与描述） #}
     <footer class="bg-white border-t mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div class="text-center text-gray-600">

@@ -1,11 +1,15 @@
+{# 账户邮箱管理页面：展示已有邮箱、支持设为主邮箱、重发验证、删除与新增邮箱 #}
 {% extends "account/base_entrance.html" %}
 {% load i18n %}
 
+{# 页面标题（仅用于 <title> 区域） #}
 {% block head_title %}Email Addresses{% endblock head_title %}
 
+{# 页面主体内容区域 #}
 {% block content %}
 <div class="bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
     <div class="max-w-2xl w-full mx-auto space-y-6">
+        {# 头部信息：图标、标题与说明文案 #}
         <div>
             <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-blue-100">
                 <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -20,12 +24,14 @@
             </p>
         </div>
 
+        {# 邮箱列表：当已有邮箱时展示列表 #}
         {% if emailaddresses %}
         <div class="bg-white shadow rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200">
                 <h3 class="text-lg font-medium text-gray-900">Your Email Addresses</h3>
             </div>
             <div class="divide-y divide-gray-200">
+                {# 遍历每个邮箱项 #}
                 {% for emailaddress in emailaddresses %}
                 <div class="px-6 py-4 flex items-center justify-between">
                     <div class="flex items-center">
@@ -49,6 +55,7 @@
                             <div class="text-sm font-medium text-gray-900">{{ emailaddress.email }}</div>
                         </div>
                     </div>
+                    {# 操作区：重发验证、设为主邮箱、删除 #}
                     <div class="flex space-x-2">
                         {% if not emailaddress.verified %}
                         <form method="post" action="{% url 'account_email' %}">
@@ -82,14 +89,17 @@
         </div>
         {% endif %}
 
+        {# 新增邮箱表单卡片 #}
         <div class="bg-white shadow rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200">
                 <h3 class="text-lg font-medium text-gray-900">Add Email Address</h3>
             </div>
             <div class="px-6 py-4">
+                {# 表单提交到 account_email 视图 #}
                 <form method="post" action="{% url 'account_email' %}">
                     {% csrf_token %}
                     
+                    {# 表单校验错误提示 #}
                     {% if form.errors %}
                         <div class="rounded-md bg-red-50 p-4 mb-4">
                             <div class="flex">
@@ -116,6 +126,7 @@
                         </div>
                     {% endif %}
                     
+                    {# 表单字段与提交按钮 #}
                     <div class="flex space-x-4">
                         <div class="flex-1">
                             <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-gray-700">
@@ -135,6 +146,7 @@
             </div>
         </div>
 
+        {# 返回入口：返回计算器首页 #}
         <div class="text-center">
             <a href="{% url 'calculator:home' %}" class="text-sm text-blue-600 hover:text-blue-500">
                 ← Back to Calculator
@@ -143,6 +155,7 @@
     </div>
 </div>
 
+{# 页面内联样式：仅调整输入框外观 #}
 <style>
 /* Style form fields */
 input[type="email"] {

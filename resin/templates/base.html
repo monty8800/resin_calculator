@@ -17,36 +17,35 @@
         content="Monty" />
   <link rel="icon" href="{% static 'images/favicons/favicon.ico' %}" />
   {% block css %}
-    <!-- Latest compiled and minified Bootstrap CSS -->
+    {# 引入Bootstrap CSS（CDN） #}
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.2.3/css/bootstrap.min.css"
           integrity="sha512-SbiR/eusphKoMVVXysTKG/7VseWii+Y3FdHrt0EpKgpToZeemhqHeZeLWLhJutz/2ut2Vw1uQEj2MbRF+TVBUA=="
           crossorigin="anonymous"
           referrerpolicy="no-referrer" />
-<!-- Your stuff: Third-party CSS libraries go here -->
-<!-- This file stores project-specific CSS -->
+{# 预留位：第三方CSS库在此引入 #}
+{# 项目级自定义CSS文件 #}
 
   
   <link href="{% static 'css/project.css' %}" rel="stylesheet" />
 
 
 {% endblock css %}
-<!-- Le javascript
-    ================================================== -->
+{# JavaScript资源 #}
 {# Placed at the top of the document so pages load faster with defer #}
 {% block javascript %}
 
 
-<!-- Bootstrap JS -->
+{# 引入Bootstrap JS（defer加载） #}
 <script defer
         src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.2.3/js/bootstrap.min.js"
         integrity="sha512-1/RvZTcCDEUjY/CypiMz+iqqtaoQfAITmNSJY17Myp4Ms5mdxPS5UV7iOfdZoxcGhzFbOm6sntTKJppjvuhg4g=="
         crossorigin="anonymous"
         referrerpolicy="no-referrer"></script>
-<!-- Your stuff: Third-party javascript libraries go here -->
+{# 预留位：第三方JavaScript库在此引入 #}
 
 
-<!-- place project specific Javascript in this file -->
+{# 项目级自定义JS入口文件 #}
 
   
   <script defer src="{% static 'js/project.js' %}"></script>
@@ -120,7 +119,7 @@
 
   </div>
   {% endblock body %}
-  <!-- /container -->
+  {# 容器结束：主内容区渲染完毕 #}
   {% block modal %}
   {% endblock modal %}
   {% block inline_javascript %}

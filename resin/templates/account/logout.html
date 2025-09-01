@@ -1,11 +1,15 @@
+{# 退出登录页面：确认是否退出并提供取消返回首页 #}
 {% extends "account/base_entrance.html" %}
 {% load i18n %}
 
+{# 页面标题 #}
 {% block head_title %}Sign Out{% endblock head_title %}
 
+{# 页面主体内容 #}
 {% block content %}
 <div class="bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
     <div class="max-w-md w-full mx-auto space-y-6">
+        {# 头部信息：图标、标题与说明 #}
         <div>
             <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-red-100">
                 <svg class="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -20,9 +24,11 @@
             </p>
         </div>
         
+        {# 退出确认表单：提交到 account_logout 视图 #}
         <form class="mt-6 space-y-6" method="post" action="{% url 'account_logout' %}">
             {% csrf_token %}
             
+            {# 操作按钮：确认退出 与 取消返回 #}
             <div class="flex space-x-4">
                 <button type="submit" class="flex-1 py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 whitespace-nowrap">
                     Yes, Sign Out

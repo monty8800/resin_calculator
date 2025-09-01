@@ -6,7 +6,7 @@
 {% block content %}
 <div class="min-h-screen bg-gray-50 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Profile Header -->
+        {# 个人资料头部：头像与用户名等基础信息 #}
         <div class="bg-white shadow rounded-lg mb-6">
             <div class="px-6 py-8">
                 <div class="flex items-center">
@@ -28,7 +28,7 @@
 
         {% if object == request.user %}
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Quick Actions -->
+            {# 快捷操作：常用入口快捷卡片 #}
             <div class="lg:col-span-2">
                 <div class="bg-white shadow rounded-lg">
                     <div class="px-6 py-4 border-b border-gray-200">
@@ -125,7 +125,7 @@
                 </div>
             </div>
 
-            <!-- Account Management -->
+            {# 账户管理：账户与安全相关设置 #}
             <div class="space-y-6">
                 <div class="bg-white shadow rounded-lg">
                     <div class="px-6 py-4 border-b border-gray-200">

@@ -5,7 +5,7 @@
 
 {% block content %}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Header -->
+        {# 头部区域：页面标题与新增入口 #}
         <div class="bg-white shadow rounded-lg mb-6">
             <div class="px-6 py-8">
                 <div class="flex items-center justify-between">
@@ -23,7 +23,7 @@
             </div>
         </div>
 
-        <!-- Messages -->
+        {# 页面消息提示：Django messages 框架 #}
         {% if messages %}
             {% for message in messages %}
                 <div class="rounded-md bg-green-50 p-4 mb-6">
@@ -43,7 +43,7 @@
             {% endfor %}
         {% endif %}
 
-        <!-- Templates List -->
+        {# 模板列表：显示用户模板及状态 #}
         <div class="bg-white shadow rounded-lg">
             <div class="px-6 py-4 border-b border-gray-200">
                 <h3 class="text-lg font-medium text-gray-900">Your Templates</h3>

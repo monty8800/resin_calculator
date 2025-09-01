@@ -1,3 +1,15 @@
+"""
+URL 路由配置
+
+定义树脂计算器应用的页面与管理端路由，包括：
+- 主页与历史记录
+- 模板浏览与管理
+- 树脂类型管理
+- 管理员仪表板与全局数据管理
+
+注意：视图函数本身包含权限控制（如 login_required、staff_member_required）。
+"""
+
 from django.urls import path
 from . import views
 

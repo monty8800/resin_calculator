@@ -1,3 +1,16 @@
+"""
+视图函数定义
+
+包含用户端与管理员端页面的视图函数：
+- 计算器主页、历史记录、详情、删除
+- 模板与树脂类型的管理（用户侧）
+- 超级管理员的仪表板与全局数据管理
+
+说明：
+- 视图仅组织与调度表单/模型，不引入新的业务规则；
+- 关键权限由装饰器控制（login_required、staff_member_required）。
+"""
+
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib.admin.views.decorators import staff_member_required
@@ -34,7 +47,7 @@ def calculator_home(request):
             }
             form = CalculatorForm(initial=initial_data)
         except ProjectTemplate.DoesNotExist:
-            messages.warning(request, 'Template not found or inactive.')
+            messages.warning(request, '模板未找到或已停用。')
     
     if request.method == 'POST':
         form = CalculatorForm(request.POST)
@@ -58,6 +71,7 @@ def calculator_home(request):
             if request.user.is_authenticated:
                 history.user = request.user
             else:
+                # 游客模式：使用 session_key 关联历史记录
                 if not request.session.session_key:
                     request.session.create()
                 history.session_key = request.session.session_key
@@ -80,7 +94,7 @@ def calculator_home(request):
                 calculation_result['volume_in3'] = float(history.volume_cm3) / 16.387064  # 1立方英寸 = 16.387064立方厘米
                 calculation_result['volume_fl_oz'] = float(history.volume_ml) / 29.5735  # 1液体盎司 = 29.5735毫升
             
-            messages.success(request, 'Calculation completed! Result saved to history.')
+            messages.success(request, '计算完成！结果已保存到历史记录。')
     
     # 获取最近的计算记录
     recent_calculations = None
@@ -210,14 +224,14 @@ def add_resin_type(request):
             resin_type = form.save(commit=False)
             resin_type.created_by = request.user
             resin_type.save()
-            messages.success(request, 'Resin type added successfully!')
+            messages.success(request, '树脂类型添加成功！')
             return redirect('calculator:manage_resin_types')
     else:
         form = ResinTypeForm()
     
     context = {
         'form': form,
-        'title': 'Add Resin Type',
+        'title': '添加树脂类型',
     }
     
     return render(request, 'calculator/resin_type_form.html', context)
@@ -230,21 +244,21 @@ def edit_resin_type(request, resin_type_id):
     
     # 检查权限：只有创建者或管理员可以编辑，系统类型不能编辑
     if resin_type.is_system or (resin_type.created_by and resin_type.created_by != request.user and not request.user.is_staff):
-        messages.error(request, 'You do not have permission to edit this resin type.')
+        messages.error(request, '您没有权限编辑此树脂类型。')
         return redirect('calculator:manage_resin_types')
     
     if request.method == 'POST':
         form = ResinTypeForm(request.POST, instance=resin_type)
         if form.is_valid():
             form.save()
-            messages.success(request, 'Resin type updated successfully!')
+            messages.success(request, '树脂类型更新成功！')
             return redirect('calculator:manage_resin_types')
     else:
         form = ResinTypeForm(instance=resin_type)
     
     context = {
         'form': form,
-        'title': f'Edit Resin Type - {resin_type.name}',
+        'title': f'编辑树脂类型 - {resin_type.name}',
         'resin_type': resin_type,
     }
     
@@ -259,11 +273,11 @@ def delete_resin_type(request, resin_type_id):
     
     # 检查权限：只有创建者或管理员可以删除，系统类型不能删除
     if resin_type.is_system or (resin_type.created_by and resin_type.created_by != request.user and not request.user.is_staff):
-        messages.error(request, 'You do not have permission to delete this resin type.')
+        messages.error(request, '您没有权限删除此树脂类型。')
         return redirect('calculator:manage_resin_types')
     
     resin_type.delete()
-    messages.success(request, f'Resin type "{resin_type.name}" has been deleted.')
+    messages.success(request, f'树脂类型"{resin_type.name}"已被删除。')
     return redirect('calculator:manage_resin_types')
 
 
@@ -360,7 +374,7 @@ def add_project_template(request):
     
     context = {
         'form': form,
-        'title': 'Add New Template',
+        'title': '添加新模板',
     }
     
     return render(request, 'calculator/project_template_form.html', context)
@@ -397,7 +411,7 @@ def edit_project_template(request, template_id):
     context = {
         'form': form,
         'template': template,
-        'title': 'Edit Template',
+        'title': '编辑模板',
     }
     
     return render(request, 'calculator/project_template_form.html', context)
@@ -452,7 +466,7 @@ def delete_calculation(request, calculation_id):
 def admin_dashboard(request):
     """管理员仪表板页面 - 仅超级管理员"""
     if not request.user.is_superuser:
-        messages.error(request, "Access denied. Superuser privileges required.")
+        messages.error(request, "访问被拒绝。需要超级管理员权限。")
         return redirect('calculator:home')
     
     # 统计数据
@@ -522,7 +536,7 @@ def admin_dashboard(request):
 def admin_users(request):
     """用户管理页面 - 仅超级管理员"""
     if not request.user.is_superuser:
-        messages.error(request, "Access denied. Superuser privileges required.")
+        messages.error(request, "访问被拒绝。需要超级管理员权限。")
         return redirect('calculator:home')
     
     search_query = request.GET.get('search', '')
@@ -552,7 +566,7 @@ def admin_users(request):
 def admin_all_templates(request):
     """所有模板管理页面 - 仅超级管理员"""
     if not request.user.is_superuser:
-        messages.error(request, "Access denied. Superuser privileges required.")
+        messages.error(request, "访问被拒绝。需要超级管理员权限。")
         return redirect('calculator:home')
     
     search_query = request.GET.get('search', '')
@@ -589,7 +603,7 @@ def admin_all_templates(request):
 def admin_all_resins(request):
     """所有胶水管理页面 - 仅超级管理员"""
     if not request.user.is_superuser:
-        messages.error(request, "Access denied. Superuser privileges required.")
+        messages.error(request, "访问被拒绝。需要超级管理员权限。")
         return redirect('calculator:home')
     
     search_query = request.GET.get('search', '')
@@ -618,7 +632,7 @@ def admin_all_resins(request):
 def admin_all_calculations(request):
     """所有计算历史管理页面 - 仅超级管理员"""
     if not request.user.is_superuser:
-        messages.error(request, "Access denied. Superuser privileges required.")
+        messages.error(request, "访问被拒绝。需要超级管理员权限。")
         return redirect('calculator:home')
     
     search_query = request.GET.get('search', '')

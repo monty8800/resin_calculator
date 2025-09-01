@@ -1,5 +1,5 @@
 # ruff: noqa: ERA001, E501
-"""Base settings to build other settings files upon."""
+"""基础设置文件，用于构建其他设置文件。"""
 
 
 from pathlib import Path
@@ -7,23 +7,23 @@ from pathlib import Path
 import environ
 
 BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
-# resin/
+# 树脂计算器项目根目录
 APPS_DIR = BASE_DIR / "resin"
 env = environ.Env()
 
 READ_DOT_ENV_FILE = env.bool("DJANGO_READ_DOT_ENV_FILE", default=False)
 if READ_DOT_ENV_FILE:
-    # OS environment variables take precedence over variables from .env
+    # 操作系统环境变量优先于.env文件中的变量
     env.read_env(str(BASE_DIR / ".env"))
 
-# GENERAL
+# 通用设置
 # ------------------------------------------------------------------------------
 # https://docs.djangoproject.com/en/dev/ref/settings/#debug
 DEBUG = env.bool("DJANGO_DEBUG", False)
-# Local time zone. Choices are
+# 本地时区。选项可参考
 # http://en.wikipedia.org/wiki/List_of_tz_zones_by_name
-# though not all of them may be available with every OS.
-# In Windows, this must be set to your system time zone.
+# 但不是所有操作系统都支持所有时区。
+# 在Windows上，必须设置为系统时区。
 TIME_ZONE = "UTC"
 # https://docs.djangoproject.com/en/dev/ref/settings/#language-code
 LANGUAGE_CODE = "en-us"

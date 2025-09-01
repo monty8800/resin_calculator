@@ -31,7 +31,7 @@
 
         <div class="p-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- 项目信息 -->
+                {# 项目信息区块：包含模板、单位制、树脂类型、备注等基础信息 #}
                 <div>
                     <h3 class="text-lg font-semibold text-gray-900 mb-4">Project Information</h3>
                     <div class="space-y-3">
@@ -63,7 +63,7 @@
                     </div>
                 </div>
 
-                <!-- 尺寸信息 -->
+                {# 尺寸信息区块：展示公制尺寸，并附英制换算 #}
                 <div>
                     <h3 class="text-lg font-semibold text-gray-900 mb-4">Dimensions</h3>
                     <div class="space-y-3">
@@ -101,7 +101,7 @@
                 </div>
             </div>
 
-            <!-- 计算结果 -->
+            {# 计算结果区块：体积（cm³/ml 与英制）、重量、成本估算 #}
             <div class="mt-8">
                 <h3 class="text-lg font-semibold text-gray-900 mb-4">Calculation Results</h3>
                 <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
@@ -144,7 +144,7 @@
                 </div>
             </div>
 
-            <!-- 树脂类型详情 -->
+            {# 树脂类型详情：展示密度、单价和描述（如有） #}
             {% if calculation.resin_type %}
             <div class="mt-8">
                 <h3 class="text-lg font-semibold text-gray-900 mb-4">Resin Type Details</h3>
@@ -171,7 +171,7 @@
             </div>
             {% endif %}
 
-            <!-- 操作按钮 -->
+            {# 操作按钮：复制结果、返回新计算、删除（仅限有权限的用户） #}
             <div class="mt-8 flex justify-between">
                 {% if can_delete %}
                 <form method="post" action="{% url 'calculator:delete_calculation' calculation.id %}" 
@@ -228,7 +228,7 @@ function copyResults() {
             showNotification('Calculation results copied to clipboard');
         });
     } else {
-        // Fallback handling
+        // 回退处理：不支持 Clipboard API 的浏览器使用 textarea 复制
         const textArea = document.createElement("textarea");
         textArea.value = resultText;
         document.body.appendChild(textArea);
@@ -252,3 +252,4 @@ function showNotification(message) {
 }
 </script>
 {% endblock content %}
+

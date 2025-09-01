@@ -4,15 +4,15 @@
 
 {% block content %}
 <div class="max-w-7xl mx-auto">
-    <!-- Header -->
+    {# 头部区域：标题与系统概览 #}
     <div class="mb-8">
         <h1 class="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
         <p class="mt-2 text-gray-600">System overview and management tools</p>
     </div>
 
-    <!-- Stats Grid -->
+    {# 统计概览网格：用户/模板/树脂/计算 #}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <!-- Users Stats -->
+        {# 指标卡片：用户统计 #}
         <div class="bg-white rounded-lg shadow-sm border p-6">
             <div class="flex items-center">
                 <div class="flex-shrink-0">
@@ -30,7 +30,7 @@
             </div>
         </div>
 
-        <!-- Templates Stats -->
+        {# 指标卡片：模板统计 #}
         <div class="bg-white rounded-lg shadow-sm border p-6">
             <div class="flex items-center">
                 <div class="flex-shrink-0">
@@ -48,7 +48,7 @@
             </div>
         </div>
 
-        <!-- Resins Stats -->
+        {# 指标卡片：树脂统计 #}
         <div class="bg-white rounded-lg shadow-sm border p-6">
             <div class="flex items-center">
                 <div class="flex-shrink-0">
@@ -66,7 +66,7 @@
             </div>
         </div>
 
-        <!-- Calculations Stats -->
+        {# 指标卡片：计算统计 #}
         <div class="bg-white rounded-lg shadow-sm border p-6">
             <div class="flex items-center">
                 <div class="flex-shrink-0">
@@ -85,7 +85,7 @@
         </div>
     </div>
 
-    <!-- Monthly Stats -->
+    {# 本月统计 #}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div class="bg-white rounded-lg shadow-sm border p-6">
             <h3 class="text-lg font-medium text-gray-900 mb-4">This Month</h3>
@@ -105,7 +105,7 @@
             </div>
         </div>
 
-        <!-- Quick Actions -->
+        {# 快捷操作 #}
         <div class="bg-white rounded-lg shadow-sm border p-6">
             <h3 class="text-lg font-medium text-gray-900 mb-4">Quick Actions</h3>
             <div class="space-y-2">
@@ -128,7 +128,7 @@
             </div>
         </div>
 
-        <!-- System Info -->
+        {# 系统信息 #}
         <div class="bg-white rounded-lg shadow-sm border p-6">
             <h3 class="text-lg font-medium text-gray-900 mb-4">System Info</h3>
             <div class="space-y-3">
@@ -148,9 +148,9 @@
         </div>
     </div>
 
-    <!-- Recent Activity -->
+    {# 最近活动 #}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Recent Users -->
+        {# 最近注册用户 #}
         <div class="bg-white rounded-lg shadow-sm border">
             <div class="px-6 py-4 border-b border-gray-200">
                 <h3 class="text-lg font-medium text-gray-900">Recent Users</h3>
@@ -193,7 +193,7 @@
             </div>
         </div>
 
-        <!-- Recent Calculations -->
+        {# 最近计算记录 #}
         <div class="bg-white rounded-lg shadow-sm border">
             <div class="px-6 py-4 border-b border-gray-200">
                 <h3 class="text-lg font-medium text-gray-900">Recent Calculations</h3>
@@ -236,7 +236,7 @@
         </div>
     </div>
 
-    <!-- Recent Templates -->
+    {# 最近用户模板 #}
     {% if recent_templates %}
     <div class="mt-6">
         <div class="bg-white rounded-lg shadow-sm border">

@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <!-- 计算器表单 -->
+    {# 计算器主表单区域：包含项目名称、模板选择、单位制与尺寸输入、树脂类型与备注、提交按钮 #}
     <div class="lg:col-span-2">
         <div class="bg-white rounded-lg shadow-sm border p-6">
             <div class="flex items-center mb-6">
@@ -23,8 +23,7 @@
             
             <form method="post" x-data="calculatorForm()" class="space-y-6">
                 {% csrf_token %}
-                
-                <!-- 项目名称 -->
+                {# 项目名称输入 #}
                 <div>
                     <label for="{{ form.project_name.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
                         <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -35,7 +34,7 @@
                     {{ form.project_name }}
                 </div>
 
-                <!-- 模板选择 -->
+                {# 模板选择下拉框：用于快速预填常见项目尺寸 #}
                 <div>
                     <label for="{{ form.template.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
                         <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -52,7 +51,7 @@
                     </p>
                 </div>
 
-                <!-- 单位制选择 -->
+                {# 单位制选择：公制/英制切换 #}
                 <div>
                     <label for="{{ form.unit_system.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
                         <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,7 +62,7 @@
                     {{ form.unit_system }}
                 </div>
 
-                <!-- 尺寸输入 -->
+                {# 尺寸输入：根据单位制显示对应标签 #}
                 <div>
                     <h3 class="flex items-center text-sm font-medium text-gray-700 mb-4">
                         <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -102,7 +101,7 @@
                     </div>
                 </div>
 
-                <!-- 树脂类型 -->
+                {# 树脂类型选择（可选）：用于重量与成本估算 #}
                 <div>
                     <label for="{{ form.resin_type.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
                         <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -119,7 +118,7 @@
                     </p>
                 </div>
 
-                <!-- 备注 -->
+                {# 备注信息（可选） #}
                 <div>
                     <label for="{{ form.notes.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
                         <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -130,7 +129,7 @@
                     {{ form.notes }}
                 </div>
 
-                <!-- 提交按钮 -->
+                {# 提交按钮：执行体积计算 #}
                 <div class="flex justify-end">
                     <button type="submit" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform hover:scale-105 transition-all duration-200 flex items-center space-x-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -143,9 +142,9 @@
         </div>
     </div>
 
-    <!-- 计算结果和信息面板 -->
+    {# 右侧信息面板：计算结果、热门模板、最近记录 #}
     <div class="space-y-6">
-        <!-- 计算结果 -->
+        {# 计算结果展示卡片（提交后显示） #}
         {% if calculation_result %}
         <div class="bg-green-50 border border-green-200 rounded-lg p-6">
             <h3 class="text-lg font-semibold text-green-800 mb-4">Calculation Results</h3>
@@ -193,7 +192,7 @@
         </div>
         {% endif %}
 
-        <!-- 快速模板 -->
+        {# 热门项目模板列表（便捷加载到表单） #}
         <div class="bg-white rounded-lg shadow-sm border p-6">
             <div class="flex items-center mb-4">
                 <div class="flex-shrink-0 mr-3">
@@ -221,9 +220,7 @@
                                 {{ template.length }} × {{ template.width }} × {{ template.height }} cm
                             </div>
                         </div>
-                        {% comment %} <svg class="w-4 h-4 text-gray-400 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg> {% endcomment %}
+                        {% comment %} 右箭头图标（可选装饰） {% endcomment %}
                     </div>
                 </button>
                 {% endfor %}
@@ -238,7 +235,7 @@
             </div>
         </div>
 
-        <!-- 最近计算记录 -->
+        {# 最近计算记录列表 #}
         {% if recent_calculations %}
         <div class="bg-white rounded-lg shadow-sm border p-6">
             <div class="flex items-center mb-4">
@@ -335,7 +332,7 @@ function calculatorForm() {
     return {
         unitSystem: 'imperial',
         init() {
-            // 监听单位制变化
+            // 监听单位制变化（JS注释保留中文，不影响UI）
             this.$watch('unitSystem', (value) => {
                 const unitSelect = document.getElementById('unit-system');
                 if (unitSelect) {
@@ -343,7 +340,7 @@ function calculatorForm() {
                 }
             });
             
-            // 监听模板选择变化
+            // 监听模板选择变化（依据选择加载模板尺寸）
             const templateSelect = document.getElementById('template-select');
             if (templateSelect) {
                 templateSelect.addEventListener('change', (e) => {
@@ -353,7 +350,7 @@ function calculatorForm() {
                 });
             }
             
-            // 监听单位制选择变化
+            // 监听单位制选择变化（同步 Alpine 状态与下拉框）
             const unitSystemSelect = document.getElementById('unit-system');
             if (unitSystemSelect) {
                 this.unitSystem = unitSystemSelect.value;
@@ -406,3 +403,4 @@ function loadTemplate(templateId) {
 
 </script>
 {% endblock content %}
+
