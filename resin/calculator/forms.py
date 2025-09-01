@@ -37,7 +37,7 @@ class CalculatorForm(forms.Form):
     unit_system = forms.ChoiceField(
         label='Unit System',
         choices=UNIT_CHOICES,
-        initial='metric',
+        initial='imperial',
         widget=forms.Select(attrs={
             'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
             'id': 'unit-system'
