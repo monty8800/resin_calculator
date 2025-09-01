@@ -1,6 +1,8 @@
 {% extends "calculator/base.html" %}
+{% load static %}
 
 {% block title %}Resin Volume Calculator{% endblock title %}
+
 
 {% block content %}
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -327,6 +329,338 @@
     </div>
 </div>
 
+
+{# 环氧树脂使用技巧部分 #}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-gray-50">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900">Epoxy Resin Tips & Best Practices</h2>
+        <p class="mt-2 text-lg text-gray-600">Professional tips for successful resin projects</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {# 技巧 1: 温度控制 #}
+        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-red-100 rounded-lg p-2">
+                    <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 00-2-2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 ml-3">Temperature Control</h3>
+            </div>
+            <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Work in 70-75°F (21-24°C) environment</li>
+                <li>• Warm resin and hardener to room temperature</li>
+                <li>• Cold resin is thicker and harder to mix</li>
+                <li>• Hot conditions accelerate curing time</li>
+            </ul>
+        </div>
+
+        {# 技巧 2: 混合比例 #}
+        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-blue-100 rounded-lg p-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l3-1m-3 1l-3-1"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 ml-3">Mixing Ratios</h3>
+            </div>
+            <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Always follow manufacturer's ratio exactly</li>
+                <li>• Use digital scale for accuracy (by weight)</li>
+                <li>• Mix thoroughly for 2-3 minutes minimum</li>
+                <li>• Scrape sides and bottom of container</li>
+            </ul>
+        </div>
+
+        {# 技巧 3: 气泡处理 #}
+        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-green-100 rounded-lg p-2">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 ml-3">Bubble Prevention</h3>
+            </div>
+            <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Pour slowly in thin stream</li>
+                <li>• Use heat gun or torch to pop surface bubbles</li>
+                <li>• Vacuum chamber for professional results</li>
+                <li>• Add 5-10% extra resin for waste allowance</li>
+            </ul>
+        </div>
+
+        {# 技巧 4: 安全防护 #}
+        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-yellow-100 rounded-lg p-2">
+                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 ml-3">Safety First</h3>
+            </div>
+            <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Wear nitrile gloves and safety glasses</li>
+                <li>• Work in well-ventilated area</li>
+                <li>• Keep skin contact to minimum</li>
+                <li>• Have acetone ready for cleanup</li>
+            </ul>
+        </div>
+
+        {# 技巧 5: 固化时间 #}
+        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-purple-100 rounded-lg p-2">
+                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 ml-3">Curing Time</h3>
+            </div>
+            <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Thin pours: 12-24 hours full cure</li>
+                <li>• Thick pours: 24-72 hours full cure</li>
+                <li>• Higher temperatures speed curing</li>
+                <li>• Don't rush - patience gives best results</li>
+            </ul>
+        </div>
+
+        {# 技巧 6: 常见问题排查 #}
+        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-orange-100 rounded-lg p-2">
+                    <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 ml-3">Troubleshooting</h3>
+            </div>
+            <ul class="text-sm text-gray-600 space-y-2">
+                <li>• Sticky surface: Incorrect mixing ratio</li>
+                <li>• Cloudy resin: Moisture or temperature issues</li>
+                <li>• Soft spots: Incomplete mixing</li>
+                <li>• Cracking: Too thick pour or rapid temperature change</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+{# 树脂品牌展示部分 - Alpine.js 动态渲染 #}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" x-data="brandShowcase()">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900">Popular Resin Brands</h2>
+        <p class="mt-2 text-lg text-gray-600">Trusted brands for professional results</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <template x-for="brand in brands" :key="brand.id">
+            <a :href="brand.website" target="_blank" rel="noopener noreferrer" 
+               class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 text-center hover:shadow-md hover:scale-102 transition-all duration-300 group transform-gpu"
+               :style="`--brand-color: ${brand.color}; --brand-light: ${brand.lightColor}; --brand-lighter: ${brand.lighterColor};`"
+               @mouseenter="$el.style.borderColor = brand.color"
+               @mouseleave="$el.style.borderColor = '#E5E7EB'">
+               
+                <div class="w-12 h-12 flex items-center justify-center mx-auto mb-3 transition-all duration-300 rounded-lg"
+                     :style="`background: linear-gradient(135deg, ${brand.lightColor}, ${brand.lighterColor});`"
+                     @mouseenter="$el.style.background = `linear-gradient(135deg, ${brand.hoverLight}, ${brand.lightColor})`; $el.style.boxShadow = brand.shadow"
+                     @mouseleave="$el.style.background = `linear-gradient(135deg, ${brand.lightColor}, ${brand.lighterColor})`; $el.style.boxShadow = ''">
+                    <img :src="brand.logo" :alt="brand.name + ' Logo'" class="w-8 h-auto object-contain group-hover:scale-110 transition-transform duration-300">
+                </div>
+                
+                <h3 class="text-base font-semibold text-gray-900 mb-2 group-hover:transition-colors duration-300"
+                    @mouseenter="$el.style.color = brand.color"
+                    @mouseleave="$el.style.color = 'inherit'"
+                    x-text="brand.name"></h3>
+                    
+                <p class="text-xs text-gray-600 mb-2 group-hover:text-gray-700 transition-colors duration-300 line-clamp-2" x-text="brand.description"></p>
+                
+                <div class="text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0"
+                     :style="`color: ${brand.color};`">
+                    <span class="inline-flex items-center">
+                        Visit Website 
+                        <svg class="ml-1 w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </span>
+                </div>
+            </a>
+        </template>
+    </div>
+    
+    <div class="text-center mt-8">
+        <p class="text-sm text-gray-500">
+            Brand information is for reference only. Always check manufacturer specifications for your specific product.
+        </p>
+    </div>
+</div>
+
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" x-data="{ openFaq: null }">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-900">Frequently Asked Questions</h2>
+            <p class="mt-2 text-lg text-gray-600">Common questions about resin calculations</p>
+        </div>
+        <div class="space-y-4">
+            {# FAQ 1: 单位转换 #}
+            <div class="bg-white rounded-lg shadow-sm border">
+                <button @click="openFaq = openFaq === 1 ? null : 1" 
+                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
+                    <span class="text-lg font-medium text-gray-900">How do I convert between metric and imperial units?</span>
+                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
+                         :class="{ 'rotate-180': openFaq === 1 }" 
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div x-show="openFaq === 1" x-transition class="px-6 pb-4">
+                    <p class="text-gray-700">
+                        Our calculator automatically handles unit conversions. Simply select your preferred unit system (metric or imperial) 
+                        and enter dimensions in that system. The calculator will convert everything internally and display results in both units.
+                    </p>
+                    <ul class="mt-2 text-sm text-gray-600 list-disc list-inside">
+                        <li>1 inch = 2.54 cm</li>
+                        <li>1 cubic inch = 16.387 cm³</li>
+                        <li>1 fluid ounce = 29.574 ml</li>
+                    </ul>
+                </div>
+            </div>
+
+            {# FAQ 2: 树脂密度 #}
+            <div class="bg-white rounded-lg shadow-sm border">
+                <button @click="openFaq = openFaq === 2 ? null : 2" 
+                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
+                    <span class="text-lg font-medium text-gray-900">What density should I use for my resin?</span>
+                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
+                         :class="{ 'rotate-180': openFaq === 2 }" 
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div x-show="openFaq === 2" x-transition class="px-6 pb-4">
+                    <p class="text-gray-700 mb-3">
+                        Resin density varies by type and brand. Here are typical ranges:
+                    </p>
+                    <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
+                        <li><strong>Epoxy Resin:</strong> 1.1 - 1.3 g/cm³</li>
+                        <li><strong>Polyester Resin:</strong> 1.2 - 1.4 g/cm³</li>
+                        <li><strong>UV Resin:</strong> 1.0 - 1.2 g/cm³</li>
+                        <li><strong>Polyurethane Resin:</strong> 1.0 - 1.2 g/cm³</li>
+                    </ul>
+                    <p class="mt-3 text-sm text-gray-600">
+                        Check your resin manufacturer's datasheet for exact density values.
+                    </p>
+                </div>
+            </div>
+
+            {# FAQ 3: 计算准确性 #}
+            <div class="bg-white rounded-lg shadow-sm border">
+                <button @click="openFaq = openFaq === 3 ? null : 3" 
+                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
+                    <span class="text-lg font-medium text-gray-900">How accurate are the volume calculations?</span>
+                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
+                         :class="{ 'rotate-180': openFaq === 3 }" 
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div x-show="openFaq === 3" x-transition class="px-6 pb-4">
+                    <p class="text-gray-700 mb-3">
+                        Our calculator provides precise mathematical calculations for rectangular volumes (length × width × height). 
+                        However, consider these factors:
+                    </p>
+                    <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
+                        <li>Add 5-10% extra resin to account for mixing waste and air bubbles</li>
+                        <li>Complex shapes may require different calculation methods</li>
+                        <li>Mold thickness and taper can affect actual volume needed</li>
+                        <li>Always measure your molds for best accuracy</li>
+                    </ul>
+                </div>
+            </div>
+
+            {# FAQ 4: 成本估算 #}
+            <div class="bg-white rounded-lg shadow-sm border">
+                <button @click="openFaq = openFaq === 4 ? null : 4" 
+                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
+                    <span class="text-lg font-medium text-gray-900">How are cost estimates calculated?</span>
+                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
+                         :class="{ 'rotate-180': openFaq === 4 }" 
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div x-show="openFaq === 4" x-transition class="px-6 pb-4">
+                    <p class="text-gray-700 mb-3">
+                        Cost estimates are calculated using the following formula:
+                    </p>
+                    <div class="bg-gray-50 p-3 rounded text-sm font-mono text-gray-800 mb-3">
+                        Cost = Volume × Density × Price per Ounce
+                    </div>
+                    <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
+                        <li>Volume is calculated from your dimensions</li>
+                        <li>Density comes from the selected resin type</li>
+                        <li>Price per ounce is set in the resin type configuration</li>
+                        <li>Estimates don't include shipping, taxes, or additional materials</li>
+                    </ul>
+                </div>
+            </div>
+
+            {# FAQ 5: 项目模板 #}
+            <div class="bg-white rounded-lg shadow-sm border">
+                <button @click="openFaq = openFaq === 5 ? null : 5" 
+                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
+                    <span class="text-lg font-medium text-gray-900">How do I use project templates?</span>
+                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
+                         :class="{ 'rotate-180': openFaq === 5 }" 
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div x-show="openFaq === 5" x-transition class="px-6 pb-4">
+                    <p class="text-gray-700 mb-3">
+                        Project templates provide pre-configured dimensions for common resin projects:
+                    </p>
+                    <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
+                        <li>Click any template card on the right to auto-fill dimensions</li>
+                        <li>Templates include typical sizes for bookmarks, jewelry, coasters, etc.</li>
+                        <li>You can modify the dimensions after selecting a template</li>
+                        <li>Create custom templates in your user profile (requires login)</li>
+                        <li>Templates remember their preferred unit system</li>
+                    </ul>
+                </div>
+            </div>
+
+            {# FAQ 6: 历史记录 #}
+            <div class="bg-white rounded-lg shadow-sm border">
+                <button @click="openFaq = openFaq === 6 ? null : 6" 
+                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
+                    <span class="text-lg font-medium text-gray-900">Are my calculations saved?</span>
+                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
+                         :class="{ 'rotate-180': openFaq === 6 }" 
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div x-show="openFaq === 6" x-transition class="px-6 pb-4">
+                    <p class="text-gray-700 mb-3">
+                        Yes! All calculations are automatically saved:
+                    </p>
+                    <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
+                        <li><strong>Guest users:</strong> Calculations are saved to your browser session</li>
+                        <li><strong>Registered users:</strong> Calculations are permanently saved to your account</li>
+                        <li>View your calculation history by clicking "View All History"</li>
+                        <li>Each calculation includes dimensions, results, and notes</li>
+                        <li>You can delete individual calculations from your history</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 function calculatorForm() {
     return {
@@ -388,6 +722,14 @@ function loadTemplate(templateId) {
             document.getElementById('length-input').value = data.length;
             document.getElementById('width-input').value = data.width;
             document.getElementById('height-input').value = data.height;
+
+            // 同步单位下拉框（注意：表单中该元素 id 为 'unit-system'）
+            const unitSelect = document.getElementById('unit-system');
+            if (unitSelect) {
+                unitSelect.value = data.unit_system;
+                // 触发 change 事件以驱动 Alpine 监听与 UI 联动
+                unitSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            }
             
             // 如果项目名称为空，使用模板名称
             const projectNameInput = document.querySelector('input[name="project_name"]');
@@ -399,6 +741,109 @@ function loadTemplate(templateId) {
             console.error('Error loading template:', error);
             alert('Error occurred while loading template');
         });
+}
+
+function brandShowcase() {
+    return {
+        brands: [
+            {
+                id: 1,
+                name: 'ArtResin',
+                website: 'https://www.artresin.com',
+                logo: 'https://www.artresin.com/cdn/shop/files/artrresin-logo_130x.png?v=1743746419',
+                description: 'Non-toxic epoxy resin perfect for art and craft projects',
+                color: '#DB008B',
+                lightColor: '#F8E6F0',
+                lighterColor: '#FCF2F8',
+                hoverLight: '#F0D6E8',
+                shadow: '0 10px 25px rgba(219, 0, 139, 0.2)'
+            },
+            {
+                id: 2,
+                name: 'MAS Epoxies',
+                website: 'https://www.masepoxies.com',
+                logo: 'https://masepoxies.com/cdn/shop/files/untitled_250_x_100_px_1640612983__24555.webp?v=1733159275',
+                description: 'Professional marine and industrial grade epoxy systems',
+                color: '#DF2725',
+                lightColor: '#FEF2F2',
+                lighterColor: '#FFF5F5',
+                hoverLight: '#FEE2E2',
+                shadow: '0 10px 25px rgba(223, 39, 37, 0.2)'
+            },
+            {
+                id: 3,
+                name: 'West System',
+                website: 'https://www.westsystem.com',
+                logo: 'https://www.westsystem.com/app/uploads/2022/08/west-system-logo.png',
+                description: 'Marine-grade epoxy system for structural applications',
+                color: '#000000',
+                lightColor: '#F9FAFB',
+                lighterColor: '#FFFFFF',
+                hoverLight: '#F3F4F6',
+                shadow: '0 10px 25px rgba(0, 0, 0, 0.15)'
+            },
+            {
+                id: 4,
+                name: 'Entropy Resins',
+                website: 'https://entropyresins.com',
+                logo: 'https://entropyresins.com/app/uploads/er-logo-trans-1-e1653658793932.png',
+                description: 'Bio-based epoxy resins with reduced environmental impact',
+                color: '#0D9488',
+                lightColor: '#F0FDFA',
+                lighterColor: '#CCFBF1',
+                hoverLight: '#99F6E4',
+                shadow: '0 10px 25px rgba(13, 148, 136, 0.2)'
+            },
+            {
+                id: 5,
+                name: 'JDiction',
+                website: 'https://jdictioncraft.com',
+                logo: 'https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/a0aab547-7b06-45f8-9d54-f39e63fd1fbb.png',
+                description: 'Professional casting resins and polyurethanes for all applications',
+                color: '#DC2626',
+                lightColor: '#FEF2F2',
+                lighterColor: '#FEE2E2',
+                hoverLight: '#FECACA',
+                shadow: '0 10px 25px rgba(220, 38, 38, 0.2)'
+            },
+            {
+                id: 6,
+                name: 'TotalBoat',
+                website: 'https://www.totalboat.com',
+                logo: 'https://www.totalboat.com/cdn/shop/files/logo_1_1.png?height=628&pad_color=fff&v=1671450371&width=1200',
+                description: 'High-performance epoxy for marine and woodworking projects',
+                color: '#4F46E5',
+                lightColor: '#EEF2FF',
+                lighterColor: '#E0E7FF',
+                hoverLight: '#C7D2FE',
+                shadow: '0 10px 25px rgba(79, 70, 229, 0.2)'
+            },
+            {
+                id: 7,
+                name: "Let's Resin",
+                website: 'https://letsresin.com',
+                logo: 'https://letsresin.com/cdn/shop/files/letsresin.webp?v=1742866580',
+                description: 'High-quality UV resin and epoxy resin for jewelry and crafts',
+                color: '#FF6B35',
+                lightColor: '#FFF7ED',
+                lighterColor: '#FFEDD5',
+                hoverLight: '#FED7AA',
+                shadow: '0 10px 25px rgba(255, 107, 53, 0.2)'
+            },
+            {
+                id: 8,
+                name: 'Yobtop',
+                website: 'https://yobtop.com',
+                logo: 'https://www.yobtop.com/wp-content/uploads/2023/07/yobtop-logo-120x33.png',
+                description: 'Professional grade epoxy resin for industrial and artistic applications',
+                color: '#7C3AED',
+                lightColor: '#F3F4F6',
+                lighterColor: '#EDE9FE',
+                hoverLight: '#DDD6FE',
+                shadow: '0 10px 25px rgba(124, 58, 237, 0.2)'
+            }
+        ]
+    }
 }
 
 </script>

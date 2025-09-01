@@ -99,8 +99,8 @@ class CalculatorForm(forms.Form):
     resin_type = forms.ModelChoiceField(
         label='Resin Type',
         queryset=ResinType.objects.all(),
-        required=False,
-        empty_label='Select resin type (optional)',
+        required=True,
+        empty_label=None,
         widget=forms.Select(attrs={
             'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'
         })
@@ -116,6 +116,12 @@ class CalculatorForm(forms.Form):
             'placeholder': 'Add notes (optional)'
         })
     )
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # 设置默认选中第一个树脂类型
+        if self.fields['resin_type'].queryset.exists():
+            self.fields['resin_type'].initial = self.fields['resin_type'].queryset.first()
     
     def clean(self):
         cleaned_data = super().clean()
@@ -138,7 +144,7 @@ class ResinTypeForm(forms.ModelForm):
     """树脂类型表单"""
     class Meta:
         model = ResinType
-        fields = ['name', 'density', 'cost_per_gram', 'description']
+        fields = ['name', 'density', 'cost_per_ounce', 'description']
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'
@@ -147,7 +153,7 @@ class ResinTypeForm(forms.ModelForm):
                 'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
                 'step': '0.001'
             }),
-            'cost_per_gram': forms.NumberInput(attrs={
+            'cost_per_ounce': forms.NumberInput(attrs={
                 'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
                 'step': '0.0001'
             }),

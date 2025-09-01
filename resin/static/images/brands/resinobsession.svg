@@ -1,0 +1,7 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="32" fill="#EC4899"/>
+  <text x="32" y="40" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="bold">RO</text>
+  <circle cx="24" cy="22" r="3" fill="white" opacity="0.8"/>
+  <circle cx="40" cy="22" r="3" fill="white" opacity="0.8"/>
+  <path d="M20 50 Q32 46 44 50" stroke="white" stroke-width="2" fill="none" opacity="0.8"/>
+</svg>

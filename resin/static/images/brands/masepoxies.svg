@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="masGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#DF2725;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EF4444;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- 背景圆形 -->
+  <circle cx="50" cy="50" r="45" fill="url(#masGradient)" stroke="#DF2725" stroke-width="2"/>
+  
+  <!-- 品牌名称 MAS -->
+  <text x="50" y="40" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">MAS</text>
+  
+  <!-- 副标题 EPOXIES -->
+  <text x="50" y="58" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="white" opacity="0.9">EPOXIES</text>
+  
+  <!-- 装饰性分子结构图案 -->
+  <g stroke="white" stroke-width="1.5" fill="none" opacity="0.3">
+    <circle cx="25" cy="25" r="2" fill="white"/>
+    <circle cx="35" cy="20" r="1.5" fill="white"/>
+    <circle cx="75" cy="75" r="2" fill="white"/>
+    <circle cx="80" cy="65" r="1.5" fill="white"/>
+    <line x1="25" y1="25" x2="35" y2="20"/>
+    <line x1="75" y1="75" x2="80" y2="65"/>
+  </g>
+</svg>

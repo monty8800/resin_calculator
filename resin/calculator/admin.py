@@ -19,7 +19,7 @@ class ResinTypeAdmin(admin.ModelAdmin):
     - search_fields: 搜索字段（支持模糊匹配）
     - ordering: 默认排序
     """
-    list_display = ['name', 'density', 'cost_per_gram', 'created_at']
+    list_display = ['name', 'density', 'cost_per_ounce', 'created_at']
     list_filter = ['created_at']
     search_fields = ['name', 'description']
     ordering = ['name']

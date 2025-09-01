@@ -24,7 +24,7 @@ class ResinType(models.Model):
     name = models.CharField(max_length=100, verbose_name="树脂名称")
     density = models.DecimalField(max_digits=5, decimal_places=3, verbose_name="密度 (g/cm³)",
                                 validators=[MinValueValidator(Decimal('0.001'))])
-    cost_per_gram = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True, verbose_name="每克成本 ($)")
+    cost_per_ounce = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True, verbose_name="每盎司成本 ($)")
     description = models.TextField(blank=True, verbose_name="描述")
     created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, verbose_name="创建者")
     is_system = models.BooleanField(default=False, verbose_name="系统树脂类型")
@@ -42,33 +42,33 @@ class ResinType(models.Model):
 class ProjectTemplate(models.Model):
     """项目模板模型"""
     TEMPLATE_TYPES = [
-        ('bookmark', '书签'),
-        ('jewelry', '首饰'),
-        ('coaster', '杯垫'),
-        ('keychain', '钥匙扣'),
-        ('pendant', '吊坠'),
-        ('other', '其他'),
+        ('bookmark', 'Bookmark'),
+        ('jewelry', 'Jewelry'),
+        ('coaster', 'Coaster'),
+        ('keychain', 'Keychain'),
+        ('pendant', 'Pendant'),
+        ('other', 'Other'),
     ]
     
     UNIT_CHOICES = [
-        ('metric', '公制 (cm)'),
-        ('imperial', '英制 (inches)'),
+        ('metric', 'cm'),
+        ('imperial', 'inches'),
     ]
     
-    name = models.CharField(max_length=100, verbose_name="模板名称")
-    template_type = models.CharField(max_length=20, choices=TEMPLATE_TYPES, verbose_name="模板类型")
-    unit_system = models.CharField(max_length=10, choices=UNIT_CHOICES, default='imperial', verbose_name="单位系统")
-    length = models.DecimalField(max_digits=8, decimal_places=3, verbose_name="长度",
+    name = models.CharField(max_length=100, verbose_name="Template Name")
+    template_type = models.CharField(max_length=20, choices=TEMPLATE_TYPES, verbose_name="Template Type")
+    unit_system = models.CharField(max_length=10, choices=UNIT_CHOICES, default='imperial', verbose_name="Unit System")
+    length = models.DecimalField(max_digits=8, decimal_places=3, verbose_name="Length",
                                validators=[MinValueValidator(Decimal('0.001'))])
-    width = models.DecimalField(max_digits=8, decimal_places=3, verbose_name="宽度",
+    width = models.DecimalField(max_digits=8, decimal_places=3, verbose_name="Width",
                               validators=[MinValueValidator(Decimal('0.001'))])
-    height = models.DecimalField(max_digits=8, decimal_places=3, verbose_name="高度",
+    height = models.DecimalField(max_digits=8, decimal_places=3, verbose_name="Height",
                                validators=[MinValueValidator(Decimal('0.001'))])
-    description = models.TextField(blank=True, verbose_name="描述")
-    is_active = models.BooleanField(default=True, verbose_name="是否激活")
-    created_by = models.ForeignKey('users.User', on_delete=models.CASCADE, null=True, blank=True, verbose_name="创建者")
-    is_system = models.BooleanField(default=False, verbose_name="系统模板")
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="创建时间")
+    description = models.TextField(blank=True, verbose_name="Description")
+    is_active = models.BooleanField(default=True, verbose_name="Is Active")
+    created_by = models.ForeignKey('users.User', on_delete=models.CASCADE, null=True, blank=True, verbose_name="Creator")
+    is_system = models.BooleanField(default=False, verbose_name="System Template")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created At")
     
     class Meta:
         verbose_name = "项目模板"
@@ -168,7 +168,9 @@ class CalculationHistory(models.Model):
         # 如果有树脂类型，计算重量（g=体积cm3*密度）与成本（$=重量*单价）
         if self.resin_type:
             self.weight_grams = self.volume_cm3 * self.resin_type.density
-            if self.resin_type.cost_per_gram:
-                self.estimated_cost = self.weight_grams * self.resin_type.cost_per_gram
+            if self.resin_type.cost_per_ounce:
+                # 将重量从克转换为盎司 (1盎司 = 28.3495克)
+                weight_ounces = self.weight_grams / Decimal('28.3495')
+                self.estimated_cost = weight_ounces * self.resin_type.cost_per_ounce
         
         super().save(*args, **kwargs)

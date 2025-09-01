@@ -62,7 +62,7 @@
                                     Density (g/cm³)
                                 </th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                    Cost per gram
+                                    Cost per ounce
                                 </th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                     Description
@@ -86,8 +86,8 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <div class="text-sm text-gray-900">
-                                            {% if resin_type.cost_per_gram %}
-                                                ${{ resin_type.cost_per_gram }}
+                                            {% if resin_type.cost_per_ounce %}
+                                                ${{ resin_type.cost_per_ounce }}
                                             {% else %}
                                                 <span class="text-gray-400">Not set</span>
                                             {% endif %}

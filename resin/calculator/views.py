@@ -20,7 +20,7 @@ from django.db.models import Q
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from .models import ResinType, CalculationHistory, ProjectTemplate
-from .forms import CalculatorForm, ProjectTemplateForm
+from .forms import CalculatorForm, ProjectTemplateForm, ResinTypeForm
 from django.contrib.auth import get_user_model
 
 User = get_user_model()
@@ -30,6 +30,10 @@ def calculator_home(request):
     form = CalculatorForm()
     templates = ProjectTemplate.objects.filter(is_active=True)
     resin_types = ResinType.objects.all()
+    
+    # 为游客用户确保会话存在，便于历史关联与查询
+    if not request.user.is_authenticated and not request.session.session_key:
+        request.session.create()
     
     calculation_result = None
     
@@ -96,14 +100,17 @@ def calculator_home(request):
             
             messages.success(request, '计算完成！结果已保存到历史记录。')
     
-    # 获取最近的计算记录
-    recent_calculations = None
+    # 获取最近的计算记录（优先用户/会话，若无则回退到全局）
+    recent_calculations = CalculationHistory.objects.none()
     if request.user.is_authenticated:
         recent_calculations = CalculationHistory.objects.filter(user=request.user).order_by('-created_at')[:5]
     else:
-        # 游客用户显示当前会话的计算记录
-        if request.session.session_key:
-            recent_calculations = CalculationHistory.objects.filter(session_key=request.session.session_key).order_by('-created_at')[:5]
+        session_key = request.session.session_key
+        if session_key:
+            recent_calculations = CalculationHistory.objects.filter(session_key=session_key).order_by('-created_at')[:5]
+    # 回退：若当前用户/会话没有记录，则展示全局最近记录
+    if not recent_calculations.exists():
+        recent_calculations = CalculationHistory.objects.all().order_by('-created_at')[:5]
     
     context = {
         'form': form,
@@ -124,6 +131,7 @@ def get_template_data(request, template_id):
             'length': float(template.length),
             'width': float(template.width),
             'height': float(template.height),
+            'unit_system': template.unit_system,
             'name': template.name,
             'description': template.description,
         }
@@ -411,7 +419,7 @@ def edit_project_template(request, template_id):
     context = {
         'form': form,
         'template': template,
-        'title': '编辑模板',
+        'title': 'Edit Template',
     }
     
     return render(request, 'calculator/project_template_form.html', context)
