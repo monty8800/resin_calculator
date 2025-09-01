@@ -4,15 +4,15 @@
 {% block head_title %}Sign In{% endblock head_title %}
 
 {% block content %}
-<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-md w-full space-y-8">
+<div class="bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full mx-auto space-y-6">
         <div>
             <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-blue-100">
                 <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
                 </svg>
             </div>
-            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+            <h2 class="mt-4 text-center text-2xl font-bold text-gray-900">
                 Sign in to your account
             </h2>
             <p class="mt-2 text-center text-sm text-gray-600">
@@ -23,7 +23,7 @@
             </p>
         </div>
         
-        <form class="mt-8 space-y-6" method="post" action="{% url 'account_login' %}">
+        <form class="mt-6 space-y-6" method="post" action="{% url 'account_login' %}">
             {% csrf_token %}
             
             {% if form.errors %}
