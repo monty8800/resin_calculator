@@ -92,15 +92,35 @@ def get_template_data(request, template_id):
 
 
 def calculation_history(request):
-    """计算历史记录页面"""
+    """全局计算历史记录页面 - 显示所有用户的计算记录"""
+    # 显示所有用户的计算记录，按创建时间倒序
+    history_list = CalculationHistory.objects.all().order_by('-created_at')
+    
+    # 分页
+    paginator = Paginator(history_list, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+    
+    context = {
+        'page_obj': page_obj,
+        'total_calculations': history_list.count(),
+        'is_global_history': True,
+    }
+    
+    return render(request, 'calculator/history.html', context)
+
+
+@login_required
+def my_calculation_history(request):
+    """个人计算历史记录页面 - 显示当前用户的计算记录"""
     if request.user.is_authenticated:
         # 已登录用户显示其历史记录
-        history_list = CalculationHistory.objects.filter(user=request.user)
+        history_list = CalculationHistory.objects.filter(user=request.user).order_by('-created_at')
     else:
         # 游客用户显示当前会话的历史记录
         session_key = request.session.session_key
         if session_key:
-            history_list = CalculationHistory.objects.filter(session_key=session_key)
+            history_list = CalculationHistory.objects.filter(session_key=session_key).order_by('-created_at')
         else:
             history_list = CalculationHistory.objects.none()
     
@@ -112,6 +132,7 @@ def calculation_history(request):
     context = {
         'page_obj': page_obj,
         'total_calculations': history_list.count(),
+        'is_global_history': False,
     }
     
     return render(request, 'calculator/history.html', context)
@@ -119,22 +140,23 @@ def calculation_history(request):
 
 def calculation_detail(request, calculation_id):
     """计算详情页面"""
+    # 获取计算记录，不限制用户权限（允许查看所有公开的计算记录）
+    calculation = get_object_or_404(CalculationHistory, id=calculation_id)
+    
+    # 检查是否可以删除（只有记录创建者或管理员可以删除）
+    can_delete = False
     if request.user.is_authenticated:
-        calculation = get_object_or_404(
-            CalculationHistory, 
-            id=calculation_id, 
-            user=request.user
-        )
+        if calculation.user == request.user or request.user.is_staff:
+            can_delete = True
     else:
+        # 游客用户只能删除自己会话的记录
         session_key = request.session.session_key
-        calculation = get_object_or_404(
-            CalculationHistory, 
-            id=calculation_id, 
-            session_key=session_key
-        )
+        if session_key and calculation.session_key == session_key:
+            can_delete = True
     
     context = {
         'calculation': calculation,
+        'can_delete': can_delete,
     }
     
     return render(request, 'calculator/detail.html', context)

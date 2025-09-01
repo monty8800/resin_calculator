@@ -7,6 +7,7 @@ urlpatterns = [
     # 主要功能页面
     path('', views.calculator_home, name='home'),
     path('history/', views.calculation_history, name='history'),
+    path('my-history/', views.my_calculation_history, name='my_history'),
     path('calculation/<int:calculation_id>/', views.calculation_detail, name='detail'),
     path('templates/', views.templates_list, name='templates'),
     
