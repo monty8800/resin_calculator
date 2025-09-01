@@ -4,235 +4,227 @@ from resin.calculator.models import ResinType, ProjectTemplate
 
 
 class Command(BaseCommand):
-    help = '加载示例数据：树脂类型和项目模板'
+    help = 'Load sample data: resin types and project templates'
 
     def handle(self, *args, **options):
-        self.stdout.write('开始加载示例数据...')
+        self.stdout.write('Loading sample data...')
         
-        # 创建树脂类型
-        resin_types_data = [
+        # Create resin types
+        resin_types = [
             {
-                'name': '环氧树脂 (标准)',
+                'name': 'Epoxy Resin (Standard)',
                 'density': Decimal('1.150'),
-                'cost_per_gram': Decimal('0.0080'),
-                'description': '通用环氧树脂，适合大多数项目，固化时间适中，透明度高'
+                'cost_per_gram': Decimal('0.015'),
+                'description': 'Most commonly used epoxy resin, suitable for most craft projects with moderate cure time and high transparency.'
             },
             {
-                'name': 'UV树脂',
+                'name': 'UV Resin',
                 'density': Decimal('1.050'),
-                'cost_per_gram': Decimal('0.0120'),
-                'description': 'UV光固化树脂，固化速度快，适合小件制作'
+                'cost_per_gram': Decimal('0.025'),
+                'description': 'UV-curing resin with fast cure time, perfect for small detailed projects and surface treatments.'
             },
             {
-                'name': '聚氨酯树脂',
+                'name': 'Epoxy Resin (Fast Cure)',
+                'density': Decimal('1.120'),
+                'cost_per_gram': Decimal('0.020'),
+                'description': 'Fast-curing epoxy resin suitable for quick projects with shorter working time.'
+            },
+            {
+                'name': 'Epoxy Resin (Slow Cure)',
+                'density': Decimal('1.180'),
+                'cost_per_gram': Decimal('0.018'),
+                'description': 'Slow-curing epoxy resin with extended working time, ideal for large complex projects with fewer bubbles.'
+            },
+            {
+                'name': 'Polyurethane Resin',
                 'density': Decimal('1.200'),
-                'cost_per_gram': Decimal('0.0100'),
-                'description': '柔韧性好，耐冲击，适合需要一定弹性的项目'
-            },
-            {
-                'name': '环氧树脂 (低粘度)',
-                'density': Decimal('1.100'),
-                'cost_per_gram': Decimal('0.0090'),
-                'description': '低粘度配方，流动性好，适合精细模具和薄层浇注'
-            },
-            {
-                'name': '环氧树脂 (高强度)',
-                'density': Decimal('1.250'),
-                'cost_per_gram': Decimal('0.0110'),
-                'description': '高强度配方，硬度高，适合承重结构件'
+                'cost_per_gram': Decimal('0.030'),
+                'description': 'Flexible polyurethane resin suitable for projects requiring some elasticity.'
             }
         ]
         
-        for data in resin_types_data:
+        for data in resin_types:
             resin_type, created = ResinType.objects.get_or_create(
                 name=data['name'],
                 defaults=data
             )
             if created:
-                self.stdout.write(f'✓ 创建树脂类型: {resin_type.name}')
+                self.stdout.write(f'Created resin type: {resin_type.name}')
             else:
-                self.stdout.write(f'- 树脂类型已存在: {resin_type.name}')
+                self.stdout.write(f'- Resin type already exists: {resin_type.name}')
         
-        # 创建项目模板
-        templates_data = [
-            # 书签模板
+        # Create project templates
+        templates = [
+            # Bookmark templates
             {
-                'name': '标准书签',
+                'name': 'Classic Bookmark',
                 'template_type': 'bookmark',
-                'length': Decimal('15.000'),
-                'width': Decimal('5.000'),
-                'height': Decimal('0.300'),
-                'description': '标准尺寸书签，适合大多数书籍'
+                'length': Decimal('15.0'),
+                'width': Decimal('5.0'),
+                'height': Decimal('0.3'),
+                'description': 'Standard sized bookmark suitable for most books.'
             },
             {
-                'name': '宽版书签',
+                'name': 'Wide Bookmark',
                 'template_type': 'bookmark',
-                'length': Decimal('18.000'),
-                'width': Decimal('6.000'),
-                'height': Decimal('0.400'),
-                'description': '加宽设计，可容纳更多装饰元素'
+                'length': Decimal('18.0'),
+                'width': Decimal('6.0'),
+                'height': Decimal('0.4'),
+                'description': 'Wider bookmark design that can accommodate more decorative elements.'
             },
             {
-                'name': '迷你书签',
+                'name': 'Mini Bookmark',
                 'template_type': 'bookmark',
-                'length': Decimal('12.000'),
-                'width': Decimal('4.000'),
-                'height': Decimal('0.250'),
-                'description': '小巧设计，适合口袋书'
+                'length': Decimal('12.0'),
+                'width': Decimal('4.0'),
+                'height': Decimal('0.2'),
+                'description': 'Compact bookmark perfect for pocket books or notebooks.'
             },
             
-            # 首饰模板
+            # Jewelry templates
             {
-                'name': '圆形吊坠',
+                'name': 'Round Pendant',
                 'template_type': 'jewelry',
-                'length': Decimal('3.000'),
-                'width': Decimal('3.000'),
-                'height': Decimal('0.800'),
-                'description': '经典圆形吊坠，直径3cm'
+                'length': Decimal('3.0'),
+                'width': Decimal('3.0'),
+                'height': Decimal('0.8'),
+                'description': 'Classic round pendant perfect for necklaces or bracelet charms.'
             },
             {
-                'name': '方形吊坠',
+                'name': 'Square Earrings',
                 'template_type': 'jewelry',
-                'length': Decimal('2.500'),
-                'width': Decimal('2.500'),
-                'height': Decimal('0.600'),
-                'description': '方形设计，现代简约风格'
+                'length': Decimal('2.5'),
+                'width': Decimal('2.5'),
+                'height': Decimal('0.5'),
+                'description': 'Modern square earring design with sleek minimalist style.'
             },
             {
-                'name': '水滴形吊坠',
+                'name': 'Rectangle Brooch',
                 'template_type': 'jewelry',
-                'length': Decimal('4.000'),
-                'width': Decimal('2.500'),
-                'height': Decimal('0.700'),
-                'description': '优雅水滴造型'
+                'length': Decimal('4.0'),
+                'width': Decimal('2.0'),
+                'height': Decimal('0.6'),
+                'description': 'Elegant rectangular brooch suitable for formal occasions.'
             },
             {
-                'name': '戒指 (宽版)',
+                'name': 'Heart Pendant',
                 'template_type': 'jewelry',
-                'length': Decimal('2.000'),
-                'width': Decimal('2.000'),
-                'height': Decimal('1.000'),
-                'description': '宽版戒指设计'
+                'length': Decimal('2.8'),
+                'width': Decimal('2.8'),
+                'height': Decimal('0.7'),
+                'description': 'Romantic heart-shaped pendant design, perfect for couples or keepsakes.'
             },
             {
-                'name': '耳环 (单只)',
+                'name': 'Small Earring (Single)',
                 'template_type': 'jewelry',
                 'length': Decimal('1.500'),
                 'width': Decimal('1.500'),
                 'height': Decimal('0.500'),
-                'description': '小巧耳环，计算单只用量'
+                'description': 'Small earring, calculated for single piece usage'
             },
             
-            # 杯垫模板
+            # Coaster templates
             {
-                'name': '圆形杯垫',
+                'name': 'Round Coaster',
                 'template_type': 'coaster',
-                'length': Decimal('10.000'),
-                'width': Decimal('10.000'),
-                'height': Decimal('0.800'),
-                'description': '标准圆形杯垫，直径10cm'
+                'length': Decimal('10.0'),
+                'width': Decimal('10.0'),
+                'height': Decimal('0.8'),
+                'description': 'Standard round coaster suitable for most cups and mugs.'
             },
             {
-                'name': '方形杯垫',
+                'name': 'Square Coaster',
                 'template_type': 'coaster',
-                'length': Decimal('9.000'),
-                'width': Decimal('9.000'),
-                'height': Decimal('0.600'),
-                'description': '方形杯垫，9x9cm'
+                'length': Decimal('10.0'),
+                'width': Decimal('10.0'),
+                'height': Decimal('0.8'),
+                'description': 'Modern square coaster design with clean and elegant look.'
             },
             {
-                'name': '六边形杯垫',
+                'name': 'Hexagon Coaster',
                 'template_type': 'coaster',
-                'length': Decimal('10.000'),
-                'width': Decimal('8.660'),
-                'height': Decimal('0.700'),
-                'description': '六边形设计，独特造型'
+                'length': Decimal('11.0'),
+                'width': Decimal('9.5'),
+                'height': Decimal('0.9'),
+                'description': 'Unique hexagonal coaster with strong geometric appeal.'
             },
             {
-                'name': '大号杯垫',
+                'name': 'Large Coaster',
                 'template_type': 'coaster',
                 'length': Decimal('12.000'),
                 'width': Decimal('12.000'),
                 'height': Decimal('1.000'),
-                'description': '大号杯垫，适合马克杯'
+                'description': 'Large coaster suitable for mugs'
             },
             
-            # 钥匙扣模板
+            # Keychain templates
             {
-                'name': '圆形钥匙扣',
+                'name': 'Round Keychain',
                 'template_type': 'keychain',
-                'length': Decimal('4.000'),
-                'width': Decimal('4.000'),
-                'height': Decimal('0.600'),
-                'description': '圆形钥匙扣，直径4cm'
+                'length': Decimal('4.0'),
+                'width': Decimal('4.0'),
+                'height': Decimal('0.6'),
+                'description': 'Classic round keychain, easy to carry and use.'
             },
             {
-                'name': '方形钥匙扣',
+                'name': 'Square Keychain',
                 'template_type': 'keychain',
-                'length': Decimal('3.500'),
-                'width': Decimal('3.500'),
-                'height': Decimal('0.500'),
-                'description': '方形钥匙扣'
+                'length': Decimal('3.5'),
+                'width': Decimal('3.5'),
+                'height': Decimal('0.5'),
+                'description': 'Minimalist square keychain design with modern appeal.'
             },
             {
-                'name': '心形钥匙扣',
+                'name': 'Rectangle Keychain',
                 'template_type': 'keychain',
-                'length': Decimal('4.000'),
-                'width': Decimal('3.500'),
-                'height': Decimal('0.600'),
-                'description': '心形设计，情侣款'
-            },
-            {
-                'name': '长方形钥匙扣',
-                'template_type': 'keychain',
-                'length': Decimal('5.000'),
-                'width': Decimal('3.000'),
-                'height': Decimal('0.400'),
-                'description': '长方形设计，可加文字'
+                'length': Decimal('5.0'),
+                'width': Decimal('3.0'),
+                'height': Decimal('0.4'),
+                'description': 'Rectangular keychain perfect for adding text or patterns.'
             },
             
-            # 吊坠模板
+            # Pendant templates
             {
-                'name': '大号圆形吊坠',
+                'name': 'Teardrop Pendant',
                 'template_type': 'pendant',
-                'length': Decimal('5.000'),
-                'width': Decimal('5.000'),
-                'height': Decimal('1.000'),
-                'description': '大号圆形吊坠，直径5cm'
+                'length': Decimal('3.5'),
+                'width': Decimal('2.5'),
+                'height': Decimal('1.0'),
+                'description': 'Elegant teardrop pendant perfect for earrings or necklaces.'
             },
             {
-                'name': '椭圆形吊坠',
+                'name': 'Oval Pendant',
                 'template_type': 'pendant',
-                'length': Decimal('4.500'),
-                'width': Decimal('3.000'),
-                'height': Decimal('0.800'),
-                'description': '椭圆形设计'
+                'length': Decimal('4.0'),
+                'width': Decimal('2.8'),
+                'height': Decimal('0.8'),
+                'description': 'Classic oval pendant with versatile and fashionable design.'
             },
             {
-                'name': '星形吊坠',
+                'name': 'Diamond Pendant',
                 'template_type': 'pendant',
-                'length': Decimal('4.000'),
-                'width': Decimal('4.000'),
-                'height': Decimal('0.700'),
-                'description': '五角星造型'
-            }
+                'length': Decimal('3.2'),
+                'width': Decimal('3.2'),
+                'height': Decimal('0.9'),
+                'description': 'Unique diamond-shaped pendant with strong geometric appeal.'
+            },
         ]
         
-        for data in templates_data:
+        for data in templates:
             template, created = ProjectTemplate.objects.get_or_create(
                 name=data['name'],
                 template_type=data['template_type'],
                 defaults=data
             )
             if created:
-                self.stdout.write(f'✓ 创建项目模板: {template.name}')
+                self.stdout.write(f'Created project template: {template.name}')
             else:
-                self.stdout.write(f'- 项目模板已存在: {template.name}')
+                self.stdout.write(f'- Project template already exists: {template.name}')
         
         self.stdout.write(
             self.style.SUCCESS(
-                f'\n示例数据加载完成！\n'
-                f'- 树脂类型: {ResinType.objects.count()} 个\n'
-                f'- 项目模板: {ProjectTemplate.objects.count()} 个'
+                f'\nSample data loading completed!\n'
+                f'- Resin types: {ResinType.objects.count()}\n'
+                f'- Project templates: {ProjectTemplate.objects.count()}'
             )
         )

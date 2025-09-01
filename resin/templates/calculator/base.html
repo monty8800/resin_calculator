@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <title>
-        {% block title %}树脂计算器{% endblock title %}
+        {% block title %}Resin Calculator{% endblock title %}
     </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="专业的树脂工艺品体积计算器，支持多种项目模板和单位转换" />
+    <meta name="description" content="Professional resin craft volume calculator with multiple project templates and unit conversion" />
     <meta name="author" content="Resin Calculator" />
     <link rel="icon" href="{% static 'images/favicons/favicon.ico' %}" />
     
@@ -48,19 +48,19 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                             </svg>
                         </div>
-                        <span class="text-xl font-bold text-gray-900">树脂计算器</span>
+                        <span class="text-xl font-bold text-gray-900">Resin Calculator</span>
                     </a>
                 </div>
                 
                 <div class="flex items-center space-x-4">
                     <a href="{% url 'calculator:home' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
-                        计算器
+                        Calculator
                     </a>
                     <a href="{% url 'calculator:templates' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
-                        项目模板
+                        Templates
                     </a>
                     <a href="{% url 'calculator:history' %}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
-                        历史记录
+                        History
                     </a>
                     
                     {% if request.user.is_authenticated %}
@@ -132,8 +132,8 @@
     <!-- Footer -->
     <footer class="bg-white border-t mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="text-center text-gray-500 text-sm">
-                <p>&copy; 2024 树脂计算器. 专为北美市场的树脂工艺爱好者和专业人士设计.</p>
+            <div class="text-center text-gray-600">
+                <p>&copy; 2024 Resin Calculator. Designed for North American resin craft enthusiasts.</p>
             </div>
         </div>
     </footer>

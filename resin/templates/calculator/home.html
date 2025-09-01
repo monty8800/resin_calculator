@@ -1,13 +1,13 @@
 {% extends "calculator/base.html" %}
 
-{% block title %}树脂体积计算器{% endblock title %}
+{% block title %}Resin Volume Calculator{% endblock title %}
 
 {% block content %}
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
     <!-- 计算器表单 -->
     <div class="lg:col-span-2">
         <div class="bg-white rounded-lg shadow-sm border p-6">
-            <h1 class="text-2xl font-bold text-gray-900 mb-6">树脂体积计算器</h1>
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">Resin Volume Calculator</h1>
             
             <form method="post" x-data="calculatorForm()" class="space-y-6">
                 {% csrf_token %}
@@ -26,7 +26,7 @@
                         {{ form.template.label }}
                     </label>
                     {{ form.template }}
-                    <p class="mt-1 text-sm text-gray-500">选择预设模板可以快速填入常见项目的尺寸</p>
+                    <p class="mt-1 text-sm text-gray-500">Select a preset template to quickly fill in common project dimensions</p>
                 </div>
 
                 <!-- 单位制选择 -->
@@ -41,19 +41,19 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                         <label for="{{ form.length.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
-                            <span x-text="unitSystem === 'metric' ? '长度 (cm)' : '长度 (in)'"></span>
+                            <span x-text="unitSystem === 'metric' ? 'Length (cm)' : 'Length (in)'"></span>
                         </label>
                         {{ form.length }}
                     </div>
                     <div>
                         <label for="{{ form.width.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
-                            <span x-text="unitSystem === 'metric' ? '宽度 (cm)' : '宽度 (in)'"></span>
+                            <span x-text="unitSystem === 'metric' ? 'Width (cm)' : 'Width (in)'"></span>
                         </label>
                         {{ form.width }}
                     </div>
                     <div>
                         <label for="{{ form.height.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
-                            <span x-text="unitSystem === 'metric' ? '高度 (cm)' : '高度 (in)'"></span>
+                            <span x-text="unitSystem === 'metric' ? 'Height (cm)' : 'Height (in)'"></span>
                         </label>
                         {{ form.height }}
                     </div>
@@ -65,7 +65,7 @@
                         {{ form.resin_type.label }}
                     </label>
                     {{ form.resin_type }}
-                    <p class="mt-1 text-sm text-gray-500">选择树脂类型可以计算重量和成本估算</p>
+                    <p class="mt-1 text-sm text-gray-500">Select resin type to calculate weight and cost estimation</p>
                 </div>
 
                 <!-- 备注 -->
@@ -79,7 +79,7 @@
                 <!-- 提交按钮 -->
                 <div class="flex justify-end">
                     <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-md font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
-                        计算体积
+                        Calculate Volume
                     </button>
                 </div>
             </form>
@@ -91,11 +91,11 @@
         <!-- 计算结果 -->
         {% if calculation_result %}
         <div class="bg-green-50 border border-green-200 rounded-lg p-6">
-            <h3 class="text-lg font-semibold text-green-800 mb-4">计算结果</h3>
+            <h3 class="text-lg font-semibold text-green-800 mb-4">Calculation Results</h3>
             
             <div class="space-y-3">
                 <div class="flex justify-between">
-                    <span class="text-sm text-green-700">体积:</span>
+                    <span class="text-sm text-green-700">Volume:</span>
                     <span class="font-medium text-green-800">
                         {{ calculation_result.volume_cm3|floatformat:3 }} cm³ 
                         ({{ calculation_result.volume_ml|floatformat:3 }} ml)
@@ -104,7 +104,7 @@
                 
                 {% if calculation_result.unit_system == 'imperial' %}
                 <div class="flex justify-between">
-                    <span class="text-sm text-green-700">体积 (英制):</span>
+                    <span class="text-sm text-green-700">Volume (Imperial):</span>
                     <span class="font-medium text-green-800">
                         {{ calculation_result.volume_in3|floatformat:3 }} in³
                         ({{ calculation_result.volume_fl_oz|floatformat:3 }} fl oz)
@@ -114,21 +114,21 @@
                 
                 {% if calculation_result.weight_grams %}
                 <div class="flex justify-between">
-                    <span class="text-sm text-green-700">重量:</span>
+                    <span class="text-sm text-green-700">Weight:</span>
                     <span class="font-medium text-green-800">{{ calculation_result.weight_grams|floatformat:3 }} g</span>
                 </div>
                 {% endif %}
                 
                 {% if calculation_result.estimated_cost %}
                 <div class="flex justify-between">
-                    <span class="text-sm text-green-700">预估成本:</span>
+                    <span class="text-sm text-green-700">Estimated Cost:</span>
                     <span class="font-medium text-green-800">${{ calculation_result.estimated_cost|floatformat:4 }}</span>
                 </div>
                 {% endif %}
                 
                 {% if calculation_result.resin_type %}
                 <div class="flex justify-between">
-                    <span class="text-sm text-green-700">树脂类型:</span>
+                    <span class="text-sm text-green-700">Resin Type:</span>
                     <span class="font-medium text-green-800">{{ calculation_result.resin_type }}</span>
                 </div>
                 {% endif %}
@@ -138,7 +138,7 @@
 
         <!-- 快速模板 -->
         <div class="bg-white rounded-lg shadow-sm border p-6">
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">常用项目模板</h3>
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Popular Project Templates</h3>
             <div class="space-y-2">
                 {% for template in templates|slice:":5" %}
                 <button type="button" 
@@ -153,7 +153,7 @@
             </div>
             <div class="mt-4">
                 <a href="{% url 'calculator:templates' %}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                    查看所有模板 →
+                    View All Templates →
                 </a>
             </div>
         </div>
@@ -161,14 +161,14 @@
         <!-- 树脂类型信息 -->
         {% if resin_types %}
         <div class="bg-white rounded-lg shadow-sm border p-6">
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">可用树脂类型</h3>
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Available Resin Types</h3>
             <div class="space-y-2">
                 {% for resin in resin_types|slice:":3" %}
                 <div class="p-3 bg-gray-50 rounded-md">
                     <div class="font-medium text-gray-900">{{ resin.name }}</div>
-                    <div class="text-sm text-gray-500">密度: {{ resin.density }} g/cm³</div>
+                    <div class="text-sm text-gray-500">Density: {{ resin.density }} g/cm³</div>
                     {% if resin.cost_per_gram %}
-                    <div class="text-sm text-gray-500">成本: ${{ resin.cost_per_gram }}/g</div>
+                    <div class="text-sm text-gray-500">Cost: ${{ resin.cost_per_gram }}/g</div>
                     {% endif %}
                 </div>
                 {% endfor %}
@@ -176,7 +176,7 @@
             {% if request.user.is_authenticated %}
             <div class="mt-4">
                 <a href="{% url 'calculator:manage_resin_types' %}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                    管理树脂类型 →
+                    Manage Resin Types →
                 </a>
             </div>
             {% endif %}
@@ -225,7 +225,7 @@ function loadTemplate(templateId) {
         .then(response => response.json())
         .then(data => {
             if (data.error) {
-                alert('加载模板失败: ' + data.error);
+                alert('Failed to load template: ' + data.error);
                 return;
             }
             
@@ -242,7 +242,7 @@ function loadTemplate(templateId) {
         })
         .catch(error => {
             console.error('Error loading template:', error);
-            alert('加载模板时发生错误');
+            alert('Error occurred while loading template');
         });
 }
 </script>
