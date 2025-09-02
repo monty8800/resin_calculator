@@ -25,6 +25,7 @@ urlpatterns = [
     
     # AJAX接口
     path('api/template/<int:template_id>/', views.get_template_data, name='template_data'),
+    path('api/save-calculation/', views.save_calculation_result, name='save_calculation'),
     
     # 树脂类型管理（需要登录）
     path('resin-types/', views.manage_resin_types, name='manage_resin_types'),

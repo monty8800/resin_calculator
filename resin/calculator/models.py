@@ -202,18 +202,18 @@ class UserFeedback(models.Model):
     
     # 基本信息
     user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True, 
-                            verbose_name="用户", help_text="提交反馈的用户，匿名用户可为空")
-    email = models.EmailField(verbose_name="联系邮箱", help_text="用于回复反馈")
-    subject = models.CharField(max_length=200, verbose_name="反馈主题")
+                            verbose_name="User", help_text="User who submitted the feedback, can be empty for anonymous users")
+    email = models.EmailField(verbose_name="Email", help_text="Email address for feedback response")
+    subject = models.CharField(max_length=200, verbose_name="Subject")
     feedback_type = models.CharField(max_length=20, choices=FEEDBACK_TYPE_CHOICES, 
-                                   default='general', verbose_name="反馈类型")
+                                   default='general', verbose_name="Feedback Type")
     
     # 反馈内容
-    description = models.TextField(verbose_name="详细描述")
-    steps_to_reproduce = models.TextField(blank=True, verbose_name="重现步骤", 
-                                        help_text="如果是Bug报告，请描述重现步骤")
-    expected_behavior = models.TextField(blank=True, verbose_name="期望行为")
-    actual_behavior = models.TextField(blank=True, verbose_name="实际行为")
+    description = models.TextField(verbose_name="Description")
+    steps_to_reproduce = models.TextField(blank=True, verbose_name="Steps to Reproduce", 
+                                        help_text="If this is a bug report, please describe the steps to reproduce")
+    expected_behavior = models.TextField(blank=True, verbose_name="Expected Behavior")
+    actual_behavior = models.TextField(blank=True, verbose_name="Actual Behavior")
     
     # 技术信息
     browser_info = models.CharField(max_length=200, blank=True, verbose_name="浏览器信息")

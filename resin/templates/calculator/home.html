@@ -1,7 +1,80 @@
-{% extends "calculator/base.html" %}
+{% extends 'calculator/base.html' %}
 {% load static %}
 
-{% block title %}Resin Volume Calculator - Free Professional Calculator for Epoxy & UV Resin Projects{% endblock title %}
+{% block title %}Resin Calculator - Calculate Perfect Amounts{% endblock %}
+
+{% block extra_css %}
+<style>
+    .counter-animation {
+        animation: countUp 2s ease-out;
+    }
+    
+    @keyframes countUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 新增动画效果 */
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes gradient {
+        0%, 100% {
+            background-size: 200% 200%;
+            background-position: left center;
+        }
+        50% {
+            background-size: 200% 200%;
+            background-position: right center;
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .animate-fade-in-up {
+        animation: fade-in-up 0.8s ease-out forwards;
+        opacity: 0;
+    }
+
+    .animate-gradient {
+        background: linear-gradient(-45deg, #3b82f6, #8b5cf6, #3b82f6, #8b5cf6);
+        background-size: 400% 400%;
+        animation: gradient 3s ease infinite;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    /* 卡片悬浮效果增强 */
+    .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-hover:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+</style>
+{% endblock %}
 
 {% block description %}Professional resin volume calculator for epoxy, UV resin, and polyurethane projects. Free tool with project templates for jewelry, bookmarks, coasters, and crafts. Calculate volume, weight, and material costs with metric and imperial unit support.{% endblock description %}
 
@@ -38,194 +111,447 @@
 }
 </script>
 
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+{# Hero Section #}
+<section class="mb-12">
+    <div class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 rounded-3xl p-8 md:p-12 border border-blue-100">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div>
+                <div class="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full mb-4">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    Free Professional Tool
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight animate-fade-in-up">
+                    Perfect Resin 
+                    <span class="animate-gradient">
+                        Calculations
+                    </span>
+                    Every Time
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed animate-fade-in-up" style="animation-delay: 0.2s;">
+                    Calculate exact volume, weight, and costs for epoxy, UV resin, and polyurethane projects. 
+                    Trusted by thousands of makers worldwide.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style="animation-delay: 0.4s;">
+                    <a href="#calculator" class="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 hover:scale-105">
+                        <svg class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                        Start Calculating
+                        <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                    <a href="{% url 'calculator:user_guide' %}" class="group inline-flex items-center px-8 py-4 bg-white text-gray-700 font-semibold rounded-xl border-2 border-gray-200 hover:border-blue-300 hover:text-blue-600 transition-all duration-300 shadow-md hover:shadow-xl transform hover:-translate-y-1">
+                        <svg class="w-5 h-5 mr-2 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        View Guide
+                    </a>
+                </div>
+            </div>
+            <div class="text-center lg:text-right animate-fade-in-up" style="animation-delay: 0.6s;">
+                <div class="relative inline-block">
+                    <div class="w-64 h-64 bg-gradient-to-br from-blue-400 to-purple-500 rounded-3xl shadow-2xl transform rotate-6 opacity-20 animate-float"></div>
+                    <div class="absolute inset-0 w-64 h-64 bg-white rounded-3xl shadow-xl flex items-center justify-center transform -rotate-3 hover:rotate-0 transition-transform duration-500">
+                        <div class="text-center">
+                            <svg class="w-20 h-20 text-blue-600 mx-auto mb-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                            <div class="text-2xl font-bold text-gray-900 counter" data-target="10000">0</div>
+                            <div class="text-sm text-gray-600">Calculations Made</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# Features Highlight Section #}
+<section class="mb-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border card-hover animate-fade-in-up" style="animation-delay: 0.8s;">
+            <div class="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl flex items-center justify-center mb-4 shadow-sm">
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Precise Calculations</h3>
+            <p class="text-gray-600 leading-relaxed">Calculate exact volume, weight, and material costs for any resin project with professional accuracy.</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 shadow-sm border card-hover animate-fade-in-up" style="animation-delay: 1.0s;">
+            <div class="w-12 h-12 bg-gradient-to-br from-green-100 to-green-200 rounded-xl flex items-center justify-center mb-4 shadow-sm">
+                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Project Templates</h3>
+            <p class="text-gray-600 leading-relaxed">Pre-built templates for jewelry, bookmarks, coasters, and other popular resin crafts to get started quickly.</p>
+        </div>
+        
+        <div class="bg-white rounded-xl p-6 shadow-sm border card-hover animate-fade-in-up" style="animation-delay: 1.2s;">
+            <div class="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-xl flex items-center justify-center mb-4 shadow-sm">
+                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Save Time & Money</h3>
+            <p class="text-gray-600 leading-relaxed">Reduce waste and avoid costly mistakes with accurate measurements. Track your project history and costs.</p>
+        </div>
+    </div>
+</section>
+
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-8" id="calculator">
     {# 计算器主表单区域：包含项目名称、模板选择、单位制与尺寸输入、树脂类型与备注、提交按钮 #}
-    <div class="lg:col-span-2">
-        <div class="bg-white rounded-lg shadow-sm border p-6">
-            <header class="flex items-center mb-6">
+    <div class="lg:col-span-3">
+        <div class="bg-white rounded-2xl shadow-xl border p-8 card-hover animate-fade-in-up" style="animation-delay: 1.4s;">
+            <header class="flex items-center mb-8">
                 <div class="flex-shrink-0 mr-4">
-                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
-                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg animate-float">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                         </svg>
                     </div>
                 </div>
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900">Professional Resin Volume Calculator</h1>
-                    <p class="text-gray-600 mt-1">Calculate exact volume, weight, and costs for epoxy, UV resin, and polyurethane projects</p>
+                    <h2 class="text-3xl font-bold text-gray-900">Resin Calculator</h2>
+                    <p class="text-gray-600 mt-2">Enter your project details below to get precise calculations</p>
                 </div>
             </header>
             
-            <form method="post" x-data="calculatorForm()" class="space-y-6">
+            <form id="calculator-form" method="post" x-data="{ calculating: false, showError: false, errorMessage: '' }" class="space-y-6">
                 {% csrf_token %}
                 {# 项目名称输入 #}
-                <div>
-                    <label for="{{ form.project_name.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
-                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                        </svg>
+                <div class="group">
+                    <label for="{{ form.project_name.id_for_label }}" class="flex items-center text-sm font-semibold text-gray-700 mb-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center mr-3 group-hover:from-blue-200 group-hover:to-blue-300 transition-all duration-200">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                            </svg>
+                        </div>
                         {{ form.project_name.label }}
                     </label>
-                    {{ form.project_name }}
+                    <div class="relative">
+                        {{ form.project_name }}
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                            </svg>
+                        </div>
+                    </div>
                 </div>
 
                 {# 模板选择下拉框：用于快速预填常见项目尺寸 #}
-                <div>
-                    <label for="{{ form.template.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
-                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                        </svg>
+                <div class="group">
+                    <label for="{{ form.template.id_for_label }}" class="flex items-center text-sm font-semibold text-gray-700 mb-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center mr-3 group-hover:from-green-200 group-hover:to-green-300 transition-all duration-200">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
                         {{ form.template.label }}
                     </label>
-                    {{ form.template }}
-                    <p class="mt-1 text-sm text-gray-500 flex items-center">
-                        <svg class="w-3 h-3 mr-1 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                    <div class="relative">
+                        {{ form.template }}
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-500 flex items-center bg-blue-50 rounded-lg p-2">
+                        <svg class="w-4 h-4 mr-2 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
                         Select a preset template to quickly fill in common project dimensions
                     </p>
                 </div>
 
                 {# 单位制选择：公制/英制切换 #}
-                <div>
-                    <label for="{{ form.unit_system.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
-                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l3-1m-3 1l-3-1"></path>
-                        </svg>
+                <div class="group">
+                    <label for="{{ form.unit_system.id_for_label }}" class="flex items-center text-sm font-semibold text-gray-700 mb-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center mr-3 group-hover:from-purple-200 group-hover:to-purple-300 transition-all duration-200">
+                            <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l3-1m-3 1l-3-1"></path>
+                            </svg>
+                        </div>
                         {{ form.unit_system.label }}
                     </label>
-                    {{ form.unit_system }}
+                    <div class="relative">
+                        {{ form.unit_system }}
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
                 </div>
 
                 {# 尺寸输入：根据单位制显示对应标签 #}
-                <div>
-                    <h3 class="flex items-center text-sm font-medium text-gray-700 mb-4">
-                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
-                        </svg>
+                <div class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-xl p-6 border border-gray-200">
+                    <h3 class="flex items-center text-lg font-semibold text-gray-800 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-indigo-100 to-indigo-200 rounded-xl flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                            </svg>
+                        </div>
                         Project Dimensions
                     </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label for="{{ form.length.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
-                                <svg class="w-3 h-3 mr-1 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                <span x-text="unitSystem === 'metric' ? 'Length (cm)' : 'Length (in)'"></span>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="group">
+                            <label for="{{ form.length.id_for_label }}" class="flex items-center text-sm font-semibold text-gray-700 mb-3">
+                                <div class="w-6 h-6 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center mr-2 group-hover:from-blue-200 group-hover:to-blue-300 transition-all duration-200">
+                                    <svg class="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <span class="unit-label-length">Length</span>
                             </label>
-                            {{ form.length }}
+                            <div class="relative">
+                                {{ form.length }}
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                    <span class="text-gray-400 text-sm unit-suffix">cm</span>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <label for="{{ form.width.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
-                                <svg class="w-3 h-3 mr-1 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                <span x-text="unitSystem === 'metric' ? 'Width (cm)' : 'Width (in)'"></span>
+                        <div class="group">
+                            <label for="{{ form.width.id_for_label }}" class="flex items-center text-sm font-semibold text-gray-700 mb-3">
+                                <div class="w-6 h-6 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center mr-2 group-hover:from-green-200 group-hover:to-green-300 transition-all duration-200">
+                                    <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <span class="unit-label-width">Width</span>
                             </label>
-                            {{ form.width }}
+                            <div class="relative">
+                                {{ form.width }}
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                    <span class="text-gray-400 text-sm unit-suffix">cm</span>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <label for="{{ form.height.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
-                                <svg class="w-3 h-3 mr-1 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                <span x-text="unitSystem === 'metric' ? 'Height (cm)' : 'Height (in)'"></span>
+                        <div class="group">
+                            <label for="{{ form.height.id_for_label }}" class="flex items-center text-sm font-semibold text-gray-700 mb-3">
+                                <div class="w-6 h-6 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center mr-2 group-hover:from-purple-200 group-hover:to-purple-300 transition-all duration-200">
+                                    <svg class="w-3 h-3 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <span class="unit-label-height">Height</span>
                             </label>
-                            {{ form.height }}
+                            <div class="relative">
+                                {{ form.height }}
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                    <span class="text-gray-400 text-sm unit-suffix">cm</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 {# 树脂类型选择（可选）：用于重量与成本估算 #}
-                <div>
-                    <label for="{{ form.resin_type.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
-                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                        </svg>
+                <div class="group">
+                    <label for="{{ form.resin_type.id_for_label }}" class="flex items-center text-sm font-semibold text-gray-700 mb-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-orange-100 to-orange-200 rounded-lg flex items-center justify-center mr-3 group-hover:from-orange-200 group-hover:to-orange-300 transition-all duration-200">
+                            <svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            </svg>
+                        </div>
                         {{ form.resin_type.label }}
                     </label>
-                    {{ form.resin_type }}
-                    <p class="mt-1 text-sm text-gray-500 flex items-center">
-                        <svg class="w-3 h-3 mr-1 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                    <div class="relative">
+                        {{ form.resin_type }}
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-500 flex items-center bg-orange-50 rounded-lg p-2">
+                        <svg class="w-4 h-4 mr-2 text-orange-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
                         </svg>
-                        Select resin type to calculate weight and cost estimation
+                        Optional: Select resin type for weight and cost estimation
                     </p>
                 </div>
 
                 {# 备注信息（可选） #}
-                <div>
-                    <label for="{{ form.notes.id_for_label }}" class="flex items-center text-sm font-medium text-gray-700 mb-2">
-                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                        </svg>
+                <div class="group">
+                    <label for="{{ form.notes.id_for_label }}" class="flex items-center text-sm font-semibold text-gray-700 mb-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-teal-100 to-teal-200 rounded-lg flex items-center justify-center mr-3 group-hover:from-teal-200 group-hover:to-teal-300 transition-all duration-200">
+                            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                        </div>
                         {{ form.notes.label }}
                     </label>
-                    {{ form.notes }}
+                    <div class="relative">
+                        {{ form.notes }}
+                        <div class="absolute top-3 right-3 pointer-events-none">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-500 flex items-center bg-teal-50 rounded-lg p-2">
+                        <svg class="w-4 h-4 mr-2 text-teal-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                        </svg>
+                        Optional: Add any additional notes about your project
+                    </p>
                 </div>
 
                 {# 提交按钮：执行体积计算 #}
-                <div class="flex justify-end">
-                    <button type="submit" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform hover:scale-105 transition-all duration-200 flex items-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="flex justify-center mt-8">
+                    <button type="button" id="calculate-btn" class="group relative bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 text-white px-12 py-4 rounded-xl font-semibold text-lg hover:from-blue-700 hover:via-purple-700 hover:to-indigo-700 focus:outline-none focus:ring-4 focus:ring-blue-300 focus:ring-offset-2 transform hover:scale-105 hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center space-x-3" :disabled="calculating">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-400 via-purple-400 to-indigo-400 rounded-xl opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                        <svg class="w-6 h-6 group-hover:rotate-12 transition-transform duration-300" :class="{'animate-spin': calculating}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                         </svg>
-                        <span>Calculate Volume</span>
+                        <span class="relative z-10" x-text="calculating ? 'Calculating...' : 'Calculate Volume'">Calculate Volume</span>
+                        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-show="!calculating">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
                     </button>
+                </div>
+                
+                {# 错误提示区域 #}
+                <div x-show="showError" x-transition class="bg-red-50 border border-red-200 rounded-lg p-4 mt-4">
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-red-700 font-medium" x-text="errorMessage"></span>
+                    </div>
                 </div>
             </form>
         </div>
     </div>
 
-    {# 右侧信息面板：计算结果、热门模板、最近记录 #}
-    <div class="space-y-6">
+    {# 右侧信息面板：计算结果、热门模板 #}
+    <div class="lg:col-span-2 space-y-6">
         {# 计算结果展示卡片（提交后显示） #}
-        {% if calculation_result %}
-        <div class="bg-green-50 border border-green-200 rounded-lg p-6">
-            <h3 class="text-lg font-semibold text-green-800 mb-4">Calculation Results</h3>
+        <div id="calculation-results" class="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-200 rounded-2xl p-6 shadow-lg animate-fade-in-up" {% if not calculation_result %}style="display: none;"{% endif %}>
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mr-3">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-green-800">Calculation Results</h3>
+            </div>
             
-            <div class="space-y-3">
-                <div class="flex justify-between">
-                    <span class="text-sm text-green-700">Volume:</span>
-                    <span class="font-medium text-green-800">
-                        {{ calculation_result.volume_cm3|floatformat:3 }} cm³ 
-                        ({{ calculation_result.volume_ml|floatformat:3 }} ml)
-                    </span>
+            <div class="space-y-4">
+                <div class="bg-white rounded-xl p-4 border border-green-100 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center mr-3">
+                                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-700">Volume</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-green-800 text-lg volume-display">{{ calculation_result.volume_cm3|floatformat:3 }} cm³</div>
+                            <div class="text-sm text-gray-500">({{ calculation_result.volume_ml|floatformat:3 }} ml)</div>
+                        </div>
+                    </div>
                 </div>
                 
                 {% if calculation_result.unit_system == 'imperial' %}
-                <div class="flex justify-between">
-                    <span class="text-sm text-green-700">Volume (Imperial):</span>
-                    <span class="font-medium text-green-800">
-                        {{ calculation_result.volume_in3|floatformat:3 }} in³
-                        ({{ calculation_result.volume_fl_oz|floatformat:3 }} fl oz)
-                    </span>
+                <div class="bg-white rounded-xl p-4 border border-green-100 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center mr-3">
+                                <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l3-1m-3 1l-3-1"></path>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-700">Volume (Imperial)</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-green-800 text-lg">{{ calculation_result.volume_in3|floatformat:3 }} in³</div>
+                            <div class="text-sm text-gray-500">({{ calculation_result.volume_fl_oz|floatformat:3 }} fl oz)</div>
+                        </div>
+                    </div>
                 </div>
                 {% endif %}
                 
                 {% if calculation_result.weight_grams %}
-                <div class="flex justify-between">
-                    <span class="text-sm text-green-700">Weight:</span>
-                    <span class="font-medium text-green-800">{{ calculation_result.weight_grams|floatformat:3 }} g</span>
+                <div class="bg-white rounded-xl p-4 border border-green-100 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-orange-100 to-orange-200 rounded-lg flex items-center justify-center mr-3">
+                                <svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l3-1m-3 1l-3-1"></path>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-700">Weight</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-green-800 text-lg weight-display">{{ calculation_result.weight_grams|floatformat:3 }} g</div>
+                        </div>
+                    </div>
                 </div>
                 {% endif %}
                 
                 {% if calculation_result.estimated_cost %}
-                <div class="flex justify-between">
-                    <span class="text-sm text-green-700">Estimated Cost:</span>
-                    <span class="font-medium text-green-800">${{ calculation_result.estimated_cost|floatformat:4 }}</span>
+                <div class="bg-white rounded-xl p-4 border border-green-100 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg flex items-center justify-center mr-3">
+                                <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-700">Estimated Cost</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-green-800 text-lg cost-display">${{ calculation_result.estimated_cost|floatformat:2 }}</div>
+                        </div>
+                    </div>
                 </div>
                 {% endif %}
                 
                 {% if calculation_result.resin_type %}
-                <div class="flex justify-between">
-                    <span class="text-sm text-green-700">Resin Type:</span>
-                    <span class="font-medium text-green-800">{{ calculation_result.resin_type }}</span>
+                <div class="bg-white rounded-xl p-4 border border-green-100 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-teal-100 to-teal-200 rounded-lg flex items-center justify-center mr-3">
+                                <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-700">Resin Type</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-green-800 text-lg">{{ calculation_result.resin_type }}</div>
+                        </div>
+                    </div>
                 </div>
                 {% endif %}
             </div>
+            
+            {# 操作按钮区域 #}
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="saveCalculationResult()" class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-blue-700 transition-all duration-200 flex items-center justify-center space-x-2 shadow-md hover:shadow-lg">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                    <span>Save Result</span>
+                </button>
+                <button type="button" onclick="shareCalculationResult()" class="flex-1 bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-3 rounded-xl font-semibold hover:from-green-600 hover:to-green-700 transition-all duration-200 flex items-center justify-center space-x-2 shadow-md hover:shadow-lg">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+                    </svg>
+                    <span>Share</span>
+                </button>
+            </div>
         </div>
-        {% endif %}
 
         {# 热门项目模板列表（便捷加载到表单） #}
         <div class="bg-white rounded-lg shadow-sm border p-6">
@@ -270,217 +596,453 @@
             </div>
         </div>
 
-        {# 最近计算记录列表 #}
-        {% if recent_calculations %}
-        <div class="bg-white rounded-lg shadow-sm border p-6">
-            <div class="flex items-center mb-4">
-                <div class="flex-shrink-0 mr-3">
-                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
-                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                </div>
-                <h3 class="text-lg font-semibold text-gray-900">Recent Calculations</h3>
-            </div>
-            <div class="space-y-3">
-                {% for calc in recent_calculations %}
-                <div class="p-3 bg-gray-50 rounded-md hover:bg-gray-100 transition-colors group">
-                    <div class="flex justify-between items-start">
-                        <div class="flex-1">
-                            <div class="font-medium text-gray-900 group-hover:text-blue-600 flex items-center">
-                                <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                                </svg>
-                                {% if calc.project_name %}
-                                    {{ calc.project_name }}
-                                {% else %}
-                                    Calculation #{{ calc.id }}
-                                {% endif %}
-                            </div>
-                            <div class="text-sm text-gray-500 mt-1 flex items-center">
-                                <svg class="w-3 h-3 mr-1 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
-                                </svg>
-                                {{ calc.length|floatformat:1 }} × {{ calc.width|floatformat:1 }} × {{ calc.height|floatformat:1 }} cm
-                            </div>
-                            <div class="text-sm text-gray-600 mt-1 flex items-center">
-                                <svg class="w-3 h-3 mr-1 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                Volume: {{ calc.volume_cm3|floatformat:1 }} cm³ ({{ calc.volume_ml|floatformat:1 }} ml)
-                            </div>
-                            {% if calc.resin_type %}
-                            <div class="text-xs text-gray-500 mt-1 flex items-center">
-                                <svg class="w-3 h-3 mr-1 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                                </svg>
-                                Resin: {{ calc.resin_type.name }}
-                            </div>
-                            {% endif %}
-                        </div>
-                        <div class="text-right">
-                            <div class="text-xs text-gray-400 flex items-center">
-                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                                {{ calc.created_at|date:"M d, H:i" }}
-                            </div>
-                            <a href="{% url 'calculator:detail' calc.id %}" 
-                               class="text-xs text-blue-600 hover:text-blue-800 mt-1 inline-block">
-                                View Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-            <div class="mt-4">
-                {% if request.user.is_authenticated %}
-                    <a href="{% url 'calculator:my_history' %}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                        View All History →
-                    </a>
-                {% else %}
-                    <a href="{% url 'calculator:history' %}" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                        View All History →
-                    </a>
-                {% endif %}
-            </div>
-        </div>
-        {% else %}
-        <div class="bg-white rounded-lg shadow-sm border p-6">
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Calculations</h3>
-            <div class="text-center py-8">
-                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                </svg>
-                <h4 class="mt-2 text-sm font-medium text-gray-900">No calculations yet</h4>
-                <p class="mt-1 text-sm text-gray-500">Start by calculating your first resin project above.</p>
-            </div>
-        </div>
-        {% endif %}
     </div>
 </div>
 
 
-{# 环氧树脂使用技巧部分 #}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-gray-50">
-    <div class="text-center mb-8">
-        <h2 class="text-3xl font-bold text-gray-900">Epoxy Resin Tips & Best Practices</h2>
-        <p class="mt-2 text-lg text-gray-600">Professional tips for successful resin projects</p>
+{# Recent Calculations Section #}
+{% if recent_calculations %}
+<section id="recent-calculations-section" class="mt-16 mb-16">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900">Recent Calculations</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Your latest resin project calculations and results</p>
     </div>
     
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {# 技巧 1: 温度控制 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for calc in recent_calculations %}
+        <div class="bg-white rounded-xl shadow-lg border p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group">
             <div class="flex items-center mb-4">
-                <div class="bg-red-100 rounded-lg p-2">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center mr-3 shadow-sm">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                        {% if calc.project_name %}
+                            {{ calc.project_name }}
+                        {% else %}
+                            Calculation #{{ calc.id }}
+                        {% endif %}
+                    </h3>
+                    <div class="text-xs text-gray-400 flex items-center mt-1">
+                        <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        {{ calc.created_at|date:"M d, H:i" }}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                        </svg>
+                        <span class="text-sm text-gray-600">Dimensions</span>
+                    </div>
+                    <span class="text-sm font-medium text-gray-900">{{ calc.length|floatformat:1 }} × {{ calc.width|floatformat:1 }} × {{ calc.height|floatformat:1 }} cm</span>
+                </div>
+                
+                <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-sm text-blue-700 font-medium">Volume</span>
+                    </div>
+                    <span class="text-sm font-bold text-blue-800">{{ calc.volume_cm3|floatformat:1 }} cm³</span>
+                </div>
+                
+                {% if calc.resin_type %}
+                <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                    <div class="flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                        <span class="text-sm text-purple-700 font-medium">Resin Type</span>
+                    </div>
+                    <span class="text-sm font-medium text-purple-800">{{ calc.resin_type.name }}</span>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-gray-100">
+                <a href="{% url 'calculator:detail' calc.id %}" 
+                   class="w-full inline-flex items-center justify-center px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-sm font-medium rounded-lg hover:from-blue-600 hover:to-indigo-700 transition-all duration-200 transform hover:scale-105">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    View Details
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-8">
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'calculator:my_history' %}" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 font-medium rounded-lg hover:from-gray-200 hover:to-gray-300 transition-all duration-200 transform hover:scale-105">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                View All History
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+            </a>
+        {% else %}
+            <a href="{% url 'calculator:history' %}" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 font-medium rounded-lg hover:from-gray-200 hover:to-gray-300 transition-all duration-200 transform hover:scale-105">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                View All History
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+            </a>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+{# 统计数据展示部分 #}
+<section class="mt-16 mb-16">
+    <div class="bg-gradient-to-r from-gray-900 to-blue-900 rounded-3xl p-8 md:p-12 text-white">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold mb-4">Trusted by Creators Worldwide</h2>
+            <p class="text-blue-100 text-lg">Join thousands of makers who rely on our precision calculator</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="transform hover:scale-105 transition-transform">
+                <div class="text-4xl font-bold text-blue-400 mb-2">10K+</div>
+                <div class="text-blue-100">Calculations Made</div>
+            </div>
+            <div class="transform hover:scale-105 transition-transform">
+                <div class="text-4xl font-bold text-green-400 mb-2">50+</div>
+                <div class="text-blue-100">Project Templates</div>
+            </div>
+            <div class="transform hover:scale-105 transition-transform">
+                <div class="text-4xl font-bold text-purple-400 mb-2">100+</div>
+                <div class="text-blue-100">Resin Types</div>
+            </div>
+            <div class="transform hover:scale-105 transition-transform">
+                <div class="text-4xl font-bold text-orange-400 mb-2">24/7</div>
+                <div class="text-blue-100">Available</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# 环氧树脂使用技巧部分 #}
+<section class="mb-16">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900">Epoxy Resin Tips & Best Practices</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Professional tips for successful resin projects from industry experts</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {# 技巧 1: 温度控制 #}
+        <div class="bg-white rounded-xl shadow-lg border p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div class="flex items-center mb-4">
+                <div class="bg-gradient-to-br from-red-100 to-orange-100 rounded-xl p-3 shadow-sm">
                     <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 00-2-2z"></path>
                     </svg>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 ml-3">Temperature Control</h3>
+                <h3 class="text-xl font-semibold text-gray-900 ml-4">Temperature Control</h3>
             </div>
-            <ul class="text-sm text-gray-600 space-y-2">
-                <li>• Work in 70-75°F (21-24°C) environment</li>
-                <li>• Warm resin and hardener to room temperature</li>
-                <li>• Cold resin is thicker and harder to mix</li>
-                <li>• Hot conditions accelerate curing time</li>
+            <ul class="text-sm text-gray-600 space-y-3">
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Work in 70-75°F (21-24°C) environment</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Warm resin and hardener to room temperature</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Cold resin is thicker and harder to mix</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Hot conditions accelerate curing time</span>
+                </li>
             </ul>
         </div>
 
         {# 技巧 2: 混合比例 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+        <div class="bg-white rounded-xl shadow-lg border p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
             <div class="flex items-center mb-4">
-                <div class="bg-blue-100 rounded-lg p-2">
+                <div class="bg-gradient-to-br from-blue-100 to-indigo-100 rounded-xl p-3 shadow-sm">
                     <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l3-1m-3 1l-3-1"></path>
                     </svg>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 ml-3">Mixing Ratios</h3>
+                <h3 class="text-xl font-semibold text-gray-900 ml-4">Mixing Ratios</h3>
             </div>
-            <ul class="text-sm text-gray-600 space-y-2">
-                <li>• Always follow manufacturer's ratio exactly</li>
-                <li>• Use digital scale for accuracy (by weight)</li>
-                <li>• Mix thoroughly for 2-3 minutes minimum</li>
-                <li>• Scrape sides and bottom of container</li>
+            <ul class="text-sm text-gray-600 space-y-3">
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Always follow manufacturer's ratio exactly</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Use digital scale for accuracy (by weight)</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Mix thoroughly for 2-3 minutes minimum</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Scrape sides and bottom of container</span>
+                </li>
             </ul>
         </div>
 
         {# 技巧 3: 气泡处理 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+        <div class="bg-white rounded-xl shadow-lg border p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
             <div class="flex items-center mb-4">
-                <div class="bg-green-100 rounded-lg p-2">
+                <div class="bg-gradient-to-br from-green-100 to-emerald-100 rounded-xl p-3 shadow-sm">
                     <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                     </svg>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 ml-3">Bubble Prevention</h3>
+                <h3 class="text-xl font-semibold text-gray-900 ml-4">Bubble Prevention</h3>
             </div>
-            <ul class="text-sm text-gray-600 space-y-2">
-                <li>• Pour slowly in thin stream</li>
-                <li>• Use heat gun or torch to pop surface bubbles</li>
-                <li>• Vacuum chamber for professional results</li>
-                <li>• Add 5-10% extra resin for waste allowance</li>
+            <ul class="text-sm text-gray-600 space-y-3">
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Pour slowly in thin stream</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Use heat gun or torch to pop surface bubbles</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Vacuum chamber for professional results</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-green-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Add 5-10% extra resin for waste allowance</span>
+                </li>
             </ul>
         </div>
 
         {# 技巧 4: 安全防护 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+        <div class="bg-white rounded-xl shadow-lg border p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
             <div class="flex items-center mb-4">
-                <div class="bg-yellow-100 rounded-lg p-2">
+                <div class="bg-gradient-to-br from-yellow-100 to-orange-100 rounded-xl p-3 shadow-sm">
                     <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16c-.77.833.192 2.5 1.732 2.5z"></path>
                     </svg>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 ml-3">Safety First</h3>
+                <h3 class="text-xl font-semibold text-gray-900 ml-4">Safety First</h3>
             </div>
-            <ul class="text-sm text-gray-600 space-y-2">
-                <li>• Wear nitrile gloves and safety glasses</li>
-                <li>• Work in well-ventilated area</li>
-                <li>• Keep skin contact to minimum</li>
-                <li>• Have acetone ready for cleanup</li>
+            <ul class="text-sm text-gray-600 space-y-3">
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Wear nitrile gloves and safety glasses</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Work in well-ventilated area</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Keep skin contact to minimum</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Have acetone ready for cleanup</span>
+                </li>
             </ul>
         </div>
 
         {# 技巧 5: 固化时间 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+        <div class="bg-white rounded-xl shadow-lg border p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
             <div class="flex items-center mb-4">
-                <div class="bg-purple-100 rounded-lg p-2">
+                <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-xl p-3 shadow-sm">
                     <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 ml-3">Curing Time</h3>
+                <h3 class="text-xl font-semibold text-gray-900 ml-4">Curing Time</h3>
             </div>
-            <ul class="text-sm text-gray-600 space-y-2">
-                <li>• Thin pours: 12-24 hours full cure</li>
-                <li>• Thick pours: 24-72 hours full cure</li>
-                <li>• Higher temperatures speed curing</li>
-                <li>• Don't rush - patience gives best results</li>
+            <ul class="text-sm text-gray-600 space-y-3">
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-purple-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Thin pours: 12-24 hours full cure</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-purple-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Thick pours: 24-72 hours full cure</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-purple-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Higher temperatures speed curing</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-purple-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Don't rush - patience gives best results</span>
+                </li>
             </ul>
         </div>
 
         {# 技巧 6: 常见问题排查 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6 hover:shadow-md transition-shadow">
+        <div class="bg-white rounded-xl shadow-lg border p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
             <div class="flex items-center mb-4">
-                <div class="bg-orange-100 rounded-lg p-2">
+                <div class="bg-gradient-to-br from-orange-100 to-red-100 rounded-xl p-3 shadow-sm">
                     <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                 </div>
-                <h3 class="text-lg font-semibold text-gray-900 ml-3">Troubleshooting</h3>
+                <h3 class="text-xl font-semibold text-gray-900 ml-4">Troubleshooting</h3>
             </div>
-            <ul class="text-sm text-gray-600 space-y-2">
-                <li>• Sticky surface: Incorrect mixing ratio</li>
-                <li>• Cloudy resin: Moisture or temperature issues</li>
-                <li>• Soft spots: Incomplete mixing</li>
-                <li>• Cracking: Too thick pour or rapid temperature change</li>
+            <ul class="text-sm text-gray-600 space-y-3">
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-orange-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Sticky surface: Incorrect mixing ratio</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-orange-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Cloudy resin: Moisture or temperature issues</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-orange-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Soft spots: Incomplete mixing</span>
+                </li>
+                <li class="flex items-start space-x-2">
+                    <span class="w-1.5 h-1.5 bg-orange-500 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>Cracking: Too thick pour or rapid temperature change</span>
+                </li>
             </ul>
         </div>
     </div>
 </div>
+
+{# 用户证言部分 #}
+<section class="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                Trusted by <span class="text-blue-600">Creators Worldwide</span>
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                See what our community of makers and professionals have to say about their experience
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {# 证言 1 #}
+            <div class="bg-white rounded-2xl p-6 shadow-lg border card-hover animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <blockquote class="text-gray-700 mb-4 leading-relaxed">
+                    "This calculator has saved me so much time and material waste! The templates are perfect for my jewelry business. I can quickly calculate exactly how much resin I need for each batch."
+                </blockquote>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center">
+                        <span class="text-white font-semibold text-sm">SM</span>
+                    </div>
+                    <div class="ml-3">
+                        <div class="font-semibold text-gray-900">Sarah Mitchell</div>
+                        <div class="text-sm text-gray-500">Jewelry Designer</div>
+                    </div>
+                </div>
+            </div>
+            
+            {# 证言 2 #}
+            <div class="bg-white rounded-2xl p-6 shadow-lg border card-hover animate-fade-in-up" style="animation-delay: 0.4s;">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <blockquote class="text-gray-700 mb-4 leading-relaxed">
+                    "As a professional woodworker, accuracy is everything. This tool helps me estimate costs and materials perfectly for client projects. The imperial/metric conversion is a lifesaver!"
+                </blockquote>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center">
+                        <span class="text-white font-semibold text-sm">MJ</span>
+                    </div>
+                    <div class="ml-3">
+                        <div class="font-semibold text-gray-900">Mike Johnson</div>
+                        <div class="text-sm text-gray-500">Professional Woodworker</div>
+                    </div>
+                </div>
+            </div>
+            
+            {# 证言 3 #}
+            <div class="bg-white rounded-2xl p-6 shadow-lg border card-hover animate-fade-in-up" style="animation-delay: 0.6s;">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <blockquote class="text-gray-700 mb-4 leading-relaxed">
+                    "I love how easy it is to use! Even as a beginner, I can get professional results. The tips section taught me so much about avoiding common mistakes."
+                </blockquote>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-teal-500 rounded-full flex items-center justify-center">
+                        <span class="text-white font-semibold text-sm">AL</span>
+                    </div>
+                    <div class="ml-3">
+                        <div class="font-semibold text-gray-900">Alex Lee</div>
+                        <div class="text-sm text-gray-500">DIY Enthusiast</div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</section>
 
 {# 树脂品牌展示部分 - Alpine.js 动态渲染 #}
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" x-data="brandShowcase()">
@@ -532,24 +1094,44 @@
 </section>
 
 {# FAQ部分 #}    
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" x-data="{ openFaq: null }">
-    <header class="text-center mb-8">
-        <h2 class="text-3xl font-bold text-gray-900">Frequently Asked Questions</h2>
-        <p class="mt-2 text-lg text-gray-600">Common questions about resin calculations</p>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-gradient-to-br from-gray-50 to-blue-50" x-data="{ openFaq: null }">
+    <header class="text-center mb-12">
+        <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl mb-6 shadow-lg">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+        </div>
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Get answers to common questions about resin calculations and best practices</p>
     </header>
-        <div class="space-y-4">
+    <div class="max-w-4xl mx-auto">
+        <div class="space-y-6">
             {# FAQ 1: 单位转换 #}
-            <div class="bg-white rounded-lg shadow-sm border">
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group" :class="{ 'ring-2 ring-blue-500 ring-opacity-50': openFaq === 1 }">
                 <button @click="openFaq = openFaq === 1 ? null : 1" 
-                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
-                    <span class="text-lg font-medium text-gray-900">How do I convert between metric and imperial units?</span>
-                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
-                         :class="{ 'rotate-180': openFaq === 1 }" 
+                        class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset rounded-xl transition-all duration-300">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center group-hover:from-blue-200 group-hover:to-blue-300 transition-all duration-300">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l3-1m-3 1l-3-1"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-semibold text-gray-900 group-hover:text-blue-700 transition-colors duration-300">How do I convert between metric and imperial units?</span>
+                    </div>
+                    <svg class="w-6 h-6 text-gray-400 transform transition-all duration-300 group-hover:text-blue-500" 
+                         :class="{ 'rotate-180 text-blue-500': openFaq === 1 }" 
                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
                 </button>
-                <div x-show="openFaq === 1" x-transition class="px-6 pb-4">
+                <div x-show="openFaq === 1" 
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 transform -translate-y-2"
+                     x-transition:enter-end="opacity-100 transform translate-y-0"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 transform translate-y-0"
+                     x-transition:leave-end="opacity-0 transform -translate-y-2"
+                     class="px-8 pb-6 border-t border-gray-100">
                     <p class="text-gray-700">
                         Our calculator automatically handles unit conversions. Simply select your preferred unit system (metric or imperial) 
                         and enter dimensions in that system. The calculator will convert everything internally and display results in both units.
@@ -563,128 +1145,310 @@
             </div>
 
             {# FAQ 2: 树脂密度 #}
-            <div class="bg-white rounded-lg shadow-sm border">
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group" :class="{ 'ring-2 ring-purple-500 ring-opacity-50': openFaq === 2 }">
                 <button @click="openFaq = openFaq === 2 ? null : 2" 
-                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
-                    <span class="text-lg font-medium text-gray-900">What density should I use for my resin?</span>
-                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
-                         :class="{ 'rotate-180': openFaq === 2 }" 
+                        class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-inset rounded-xl transition-all duration-300">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center group-hover:from-purple-200 group-hover:to-purple-300 transition-all duration-300">
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-semibold text-gray-900 group-hover:text-purple-700 transition-colors duration-300">What density should I use for my resin?</span>
+                    </div>
+                    <svg class="w-6 h-6 text-gray-400 transform transition-all duration-300 group-hover:text-purple-500" 
+                         :class="{ 'rotate-180 text-purple-500': openFaq === 2 }" 
                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
                 </button>
-                <div x-show="openFaq === 2" x-transition class="px-6 pb-4">
-                    <p class="text-gray-700 mb-3">
-                        Resin density varies by type and brand. Here are typical ranges:
-                    </p>
-                    <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
-                        <li><strong>Epoxy Resin:</strong> 1.1 - 1.3 g/cm³</li>
-                        <li><strong>Polyester Resin:</strong> 1.2 - 1.4 g/cm³</li>
-                        <li><strong>UV Resin:</strong> 1.0 - 1.2 g/cm³</li>
-                        <li><strong>Polyurethane Resin:</strong> 1.0 - 1.2 g/cm³</li>
-                    </ul>
-                    <p class="mt-3 text-sm text-gray-600">
-                        Check your resin manufacturer's datasheet for exact density values.
-                    </p>
+                <div x-show="openFaq === 2" 
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 transform -translate-y-2"
+                     x-transition:enter-end="opacity-100 transform translate-y-0"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 transform translate-y-0"
+                     x-transition:leave-end="opacity-0 transform -translate-y-2"
+                     class="px-8 pb-6 border-t border-gray-100">
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 mb-4">
+                        <p class="text-gray-700 mb-3 font-medium">
+                            Resin density varies by type and brand. Here are typical ranges:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="bg-white rounded-lg p-3 border border-purple-100">
+                                <div class="font-semibold text-purple-700">Epoxy Resin</div>
+                                <div class="text-sm text-gray-600">1.1 - 1.3 g/cm³</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 border border-purple-100">
+                                <div class="font-semibold text-purple-700">Polyester Resin</div>
+                                <div class="text-sm text-gray-600">1.2 - 1.4 g/cm³</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 border border-purple-100">
+                                <div class="font-semibold text-purple-700">UV Resin</div>
+                                <div class="text-sm text-gray-600">1.0 - 1.2 g/cm³</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 border border-purple-100">
+                                <div class="font-semibold text-purple-700">Polyurethane Resin</div>
+                                <div class="text-sm text-gray-600">1.0 - 1.2 g/cm³</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-amber-50 rounded-lg border border-amber-200">
+                        <svg class="w-5 h-5 text-amber-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        <p class="text-sm text-amber-700">
+                            Always check your resin manufacturer's datasheet for exact density values.
+                        </p>
+                    </div>
                 </div>
             </div>
 
             {# FAQ 3: 计算准确性 #}
-            <div class="bg-white rounded-lg shadow-sm border">
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group" :class="{ 'ring-2 ring-green-500 ring-opacity-50': openFaq === 3 }">
                 <button @click="openFaq = openFaq === 3 ? null : 3" 
-                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
-                    <span class="text-lg font-medium text-gray-900">How accurate are the volume calculations?</span>
-                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
-                         :class="{ 'rotate-180': openFaq === 3 }" 
+                        class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-inset rounded-xl transition-all duration-300">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center group-hover:from-green-200 group-hover:to-green-300 transition-all duration-300">
+                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-semibold text-gray-900 group-hover:text-green-700 transition-colors duration-300">How accurate are the volume calculations?</span>
+                    </div>
+                    <svg class="w-6 h-6 text-gray-400 transform transition-all duration-300 group-hover:text-green-500" 
+                         :class="{ 'rotate-180 text-green-500': openFaq === 3 }" 
                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
                 </button>
-                <div x-show="openFaq === 3" x-transition class="px-6 pb-4">
-                    <p class="text-gray-700 mb-3">
-                        Our calculator provides precise mathematical calculations for rectangular volumes (length × width × height). 
-                        However, consider these factors:
-                    </p>
-                    <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
-                        <li>Add 5-10% extra resin to account for mixing waste and air bubbles</li>
-                        <li>Complex shapes may require different calculation methods</li>
-                        <li>Mold thickness and taper can affect actual volume needed</li>
-                        <li>Always measure your molds for best accuracy</li>
-                    </ul>
+                <div x-show="openFaq === 3" 
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 transform -translate-y-2"
+                     x-transition:enter-end="opacity-100 transform translate-y-0"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 transform translate-y-0"
+                     x-transition:leave-end="opacity-0 transform -translate-y-2"
+                     class="px-8 pb-6 border-t border-gray-100">
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-4 mb-4">
+                        <p class="text-gray-700 mb-3 font-medium">
+                            Our calculator provides precise mathematical calculations for rectangular volumes (length × width × height).
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-green-100 mb-3">
+                            <div class="flex items-center mb-2">
+                                <svg class="w-5 h-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <span class="font-semibold text-green-700">Pro Tips for Best Results:</span>
+                            </div>
+                            <ul class="text-sm text-gray-600 space-y-2">
+                                <li class="flex items-start">
+                                    <span class="inline-block w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                                    Add 5-10% extra resin to account for mixing waste and air bubbles
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="inline-block w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                                    Complex shapes may require different calculation methods
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="inline-block w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                                    Mold thickness and taper can affect actual volume needed
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="inline-block w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                                    Always measure your molds for best accuracy
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {# FAQ 4: 成本估算 #}
-            <div class="bg-white rounded-lg shadow-sm border">
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group" :class="{ 'ring-2 ring-purple-500 ring-opacity-50': openFaq === 4 }">
                 <button @click="openFaq = openFaq === 4 ? null : 4" 
-                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
-                    <span class="text-lg font-medium text-gray-900">How are cost estimates calculated?</span>
-                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
-                         :class="{ 'rotate-180': openFaq === 4 }" 
+                        class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gradient-to-r hover:from-purple-50 hover:to-indigo-50 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-inset rounded-xl transition-all duration-300">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center group-hover:from-purple-200 group-hover:to-purple-300 transition-all duration-300">
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-semibold text-gray-900 group-hover:text-purple-700 transition-colors duration-300">How are cost estimates calculated?</span>
+                    </div>
+                    <svg class="w-6 h-6 text-gray-400 transform transition-all duration-300 group-hover:text-purple-500" 
+                         :class="{ 'rotate-180 text-purple-500': openFaq === 4 }" 
                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
                 </button>
-                <div x-show="openFaq === 4" x-transition class="px-6 pb-4">
-                    <p class="text-gray-700 mb-3">
-                        Cost estimates are calculated using the following formula:
-                    </p>
-                    <div class="bg-gray-50 p-3 rounded text-sm font-mono text-gray-800 mb-3">
-                        Cost = Volume × Density × Price per Ounce
+                <div x-show="openFaq === 4" 
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 transform -translate-y-2"
+                     x-transition:enter-end="opacity-100 transform translate-y-0"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 transform translate-y-0"
+                     x-transition:leave-end="opacity-0 transform -translate-y-2"
+                     class="px-8 pb-6 border-t border-gray-100">
+                    <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg p-4 mb-4">
+                        <p class="text-gray-700 mb-3 font-medium">
+                            Cost estimates are based on the calculated resin volume and the price per unit you specify.
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-purple-100 mb-3">
+                            <div class="flex items-center mb-3">
+                                <svg class="w-5 h-5 text-purple-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                </svg>
+                                <span class="font-semibold text-purple-700">Calculation Formula:</span>
+                            </div>
+                            <div class="bg-gradient-to-r from-purple-100 to-indigo-100 rounded-lg p-3 border border-purple-200">
+                                <p class="text-sm font-mono text-purple-800 text-center">
+                                    <strong>Total Cost = Volume × Density × Price per Unit Weight</strong>
+                                </p>
+                            </div>
+                            <div class="mt-3 text-xs text-gray-600">
+                                <p>The calculator multiplies volume by density to get weight, then multiplies by your specified price per weight unit.</p>
+                            </div>
+                        </div>
                     </div>
-                    <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
-                        <li>Volume is calculated from your dimensions</li>
-                        <li>Density comes from the selected resin type</li>
-                        <li>Price per ounce is set in the resin type configuration</li>
-                        <li>Estimates don't include shipping, taxes, or additional materials</li>
-                    </ul>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                        <div class="flex items-start space-x-2">
+                            <span class="inline-block w-2 h-2 bg-purple-400 rounded-full mt-2 flex-shrink-0"></span>
+                            <span class="text-sm text-gray-600">Volume is calculated from your dimensions</span>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="inline-block w-2 h-2 bg-purple-400 rounded-full mt-2 flex-shrink-0"></span>
+                            <span class="text-sm text-gray-600">Density comes from the selected resin type</span>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="inline-block w-2 h-2 bg-purple-400 rounded-full mt-2 flex-shrink-0"></span>
+                            <span class="text-sm text-gray-600">Price per ounce is set in the resin type configuration</span>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="inline-block w-2 h-2 bg-purple-400 rounded-full mt-2 flex-shrink-0"></span>
+                            <span class="text-sm text-gray-600">Estimates don't include shipping, taxes, or additional materials</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             {# FAQ 5: 项目模板 #}
-            <div class="bg-white rounded-lg shadow-sm border">
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group" :class="{ 'ring-2 ring-orange-500 ring-opacity-50': openFaq === 5 }">
                 <button @click="openFaq = openFaq === 5 ? null : 5" 
-                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
-                    <span class="text-lg font-medium text-gray-900">How do I use project templates?</span>
-                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
-                         :class="{ 'rotate-180': openFaq === 5 }" 
+                        class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gradient-to-r hover:from-orange-50 hover:to-amber-50 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-inset rounded-xl transition-all duration-300">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-orange-100 to-orange-200 rounded-lg flex items-center justify-center group-hover:from-orange-200 group-hover:to-orange-300 transition-all duration-300">
+                            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-semibold text-gray-900 group-hover:text-orange-700 transition-colors duration-300">How do I use project templates?</span>
+                    </div>
+                    <svg class="w-6 h-6 text-gray-400 transform transition-all duration-300 group-hover:text-orange-500" 
+                         :class="{ 'rotate-180 text-orange-500': openFaq === 5 }" 
                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
                 </button>
-                <div x-show="openFaq === 5" x-transition class="px-6 pb-4">
-                    <p class="text-gray-700 mb-3">
-                        Project templates provide pre-configured dimensions for common resin projects:
-                    </p>
+                <div x-show="openFaq === 5" 
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 transform -translate-y-2"
+                     x-transition:enter-end="opacity-100 transform translate-y-0"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 transform translate-y-0"
+                     x-transition:leave-end="opacity-0 transform -translate-y-2"
+                     class="px-8 pb-6 border-t border-gray-100">
+                    <div class="bg-gradient-to-r from-orange-50 to-amber-50 rounded-lg p-4 mb-4">
+                        <p class="text-gray-700 mb-3 font-medium">
+                            Project templates provide pre-configured dimensions for common resin projects:
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-orange-100">
+                            <div class="flex items-center mb-3">
+                                <svg class="w-5 h-5 text-orange-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                                <span class="font-semibold text-orange-700">Quick Start Guide:</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="flex items-start space-x-2">
+                                    <span class="inline-block w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></span>
+                                    <span class="text-sm text-gray-600">Click any template card on the right to auto-fill dimensions</span>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="inline-block w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></span>
+                                    <span class="text-sm text-gray-600">Templates include bookmarks, jewelry, coasters, and more</span>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="inline-block w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></span>
+                                    <span class="text-sm text-gray-600">You can modify template dimensions after selection</span>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="inline-block w-2 h-2 bg-orange-400 rounded-full mt-2 flex-shrink-0"></span>
+                                    <span class="text-sm text-gray-600">Save your own custom templates for future use</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
-                        <li>Click any template card on the right to auto-fill dimensions</li>
-                        <li>Templates include typical sizes for bookmarks, jewelry, coasters, etc.</li>
-                        <li>You can modify the dimensions after selecting a template</li>
-                        <li>Create custom templates in your user profile (requires login)</li>
                         <li>Templates remember their preferred unit system</li>
                     </ul>
                 </div>
             </div>
 
-            {# FAQ 6: 历史记录 #}
-            <div class="bg-white rounded-lg shadow-sm border">
+            {# FAQ 6: 单位转换 #}
+            <div class="bg-white rounded-xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group" :class="{ 'ring-2 ring-teal-500 ring-opacity-50': openFaq === 6 }">
                 <button @click="openFaq = openFaq === 6 ? null : 6" 
-                        class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset">
-                    <span class="text-lg font-medium text-gray-900">Are my calculations saved?</span>
-                    <svg class="w-5 h-5 text-gray-500 transform transition-transform" 
-                         :class="{ 'rotate-180': openFaq === 6 }" 
+                        class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gradient-to-r hover:from-teal-50 hover:to-cyan-50 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-inset rounded-xl transition-all duration-300">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-teal-100 to-teal-200 rounded-lg flex items-center justify-center group-hover:from-teal-200 group-hover:to-teal-300 transition-all duration-300">
+                            <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-semibold text-gray-900 group-hover:text-teal-700 transition-colors duration-300">Can I switch between metric and imperial units?</span>
+                    </div>
+                    <svg class="w-6 h-6 text-gray-400 transform transition-all duration-300 group-hover:text-teal-500" 
+                         :class="{ 'rotate-180 text-teal-500': openFaq === 6 }" 
                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                     </svg>
                 </button>
-                <div x-show="openFaq === 6" x-transition class="px-6 pb-4">
-                    <p class="text-gray-700 mb-3">
-                        Yes! All calculations are automatically saved:
-                    </p>
+                <div x-show="openFaq === 6" 
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0 transform -translate-y-2"
+                     x-transition:enter-end="opacity-100 transform translate-y-0"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100 transform translate-y-0"
+                     x-transition:leave-end="opacity-0 transform -translate-y-2"
+                     class="px-8 pb-6 border-t border-gray-100">
+                    <div class="bg-gradient-to-r from-teal-50 to-cyan-50 rounded-lg p-4 mb-4">
+                        <p class="text-gray-700 mb-3 font-medium">
+                            Yes! The calculator supports both metric (cm, ml, grams) and imperial (inches, fl oz, ounces) units.
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-teal-100">
+                            <div class="flex items-center mb-3">
+                                <svg class="w-5 h-5 text-teal-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                                </svg>
+                                <span class="font-semibold text-teal-700">Unit Switching:</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-start space-x-2">
+                                    <span class="inline-block w-2 h-2 bg-teal-400 rounded-full mt-2 flex-shrink-0"></span>
+                                    <span class="text-sm text-gray-600">Use the toggle switch at the top of the calculator to switch between systems</span>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="inline-block w-2 h-2 bg-teal-400 rounded-full mt-2 flex-shrink-0"></span>
+                                    <span class="text-sm text-gray-600">All calculations are automatically converted when you switch units</span>
+                                </div>
+                                <div class="flex items-start space-x-2">
+                                    <span class="inline-block w-2 h-2 bg-teal-400 rounded-full mt-2 flex-shrink-0"></span>
+                                    <span class="text-sm text-gray-600">No need to re-enter your dimensions after switching</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <ul class="text-sm text-gray-600 list-disc list-inside space-y-1">
-                        <li><strong>Guest users:</strong> Calculations are saved to your browser session</li>
-                        <li><strong>Registered users:</strong> Calculations are permanently saved to your account</li>
-                        <li>View your calculation history by clicking "View All History"</li>
                         <li>Each calculation includes dimensions, results, and notes</li>
                         <li>You can delete individual calculations from your history</li>
                     </ul>
@@ -877,6 +1641,304 @@ function brandShowcase() {
             }
         ]
     }
+}
+
+// 保存计算结果功能
+function saveCalculationResult() {
+    // 获取当前表单数据
+    const form = document.querySelector('#calculator-form');
+    const formData = new FormData(form);
+    
+    // 构建保存数据
+    const saveData = {
+        project_name: formData.get('project_name') || '',
+        length: parseFloat(formData.get('length')) || 0,
+        width: parseFloat(formData.get('width')) || 0,
+        height: parseFloat(formData.get('height')) || 0,
+        unit_system: formData.get('unit_system') || 'metric',
+        resin_type_id: formData.get('resin_type') || null,
+        notes: formData.get('notes') || ''
+    };
+    
+    // 发送保存请求
+    fetch('{% url "calculator:save_calculation" %}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify(saveData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // 显示成功消息
+            showNotification('Calculation result saved to history!', 'success');
+        } else {
+            showNotification(data.message || 'Save failed, please try again', 'error');
+        }
+    })
+    .catch(error => {
+        console.error('保存错误:', error);
+        showNotification('Save failed, please check network connection', 'error');
+    });
+}
+
+// 分享计算结果功能
+function shareCalculationResult() {
+    // 获取计算结果数据
+    const resultData = {
+        volume: document.querySelector('.calculation-volume')?.textContent || '',
+        project: document.querySelector('#id_project_name')?.value || 'My Resin Project'
+    };
+    
+    if (navigator.share) {
+        // 使用原生分享API
+        navigator.share({
+            title: 'Resin Calculator Result',
+            text: `Check out my resin project calculation: ${resultData.volume}`,
+            url: window.location.href
+        }).catch(err => console.log('分享失败:', err));
+    } else {
+        // 复制到剪贴板
+        const shareText = `My resin project "${resultData.project}" requires ${resultData.volume} of resin. Calculate yours at ${window.location.href}`;
+        navigator.clipboard.writeText(shareText).then(() => {
+            showNotification('Share link copied to clipboard!', 'success');
+        }).catch(() => {
+            showNotification('Copy failed, please manually copy page link', 'error');
+        });
+    }
+}
+
+// 通知显示功能
+function showNotification(message, type = 'info') {
+    // 创建通知元素
+    const notification = document.createElement('div');
+    notification.className = `fixed top-4 right-4 z-50 px-6 py-4 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full ${
+        type === 'success' ? 'bg-green-500 text-white' : 
+        type === 'error' ? 'bg-red-500 text-white' : 
+        'bg-blue-500 text-white'
+    }`;
+    notification.innerHTML = `
+        <div class="flex items-center space-x-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                ${type === 'success' ? 
+                    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>' :
+                    type === 'error' ? 
+                    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>' :
+                    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>'
+                }
+            </svg>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // 显示动画
+    setTimeout(() => {
+        notification.classList.remove('translate-x-full');
+    }, 100);
+    
+    // 自动隐藏
+    setTimeout(() => {
+        notification.classList.add('translate-x-full');
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    }, 3000);
+}
+
+// 数字计数动画
+function animateCounter() {
+    const counters = document.querySelectorAll('.counter');
+    
+    counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const duration = 1000; // 1秒动画
+        const increment = target / (duration / 16); // 60fps
+        let current = 0;
+        
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            counter.textContent = Math.floor(current).toLocaleString();
+        }, 16);
+    });
+}
+
+// 页面加载完成后启动动画
+document.addEventListener('DOMContentLoaded', function() {
+    // 延迟启动计数动画，等待页面渲染完成
+    setTimeout(() => {
+        animateCounter();
+    }, 1000);
+    
+    // 添加滚动动画观察器
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-fade-in-up');
+            }
+        });
+    }, observerOptions);
+    
+    // 观察所有需要动画的元素
+    document.querySelectorAll('.card-hover, .animate-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+    
+    // 绑定计算按钮事件
+    const calculateBtn = document.getElementById('calculate-btn');
+    const calculatorForm = document.getElementById('calculator-form');
+    
+    if (calculateBtn && calculatorForm) {
+        // 阻止表单默认提交
+        calculatorForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateVolume();
+        });
+        
+        // 绑定按钮点击事件
+        calculateBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            calculateVolume();
+        });
+    }
+    
+    // 绑定单位制选择器事件，更新标签和后缀
+    const unitSystemSelect = document.querySelector('[name="unit_system"]');
+    if (unitSystemSelect) {
+        // 初始化单位标签
+        updateUnitLabels(unitSystemSelect.value);
+        
+        // 绑定单位制选择器事件
+        unitSystemSelect.addEventListener('change', function(e) {
+            updateUnitLabels(e.target.value);
+        });
+    }
+    
+    // 更新单位标签函数
+    function updateUnitLabels(unitSystem) {
+        const isMetric = unitSystem === 'metric';
+        
+        // 更新标签文本
+        const lengthLabel = document.querySelector('.unit-label-length');
+        const widthLabel = document.querySelector('.unit-label-width');
+        const heightLabel = document.querySelector('.unit-label-height');
+        
+        if (lengthLabel) lengthLabel.textContent = isMetric ? 'Length (cm)' : 'Length (in)';
+        if (widthLabel) widthLabel.textContent = isMetric ? 'Width (cm)' : 'Width (in)';
+        if (heightLabel) heightLabel.textContent = isMetric ? 'Height (cm)' : 'Height (in)';
+        
+        // 更新输入框后缀
+        const unitSuffixes = document.querySelectorAll('.unit-suffix');
+        unitSuffixes.forEach(suffix => {
+            suffix.textContent = isMetric ? 'cm' : 'in';
+        });
+    }
+});
+
+// AJAX计算函数
+function calculateVolume() {
+    console.log('计算函数被调用');
+    const form = document.getElementById('calculator-form');
+    const formData = new FormData(form);
+    
+    // 设置计算状态
+    const alpineData = Alpine.$data(form);
+    if (alpineData) {
+        alpineData.calculating = true;
+        alpineData.showError = false;
+    }
+    
+    // 发送AJAX请求
+    fetch('{% url "calculator:home" %}', {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+        }
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('网络请求失败');
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.success) {
+            // 更新计算结果显示
+            updateCalculationResults(data.calculation_result);
+            
+            // 暂时移除Recent Calculations的动态刷新，避免页面刷新
+            // 用户可以手动刷新页面查看最新的计算历史
+        } else {
+            alpineData.showError = true;
+            alpineData.errorMessage = data.error || '计算过程中发生错误';
+        }
+    })
+    .catch(error => {
+        console.error('计算请求错误:', error);
+        alpineData.showError = true;
+        alpineData.errorMessage = '网络连接错误，请稍后重试';
+    })
+    .finally(() => {
+        alpineData.calculating = false;
+    });
+};
+
+// Recent Calculations刷新功能已暂时移除
+// 避免页面刷新问题，用户可以手动刷新页面查看最新历史
+
+// 更新计算结果显示函数
+function updateCalculationResults(result) {
+    // 获取结果区域
+    const resultsSection = document.getElementById('calculation-results');
+    if (!resultsSection) {
+        console.error('计算结果区域未找到');
+        return;
+    }
+    
+    // 更新体积显示
+    const volumeElement = resultsSection.querySelector('.volume-display');
+    if (volumeElement) {
+        volumeElement.textContent = result.volume_display;
+    }
+    
+    // 更新重量显示
+    const weightElement = resultsSection.querySelector('.weight-display');
+    if (weightElement) {
+        weightElement.textContent = result.weight_display;
+    }
+    
+    // 更新成本显示
+    const costElement = resultsSection.querySelector('.cost-display');
+    if (costElement) {
+        costElement.textContent = result.cost_display;
+    }
+    
+    // 显示结果区域并滚动到视图
+    resultsSection.style.display = 'block';
+    
+    // 添加淡入动画效果
+    resultsSection.classList.remove('animate-fade-in-up');
+    setTimeout(() => {
+        resultsSection.classList.add('animate-fade-in-up');
+    }, 10);
+    
+    // 平滑滚动到结果区域
+    setTimeout(() => {
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
 }
 
 </script>

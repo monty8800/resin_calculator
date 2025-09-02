@@ -19,6 +19,8 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
+from django.views.decorators.csrf import csrf_exempt
+import json
 from .models import ResinType, CalculationHistory, ProjectTemplate, UserFeedback
 from .forms import CalculatorForm, ProjectTemplateForm, ResinTypeForm, UserFeedbackForm
 from django.contrib.auth import get_user_model
@@ -138,19 +140,50 @@ def calculator_home(request):
                 calculation_result['volume_in3'] = float(history.volume_cm3) / 16.387064  # 1立方英寸 = 16.387064立方厘米
                 calculation_result['volume_fl_oz'] = float(history.volume_ml) / 29.5735  # 1液体盎司 = 29.5735毫升
             
+            # 处理AJAX请求
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                # 准备显示格式的数据
+                display_result = {
+                    'volume_display': f"{calculation_result['volume_ml']:.2f} ml ({calculation_result['volume_cm3']:.2f} cm³)",
+                    'weight_display': f"{calculation_result['weight_grams']:.2f} g" if calculation_result['weight_grams'] else "N/A",
+                    'cost_display': f"${calculation_result['estimated_cost']:.2f}" if calculation_result['estimated_cost'] else "N/A",
+                }
+                
+                # 如果是英制单位，添加英制显示
+                if cleaned_data['unit_system'] == 'imperial':
+                    display_result['volume_display'] = f"{calculation_result['volume_fl_oz']:.2f} fl oz ({calculation_result['volume_in3']:.3f} in³)"
+                
+                return JsonResponse({
+                    'success': True,
+                    'calculation_result': display_result,
+                    'should_refresh_recent': True,  # 需要刷新最近计算记录
+                })
+            
             messages.success(request, '计算完成！结果已保存到历史记录。')
+        else:
+            # 处理AJAX请求的表单验证错误
+            if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+                errors = []
+                for field, field_errors in form.errors.items():
+                    for error in field_errors:
+                        errors.append(f"{form.fields[field].label}: {error}")
+                
+                return JsonResponse({
+                    'success': False,
+                    'error': '表单验证失败: ' + '; '.join(errors) if errors else '请检查输入数据',
+                })
     
     # 获取最近的计算记录（优先用户/会话，若无则回退到全局）
     recent_calculations = CalculationHistory.objects.none()
     if request.user.is_authenticated:
-        recent_calculations = CalculationHistory.objects.filter(user=request.user).order_by('-created_at')[:5]
+        recent_calculations = CalculationHistory.objects.filter(user=request.user).order_by('-created_at')[:6]
     else:
         session_key = request.session.session_key
         if session_key:
-            recent_calculations = CalculationHistory.objects.filter(session_key=session_key).order_by('-created_at')[:5]
+            recent_calculations = CalculationHistory.objects.filter(session_key=session_key).order_by('-created_at')[:6]
     # 回退：若当前用户/会话没有记录，则展示全局最近记录
     if not recent_calculations.exists():
-        recent_calculations = CalculationHistory.objects.all().order_by('-created_at')[:5]
+        recent_calculations = CalculationHistory.objects.all().order_by('-created_at')[:6]
     
     context = {
         'form': form,
@@ -821,3 +854,48 @@ def about_us(request):
 def user_guide(request):
     """用户指南页面"""
     return render(request, 'calculator/user_guide.html')
+
+
+@require_http_methods(["POST"])
+def save_calculation_result(request):
+    """保存计算结果到历史记录"""
+    try:
+        data = json.loads(request.body)
+        
+        # 确保会话存在
+        if not request.session.session_key:
+            request.session.create()
+        
+        # 创建计算历史记录
+        calculation = CalculationHistory(
+            user=request.user if request.user.is_authenticated else None,
+            session_key=request.session.session_key if not request.user.is_authenticated else None,
+            project_name=data.get('project_name', ''),
+            length=data['length'],
+            width=data['width'],
+            height=data['height'],
+            unit_system=data['unit_system'],
+            notes=data.get('notes', ''),
+        )
+        
+        # 如果有树脂类型，添加树脂信息
+        if data.get('resin_type_id'):
+            try:
+                resin_type = ResinType.objects.get(id=data['resin_type_id'])
+                calculation.resin_type = resin_type
+            except ResinType.DoesNotExist:
+                pass
+        
+        calculation.save()
+        
+        return JsonResponse({
+            'success': True,
+            'message': '计算结果已保存到历史记录',
+            'calculation_id': calculation.id
+        })
+        
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': f'保存失败: {str(e)}'
+        }, status=400)

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX测试页面</title>
+</head>
+<body>
+    <h1>测试AJAX功能</h1>
+    <p>请在浏览器中访问 <a href="http://localhost:8000">http://localhost:8000</a> 进行以下测试：</p>
+    
+    <h2>测试步骤：</h2>
+    <ol>
+        <li><strong>单位制切换测试</strong>：
+            <ul>
+                <li>切换"Unit System"下拉框从"Metric"到"Imperial"</li>
+                <li>观察Length、Width、Height标签是否从"(cm)"变为"(in)"</li>
+                <li>观察输入框右侧的单位后缀是否从"cm"变为"in"</li>
+            </ul>
+        </li>
+        
+        <li><strong>AJAX计算测试</strong>：
+            <ul>
+                <li>填写项目名称：Test Project</li>
+                <li>填写尺寸：Length=10, Width=5, Height=2</li>
+                <li>选择树脂类型（可选）</li>
+                <li>点击"Calculate Volume"按钮</li>
+                <li>确认页面不会刷新，计算结果在页面上动态显示</li>
+                <li>确认Recent Calculations区域会更新显示新的计算记录</li>
+            </ul>
+        </li>
+        
+        <li><strong>表单验证测试</strong>：
+            <ul>
+                <li>清空所有输入框</li>
+                <li>点击"Calculate Volume"按钮</li>
+                <li>确认错误信息在页面上显示，而不是页面刷新</li>
+            </ul>
+        </li>
+        
+        <li><strong>回车键测试</strong>：
+            <ul>
+                <li>在任意输入框中按回车键</li>
+                <li>确认触发计算而不是页面刷新</li>
+            </ul>
+        </li>
+    </ol>
+    
+    <h2>预期结果：</h2>
+    <ul>
+        <li>所有操作都不应该导致页面刷新</li>
+        <li>单位制切换应该实时更新标签和后缀</li>
+        <li>计算结果应该动态显示在页面上</li>
+        <li>错误信息应该在页面上显示</li>
+        <li>Recent Calculations应该实时更新</li>
+    </ul>
+    
+    <p><strong>如果发现任何问题，请在浏览器控制台查看JavaScript错误信息。</strong></p>
+</body>
+</html>
