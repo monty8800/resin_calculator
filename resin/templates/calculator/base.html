@@ -32,24 +32,21 @@
     {# 引入本地字体文件 #}
     <link rel="stylesheet" href="{% static 'css/inter-font.css' %}">
     
-    {# 引入本地 TailwindCSS #}
-    <link rel="stylesheet" href="{% static 'css/tailwindcss.min.css' %}">
+    {# 引入 TailwindCSS CDN（临时恢复以修复样式问题） #}
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        // TailwindCSS 自定义配置
-        if (typeof tailwind !== 'undefined') {
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            'sans': ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                        },
-                        colors: {
-                            primary: {
-                                50: '#eff6ff',
-                                500: '#3b82f6',
-                                600: '#2563eb',
-                                700: '#1d4ed8',
-                            }
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
                         }
                     }
                 }
