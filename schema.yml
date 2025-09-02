@@ -1,0 +1,1743 @@
+openapi: 3.0.3
+info:
+  title: Resin API
+  version: 1.0.0
+  description: Documentation of API endpoints of Resin
+paths:
+  /api/auth-token/:
+    post:
+      operationId: auth_token_create
+      tags:
+      - auth-token
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AuthToken'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AuthToken'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthToken'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthToken'
+          description: ''
+  /api/calculations/:
+    get:
+      operationId: calculations_list
+      description: 获取计算历史记录，登录用户只能看到自己的记录
+      summary: 获取计算历史列表
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: resin_type
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: unit_system
+        schema:
+          type: string
+          title: 单位系统
+          enum:
+          - imperial
+          - metric
+        description: |-
+          * `metric` - Metric
+          * `imperial` - Imperial
+      tags:
+      - calculations
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CalculationHistory'
+          description: ''
+    post:
+      operationId: calculations_create
+      description: 提交计算参数并保存计算结果到历史记录
+      summary: 执行树脂计算
+      tags:
+      - calculations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalculationHistory'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CalculationHistory'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CalculationHistory'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalculationHistory'
+          description: ''
+  /api/calculations/{id}/:
+    get:
+      operationId: calculations_retrieve
+      description: 根据ID获取特定计算记录的详细信息
+      summary: 获取计算历史详情
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 计算历史.
+        required: true
+      tags:
+      - calculations
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalculationHistory'
+          description: ''
+    put:
+      operationId: calculations_update
+      description: 计算历史API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 计算历史.
+        required: true
+      tags:
+      - calculations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalculationHistory'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CalculationHistory'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CalculationHistory'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalculationHistory'
+          description: ''
+    patch:
+      operationId: calculations_partial_update
+      description: 计算历史API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 计算历史.
+        required: true
+      tags:
+      - calculations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCalculationHistory'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCalculationHistory'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCalculationHistory'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalculationHistory'
+          description: ''
+    delete:
+      operationId: calculations_destroy
+      description: 计算历史API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 计算历史.
+        required: true
+      tags:
+      - calculations
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/calculations/calculate/:
+    post:
+      operationId: calculations_calculate_create
+      description: 根据提供的尺寸参数计算树脂体积、重量和成本
+      summary: 执行树脂体积计算
+      tags:
+      - calculations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CalculationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CalculationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CalculationRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CalculationResult'
+          description: ''
+  /api/feedback/:
+    get:
+      operationId: feedback_list
+      description: 获取用户反馈列表（管理员可见所有，用户只能看到自己的）
+      summary: 获取用户反馈列表
+      parameters:
+      - in: query
+        name: feedback_type
+        schema:
+          type: string
+          enum:
+          - bug
+          - feature
+          - general
+          - improvement
+        description: |-
+          * `bug` - Bug Report
+          * `feature` - Feature Request
+          * `improvement` - Improvement Suggestion
+          * `general` - General Feedback
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: priority
+        schema:
+          type: string
+          title: 优先级
+          enum:
+          - high
+          - low
+          - medium
+          - urgent
+        description: |-
+          * `low` - Low
+          * `medium` - Medium
+          * `high` - High
+          * `urgent` - Urgent
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          title: 处理状态
+          enum:
+          - closed
+          - in_progress
+          - new
+          - resolved
+        description: |-
+          * `new` - New
+          * `in_progress` - In Progress
+          * `resolved` - Resolved
+          * `closed` - Closed
+      tags:
+      - feedback
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserFeedback'
+          description: ''
+    post:
+      operationId: feedback_create
+      description: 提交新的用户反馈
+      summary: 提交用户反馈
+      tags:
+      - feedback
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserFeedback'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserFeedback'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserFeedback'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserFeedback'
+          description: ''
+  /api/feedback/{id}/:
+    get:
+      operationId: feedback_retrieve
+      description: 用户反馈API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 用户反馈.
+        required: true
+      tags:
+      - feedback
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserFeedback'
+          description: ''
+    put:
+      operationId: feedback_update
+      description: 用户反馈API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 用户反馈.
+        required: true
+      tags:
+      - feedback
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserFeedback'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserFeedback'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserFeedback'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserFeedback'
+          description: ''
+    patch:
+      operationId: feedback_partial_update
+      description: 用户反馈API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 用户反馈.
+        required: true
+      tags:
+      - feedback
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserFeedback'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserFeedback'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserFeedback'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserFeedback'
+          description: ''
+    delete:
+      operationId: feedback_destroy
+      description: 用户反馈API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 用户反馈.
+        required: true
+      tags:
+      - feedback
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/resin-types/:
+    get:
+      operationId: resin_types_list
+      description: 获取所有可用的树脂类型，支持搜索和过滤
+      summary: 获取树脂类型列表
+      parameters:
+      - in: query
+        name: is_system
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - resin-types
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResinType'
+          description: ''
+    post:
+      operationId: resin_types_create
+      description: 创建新的树脂类型（需要登录）
+      summary: 创建树脂类型
+      tags:
+      - resin-types
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResinType'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResinType'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResinType'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResinType'
+          description: ''
+  /api/resin-types/{id}/:
+    get:
+      operationId: resin_types_retrieve
+      description: 根据ID获取特定树脂类型的详细信息
+      summary: 获取树脂类型详情
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 树脂类型.
+        required: true
+      tags:
+      - resin-types
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResinType'
+          description: ''
+    put:
+      operationId: resin_types_update
+      description: 更新现有树脂类型（需要权限）
+      summary: 更新树脂类型
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 树脂类型.
+        required: true
+      tags:
+      - resin-types
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResinType'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResinType'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResinType'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResinType'
+          description: ''
+    patch:
+      operationId: resin_types_partial_update
+      description: 树脂类型API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 树脂类型.
+        required: true
+      tags:
+      - resin-types
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedResinType'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedResinType'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedResinType'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResinType'
+          description: ''
+    delete:
+      operationId: resin_types_destroy
+      description: 删除树脂类型（需要权限）
+      summary: 删除树脂类型
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 树脂类型.
+        required: true
+      tags:
+      - resin-types
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/schema/:
+    get:
+      operationId: schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - ckb
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - ug
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
+      tags:
+      - schema
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/templates/:
+    get:
+      operationId: templates_list
+      description: 获取所有可用的项目模板，支持按类型和系统模板过滤
+      summary: 获取项目模板列表
+      parameters:
+      - in: query
+        name: is_system
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: template_type
+        schema:
+          type: string
+          enum:
+          - bookmark
+          - coaster
+          - jewelry
+          - keychain
+          - other
+          - pendant
+        description: |-
+          * `bookmark` - Bookmark
+          * `jewelry` - Jewelry
+          * `coaster` - Coaster
+          * `keychain` - Keychain
+          * `pendant` - Pendant
+          * `other` - Other
+      - in: query
+        name: unit_system
+        schema:
+          type: string
+          enum:
+          - imperial
+          - metric
+        description: |-
+          * `metric` - cm
+          * `imperial` - inches
+      tags:
+      - templates
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProjectTemplate'
+          description: ''
+    post:
+      operationId: templates_create
+      description: 创建新的项目模板（需要登录）
+      summary: 创建项目模板
+      tags:
+      - templates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectTemplate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProjectTemplate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProjectTemplate'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectTemplate'
+          description: ''
+  /api/templates/{id}/:
+    get:
+      operationId: templates_retrieve
+      description: 根据ID获取特定项目模板的详细信息
+      summary: 获取项目模板详情
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 项目模板.
+        required: true
+      tags:
+      - templates
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectTemplate'
+          description: ''
+    put:
+      operationId: templates_update
+      description: 项目模板API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 项目模板.
+        required: true
+      tags:
+      - templates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectTemplate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProjectTemplate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProjectTemplate'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectTemplate'
+          description: ''
+    patch:
+      operationId: templates_partial_update
+      description: 项目模板API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 项目模板.
+        required: true
+      tags:
+      - templates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProjectTemplate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProjectTemplate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProjectTemplate'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectTemplate'
+          description: ''
+    delete:
+      operationId: templates_destroy
+      description: 项目模板API视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this 项目模板.
+        required: true
+      tags:
+      - templates
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/users/:
+    get:
+      operationId: users_list
+      tags:
+      - users
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+          description: ''
+  /api/users/{username}/:
+    get:
+      operationId: users_retrieve
+      parameters:
+      - in: path
+        name: username
+        schema:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+        required: true
+      tags:
+      - users
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    put:
+      operationId: users_update
+      parameters:
+      - in: path
+        name: username
+        schema:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+        required: true
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/User'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/User'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    patch:
+      operationId: users_partial_update
+      parameters:
+      - in: path
+        name: username
+        schema:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+        required: true
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUser'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/users/me/:
+    get:
+      operationId: users_me_retrieve
+      tags:
+      - users
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+components:
+  schemas:
+    AuthToken:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        token:
+          type: string
+          readOnly: true
+      required:
+      - password
+      - token
+      - username
+    CalculationHistory:
+      type: object
+      description: 计算历史序列化器
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        project_name:
+          type: string
+          title: 项目名称
+          maxLength: 200
+        template:
+          type: integer
+          nullable: true
+          title: 使用的模板
+        template_name:
+          type: string
+          readOnly: true
+        length:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          title: 长度
+        width:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          title: 宽度
+        height:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          title: 高度
+        unit_system:
+          allOf:
+          - $ref: '#/components/schemas/UnitSystemFe7Enum'
+          title: 单位系统
+        volume_cm3:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          readOnly: true
+          title: 体积 (cm³)
+        volume_ml:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          readOnly: true
+          title: 体积 (ml)
+        resin_type:
+          type: integer
+          nullable: true
+          title: 树脂类型
+        resin_type_name:
+          type: string
+          readOnly: true
+        weight_grams:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          readOnly: true
+          nullable: true
+          title: 重量 (g)
+        estimated_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+          readOnly: true
+          nullable: true
+          title: 预估成本
+        notes:
+          type: string
+          title: 备注
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+      required:
+      - created_at
+      - estimated_cost
+      - height
+      - id
+      - length
+      - resin_type_name
+      - template_name
+      - volume_cm3
+      - volume_ml
+      - weight_grams
+      - width
+    CalculationRequest:
+      type: object
+      description: 计算请求序列化器
+      properties:
+        project_name:
+          type: string
+          maxLength: 200
+        template:
+          type: integer
+          nullable: true
+        length:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+        width:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+        height:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,3})?$
+        unit_system:
+          $ref: '#/components/schemas/UnitSystemFe7Enum'
+        resin_type:
+          type: integer
+          nullable: true
+        notes:
+          type: string
+      required:
+      - height
+      - length
+      - unit_system
+      - width
+    CalculationResult:
+      type: object
+      description: 计算结果序列化器
+      properties:
+        volume_cm3:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,6})?$
+          readOnly: true
+        volume_ml:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,6})?$
+          readOnly: true
+        volume_in3:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,6})?$
+          readOnly: true
+        volume_fl_oz:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,6})?$
+          readOnly: true
+        weight_grams:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,6})?$
+          readOnly: true
+        estimated_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,4})?$
+          readOnly: true
+        unit_system:
+          type: string
+          readOnly: true
+        resin_type_name:
+          type: string
+          readOnly: true
+        calculation_id:
+          type: integer
+          readOnly: true
+      required:
+      - calculation_id
+      - estimated_cost
+      - resin_type_name
+      - unit_system
+      - volume_cm3
+      - volume_fl_oz
+      - volume_in3
+      - volume_ml
+      - weight_grams
+    FeedbackTypeEnum:
+      enum:
+      - bug
+      - feature
+      - improvement
+      - general
+      type: string
+      description: |-
+        * `bug` - Bug Report
+        * `feature` - Feature Request
+        * `improvement` - Improvement Suggestion
+        * `general` - General Feedback
+    PatchedCalculationHistory:
+      type: object
+      description: 计算历史序列化器
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        project_name:
+          type: string
+          title: 项目名称
+          maxLength: 200
+        template:
+          type: integer
+          nullable: true
+          title: 使用的模板
+        template_name:
+          type: string
+          readOnly: true
+        length:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          title: 长度
+        width:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          title: 宽度
+        height:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+          title: 高度
+        unit_system:
+          allOf:
+          - $ref: '#/components/schemas/UnitSystemFe7Enum'
+          title: 单位系统
+        volume_cm3:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          readOnly: true
+          title: 体积 (cm³)
+        volume_ml:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          readOnly: true
+          title: 体积 (ml)
+        resin_type:
+          type: integer
+          nullable: true
+          title: 树脂类型
+        resin_type_name:
+          type: string
+          readOnly: true
+        weight_grams:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          readOnly: true
+          nullable: true
+          title: 重量 (g)
+        estimated_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+          readOnly: true
+          nullable: true
+          title: 预估成本
+        notes:
+          type: string
+          title: 备注
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+    PatchedProjectTemplate:
+      type: object
+      description: 项目模板序列化器
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Template Name
+          maxLength: 100
+        description:
+          type: string
+        template_type:
+          $ref: '#/components/schemas/TemplateTypeEnum'
+        length:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+        width:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+        height:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+        unit_system:
+          $ref: '#/components/schemas/ProjectTemplateUnitSystemEnum'
+        is_system:
+          type: boolean
+          readOnly: true
+          title: System Template
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedResinType:
+      type: object
+      description: 树脂类型序列化器
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: 树脂名称
+          maxLength: 100
+        description:
+          type: string
+          title: 描述
+        density:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,3})?$
+          title: 密度 (g/cm³)
+        cost_per_ounce:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,4})?$
+          nullable: true
+          title: 每盎司成本 ($)
+        is_system:
+          type: boolean
+          readOnly: true
+          title: 系统树脂类型
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+    PatchedUser:
+      type: object
+      properties:
+        username:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        name:
+          type: string
+          title: 用户姓名
+          maxLength: 255
+        url:
+          type: string
+          format: uri
+          readOnly: true
+    PatchedUserFeedback:
+      type: object
+      description: 用户反馈序列化器
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        feedback_type:
+          $ref: '#/components/schemas/FeedbackTypeEnum'
+        subject:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        email:
+          type: string
+          format: email
+          description: Email address for feedback response
+          maxLength: 254
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+          title: 处理状态
+        priority:
+          allOf:
+          - $ref: '#/components/schemas/PriorityEnum'
+          readOnly: true
+          title: 优先级
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 更新时间
+    PriorityEnum:
+      enum:
+      - low
+      - medium
+      - high
+      - urgent
+      type: string
+      description: |-
+        * `low` - Low
+        * `medium` - Medium
+        * `high` - High
+        * `urgent` - Urgent
+    ProjectTemplate:
+      type: object
+      description: 项目模板序列化器
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Template Name
+          maxLength: 100
+        description:
+          type: string
+        template_type:
+          $ref: '#/components/schemas/TemplateTypeEnum'
+        length:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+        width:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+        height:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,3})?$
+        unit_system:
+          $ref: '#/components/schemas/ProjectTemplateUnitSystemEnum'
+        is_system:
+          type: boolean
+          readOnly: true
+          title: System Template
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - height
+      - id
+      - is_system
+      - length
+      - name
+      - template_type
+      - width
+    ProjectTemplateUnitSystemEnum:
+      enum:
+      - metric
+      - imperial
+      type: string
+      description: |-
+        * `metric` - cm
+        * `imperial` - inches
+    ResinType:
+      type: object
+      description: 树脂类型序列化器
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: 树脂名称
+          maxLength: 100
+        description:
+          type: string
+          title: 描述
+        density:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,3})?$
+          title: 密度 (g/cm³)
+        cost_per_ounce:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,4})?$
+          nullable: true
+          title: 每盎司成本 ($)
+        is_system:
+          type: boolean
+          readOnly: true
+          title: 系统树脂类型
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+      required:
+      - created_at
+      - density
+      - id
+      - is_system
+      - name
+    StatusEnum:
+      enum:
+      - new
+      - in_progress
+      - resolved
+      - closed
+      type: string
+      description: |-
+        * `new` - New
+        * `in_progress` - In Progress
+        * `resolved` - Resolved
+        * `closed` - Closed
+    TemplateTypeEnum:
+      enum:
+      - bookmark
+      - jewelry
+      - coaster
+      - keychain
+      - pendant
+      - other
+      type: string
+      description: |-
+        * `bookmark` - Bookmark
+        * `jewelry` - Jewelry
+        * `coaster` - Coaster
+        * `keychain` - Keychain
+        * `pendant` - Pendant
+        * `other` - Other
+    UnitSystemFe7Enum:
+      enum:
+      - metric
+      - imperial
+      type: string
+      description: |-
+        * `metric` - Metric
+        * `imperial` - Imperial
+    User:
+      type: object
+      properties:
+        username:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        name:
+          type: string
+          title: 用户姓名
+          maxLength: 255
+        url:
+          type: string
+          format: uri
+          readOnly: true
+      required:
+      - url
+      - username
+    UserFeedback:
+      type: object
+      description: 用户反馈序列化器
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        feedback_type:
+          $ref: '#/components/schemas/FeedbackTypeEnum'
+        subject:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        email:
+          type: string
+          format: email
+          description: Email address for feedback response
+          maxLength: 254
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+          title: 处理状态
+        priority:
+          allOf:
+          - $ref: '#/components/schemas/PriorityEnum'
+          readOnly: true
+          title: 优先级
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 更新时间
+      required:
+      - created_at
+      - description
+      - email
+      - id
+      - priority
+      - status
+      - subject
+      - updated_at
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"

@@ -3,6 +3,15 @@
 {% block title %}Project Templates{% endblock title %}
 
 {% block content %}
+<!--
+主容器：页面最大宽度限制和响应式内边距
+CSS类详解：
+- max-w-7xl: 最大宽度80rem (1280px)，防止内容在大屏幕上过宽
+- mx-auto: 水平居中对齐 (margin-left: auto; margin-right: auto)
+- px-4: 左右内边距1rem (16px)，小屏幕基础间距
+- sm:px-6: 小屏幕(640px+)时左右内边距1.5rem (24px)
+- lg:px-8: 大屏幕(1024px+)时左右内边距2rem (32px)
+-->
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     {# 页头：页面标题与简要说明 #}
     <div class="bg-white shadow rounded-lg mb-6">
@@ -84,7 +93,7 @@
                     <h3 class="text-md font-medium text-gray-700 mb-4">{{ template_type }}</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {% for template in templates %}
-                        {% include 'calculator/template_card.html' %}
+                        {% include 'calculator/components/template_card.html' %}
                         {% endfor %}
                     </div>
                 </div>
@@ -110,7 +119,7 @@
                     <h3 class="text-md font-medium text-gray-700 mb-4">{{ template_type }}</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {% for template in templates %}
-                        {% include 'calculator/template_card.html' %}
+                        {% include 'calculator/components/template_card.html' %}
                         {% endfor %}
                     </div>
                 </div>
@@ -258,17 +267,6 @@ function fallbackCopyTextToClipboard(text) {
     document.body.removeChild(textArea);
 }
 
-function showNotification(message) {
-    // 创建临时通知气泡
-    const notification = document.createElement('div');
-    notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded-md shadow-lg z-50';
-    notification.textContent = message;
-    
-    document.body.appendChild(notification);
-    
-    setTimeout(() => {
-        notification.remove();
-    }, 3000);
-}
+// showNotification函数已移至base.html中，作为全局通用函数
 </script>
 {% endblock content %}

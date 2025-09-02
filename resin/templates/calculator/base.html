@@ -146,6 +146,18 @@
                                     </svg>
                                     All Calculations
                                 </a>
+                                <a href="/api/" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" target="_blank">
+                                    <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                    </svg>
+                                    API Root
+                                </a>
+                                <a href="/api/docs/" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100" target="_blank">
+                                    <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    API Documentation
+                                </a>
                                 <a href="{% url 'calculator:admin_feedback_list' %}" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                                     <svg class="w-4 h-4 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
@@ -240,7 +252,17 @@
         </div>
     {% endif %}
 
-    {# 主内容区域：各页面通过 block content 注入 #}
+    <!--
+    主内容区域：各页面通过 block content 注入具体内容
+    CSS类详解：
+    - flex-1: 弹性布局中占据剩余空间，确保页脚始终在底部
+    - max-w-7xl: 最大宽度限制为80rem (1280px)，保持内容在大屏幕上不会过宽
+    - mx-auto: 水平居中对齐 (margin-left: auto; margin-right: auto)
+    - px-4: 左右内边距1rem (16px)，小屏幕基础间距
+    - sm:px-6: 小屏幕(640px+)时左右内边距1.5rem (24px)
+    - lg:px-8: 大屏幕(1024px+)时左右内边距2rem (32px)
+    - py-8: 上下内边距2rem (32px)，为内容提供垂直呼吸空间
+    -->
     <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {% block content %}{% endblock content %}
     </main>
@@ -329,6 +351,44 @@
             </div>
         </div>
     </footer>
+
+    {# ==================== 通用JavaScript功能 ==================== #}
+    <script>
+    /**
+     * 显示通知消息 - 全局通用函数
+     * @param {string} message - 要显示的消息内容
+     * @param {string} type - 通知类型: 'success'(默认), 'error', 'warning', 'info'
+     * 功能：在页面右上角显示临时通知，3秒后自动消失
+     * 支持不同类型的通知样式
+     */
+    function showNotification(message, type = 'success') {
+        // 根据类型设置不同的样式
+        const typeStyles = {
+            success: 'bg-green-500',
+            error: 'bg-red-500', 
+            warning: 'bg-yellow-500',
+            info: 'bg-blue-500'
+        };
+        
+        // 创建通知元素
+        const notification = document.createElement('div');
+        notification.className = `fixed top-4 right-4 ${typeStyles[type] || typeStyles.success} text-white px-4 py-2 rounded-md shadow-lg z-50 transition-opacity duration-300`;
+        notification.textContent = message;
+        
+        // 添加到页面
+        document.body.appendChild(notification);
+        
+        // 3秒后淡出并移除通知
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 300);
+        }, 3000);
+    }
+    </script>
 
     {% block javascript %}{% endblock javascript %}
 </body>

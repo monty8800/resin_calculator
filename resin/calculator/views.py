@@ -93,7 +93,7 @@ def calculator_home(request):
             }
             form = CalculatorForm(initial=initial_data)
         except ProjectTemplate.DoesNotExist:
-            messages.warning(request, '模板未找到或已停用。')
+            messages.warning(request, 'Template not found or inactive.')
     
     if request.method == 'POST':
         form = CalculatorForm(request.POST)
@@ -159,7 +159,7 @@ def calculator_home(request):
                     'should_refresh_recent': True,  # 需要刷新最近计算记录
                 })
             
-            messages.success(request, '计算完成！结果已保存到历史记录。')
+            messages.success(request, 'Calculation completed! Results saved to history.')
         else:
             # 处理AJAX请求的表单验证错误
             if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
@@ -170,7 +170,7 @@ def calculator_home(request):
                 
                 return JsonResponse({
                     'success': False,
-                    'error': '表单验证失败: ' + '; '.join(errors) if errors else '请检查输入数据',
+                    'error': 'Form validation failed: ' + '; '.join(errors) if errors else 'Please check input data',
                 })
     
     # 获取最近的计算记录（优先用户/会话，若无则回退到全局）
@@ -193,7 +193,7 @@ def calculator_home(request):
         'recent_calculations': recent_calculations,
     }
     
-    return render(request, 'calculator/home.html', context)
+    return render(request, 'calculator/pages/home.html', context)
 
 
 def get_template_data(request, template_id):
@@ -293,7 +293,7 @@ def manage_resin_types(request):
         'resin_types': resin_types,
     }
     
-    return render(request, 'calculator/manage_resin_types.html', context)
+    return render(request, 'calculator/user_management/manage_resin_types.html', context)
 
 
 @login_required
@@ -305,7 +305,7 @@ def add_resin_type(request):
             resin_type = form.save(commit=False)
             resin_type.created_by = request.user
             resin_type.save()
-            messages.success(request, '树脂类型添加成功！')
+            messages.success(request, 'Resin type added successfully!')
             return redirect('calculator:manage_resin_types')
     else:
         form = ResinTypeForm()
@@ -315,7 +315,7 @@ def add_resin_type(request):
         'title': '添加树脂类型',
     }
     
-    return render(request, 'calculator/resin_type_form.html', context)
+    return render(request, 'calculator/user_management/resin_type_form.html', context)
 
 
 @login_required
@@ -325,14 +325,14 @@ def edit_resin_type(request, resin_type_id):
     
     # 检查权限：只有创建者或管理员可以编辑，系统类型不能编辑
     if resin_type.is_system or (resin_type.created_by and resin_type.created_by != request.user and not request.user.is_staff):
-        messages.error(request, '您没有权限编辑此树脂类型。')
+        messages.error(request, 'You do not have permission to edit this resin type.')
         return redirect('calculator:manage_resin_types')
     
     if request.method == 'POST':
         form = ResinTypeForm(request.POST, instance=resin_type)
         if form.is_valid():
             form.save()
-            messages.success(request, '树脂类型更新成功！')
+            messages.success(request, 'Resin type updated successfully!')
             return redirect('calculator:manage_resin_types')
     else:
         form = ResinTypeForm(instance=resin_type)
@@ -343,7 +343,7 @@ def edit_resin_type(request, resin_type_id):
         'resin_type': resin_type,
     }
     
-    return render(request, 'calculator/resin_type_form.html', context)
+    return render(request, 'calculator/user_management/resin_type_form.html', context)
 
 
 @login_required
@@ -354,11 +354,11 @@ def delete_resin_type(request, resin_type_id):
     
     # 检查权限：只有创建者或管理员可以删除，系统类型不能删除
     if resin_type.is_system or (resin_type.created_by and resin_type.created_by != request.user and not request.user.is_staff):
-        messages.error(request, '您没有权限删除此树脂类型。')
+        messages.error(request, 'You do not have permission to delete this resin type.')
         return redirect('calculator:manage_resin_types')
     
     resin_type.delete()
-    messages.success(request, f'树脂类型"{resin_type.name}"已被删除。')
+    messages.success(request, f'Resin type "{resin_type.name}" has been deleted.')
     return redirect('calculator:manage_resin_types')
 
 
@@ -434,7 +434,7 @@ def manage_project_templates(request):
         'templates': templates,
     }
     
-    return render(request, 'calculator/manage_project_templates.html', context)
+    return render(request, 'calculator/user_management/manage_project_templates.html', context)
 
 
 @login_required
@@ -448,7 +448,7 @@ def add_project_template(request):
             # 管理员或工作人员创建的模板自动标记为系统模板
             template.is_system = request.user.is_staff or request.user.is_superuser
             template.save()
-            messages.success(request, '模板创建成功！')
+            messages.success(request, 'Template created successfully!')
             return redirect('calculator:manage_project_templates')
     else:
         form = ProjectTemplateForm()
@@ -458,7 +458,7 @@ def add_project_template(request):
         'title': '添加新模板',
     }
     
-    return render(request, 'calculator/project_template_form.html', context)
+    return render(request, 'calculator/user_management/project_template_form.html', context)
 
 
 @login_required
@@ -468,12 +468,12 @@ def edit_project_template(request, template_id):
     
     # 检查权限：只有创建者或管理员可以编辑
     if template.created_by != request.user and not request.user.is_staff:
-        messages.error(request, '您没有权限编辑此模板。')
+        messages.error(request, 'You do not have permission to edit this template.')
         return redirect('calculator:manage_project_templates')
     
     # 系统模板只有管理员可以编辑
     if template.is_system and not (request.user.is_staff or request.user.is_superuser):
-        messages.error(request, '系统模板只有管理员可以编辑。')
+        messages.error(request, 'System templates can only be edited by administrators.')
         return redirect('calculator:manage_project_templates')
     
     if request.method == 'POST':
@@ -484,7 +484,7 @@ def edit_project_template(request, template_id):
             if request.user.is_staff or request.user.is_superuser:
                 updated_template.is_system = True
             updated_template.save()
-            messages.success(request, '模板更新成功！')
+            messages.success(request, 'Template updated successfully!')
             return redirect('calculator:manage_project_templates')
     else:
         form = ProjectTemplateForm(instance=template)
@@ -495,7 +495,7 @@ def edit_project_template(request, template_id):
         'title': 'Edit Template',
     }
     
-    return render(request, 'calculator/project_template_form.html', context)
+    return render(request, 'calculator/user_management/project_template_form.html', context)
 
 
 @login_required
@@ -505,17 +505,17 @@ def delete_project_template(request, template_id):
     
     # 检查权限：只有创建者或管理员可以删除
     if template.created_by != request.user and not request.user.is_staff:
-        messages.error(request, '您没有权限删除此模板。')
+        messages.error(request, 'You do not have permission to delete this template.')
         return redirect('calculator:manage_project_templates')
     
     # 系统模板只有超级管理员可以删除
     if template.is_system and not request.user.is_superuser:
-        messages.error(request, '系统模板只有超级管理员可以删除。')
+        messages.error(request, 'System templates can only be deleted by superadministrators.')
         return redirect('calculator:manage_project_templates')
     
     if request.method == 'POST':
         template.delete()
-        messages.success(request, '模板删除成功！')
+        messages.success(request, 'Template deleted successfully!')
     
     return redirect('calculator:manage_project_templates')
 
@@ -538,7 +538,7 @@ def delete_calculation(request, calculation_id):
         )
     
     calculation.delete()
-    messages.success(request, '计算记录已删除。')
+    messages.success(request, 'Calculation record deleted.')
     return redirect('calculator:history')
 
 
@@ -547,7 +547,7 @@ def delete_calculation(request, calculation_id):
 def admin_dashboard(request):
     """管理员仪表板页面 - 仅超级管理员"""
     if not request.user.is_superuser:
-        messages.error(request, "访问被拒绝。需要超级管理员权限。")
+        messages.error(request, "Access denied. Superadministrator privileges required.")
         return redirect('calculator:home')
     
     # 统计数据
@@ -610,14 +610,14 @@ def admin_dashboard(request):
         'recent_calculations': recent_calculations,
         'recent_templates': recent_templates,
     }
-    return render(request, 'calculator/admin_dashboard.html', context)
+    return render(request, 'calculator/admin/admin_dashboard.html', context)
 
 
 @staff_member_required
 def admin_users(request):
     """用户管理页面 - 仅超级管理员"""
     if not request.user.is_superuser:
-        messages.error(request, "访问被拒绝。需要超级管理员权限。")
+        messages.error(request, "Access denied. Superadministrator privileges required.")
         return redirect('calculator:home')
     
     search_query = request.GET.get('search', '')
@@ -640,14 +640,14 @@ def admin_users(request):
         'search_query': search_query,
         'total_users': users.count(),
     }
-    return render(request, 'calculator/admin_users.html', context)
+    return render(request, 'calculator/admin/admin_users.html', context)
 
 
 @staff_member_required
 def admin_all_templates(request):
     """所有模板管理页面 - 仅超级管理员"""
     if not request.user.is_superuser:
-        messages.error(request, "访问被拒绝。需要超级管理员权限。")
+        messages.error(request, "Access denied. Superadministrator privileges required.")
         return redirect('calculator:home')
     
     search_query = request.GET.get('search', '')
@@ -677,14 +677,14 @@ def admin_all_templates(request):
         'template_filter': template_filter,
         'total_templates': templates.count(),
     }
-    return render(request, 'calculator/admin_templates.html', context)
+    return render(request, 'calculator/admin/admin_templates.html', context)
 
 
 @staff_member_required
 def admin_all_resins(request):
     """所有胶水管理页面 - 仅超级管理员"""
     if not request.user.is_superuser:
-        messages.error(request, "访问被拒绝。需要超级管理员权限。")
+        messages.error(request, "Access denied. Superadministrator privileges required.")
         return redirect('calculator:home')
     
     search_query = request.GET.get('search', '')
@@ -706,14 +706,14 @@ def admin_all_resins(request):
         'search_query': search_query,
         'total_resins': resins.count(),
     }
-    return render(request, 'calculator/admin_resins.html', context)
+    return render(request, 'calculator/admin/admin_resins.html', context)
 
 
 @staff_member_required
 def admin_all_calculations(request):
     """所有计算历史管理页面 - 仅超级管理员"""
     if not request.user.is_superuser:
-        messages.error(request, "访问被拒绝。需要超级管理员权限。")
+        messages.error(request, "Access denied. Superadministrator privileges required.")
         return redirect('calculator:home')
     
     search_query = request.GET.get('search', '')
@@ -736,7 +736,7 @@ def admin_all_calculations(request):
         'search_query': search_query,
         'total_calculations': calculations.count(),
     }
-    return render(request, 'calculator/admin_calculations.html', context)
+    return render(request, 'calculator/admin/admin_calculations.html', context)
 
 
 def submit_feedback(request):
@@ -757,7 +757,7 @@ def submit_feedback(request):
             
             feedback.save()
             
-            messages.success(request, '感谢您的反馈！我们会尽快处理并回复您。')
+            messages.success(request, 'Thank you for your feedback! We will process and respond as soon as possible.')
             return redirect('calculator:home')
     else:
         form = UserFeedbackForm(user=request.user)
@@ -765,7 +765,7 @@ def submit_feedback(request):
     context = {
         'form': form,
     }
-    return render(request, 'calculator/feedback_form.html', context)
+    return render(request, 'calculator/pages/feedback_form.html', context)
 
 
 @staff_member_required
@@ -807,7 +807,7 @@ def admin_feedback_list(request):
         'type_choices': UserFeedback.FEEDBACK_TYPE_CHOICES,
         'total_feedbacks': feedbacks.count(),
     }
-    return render(request, 'calculator/admin_feedback.html', context)
+    return render(request, 'calculator/admin/admin_feedback.html', context)
 
 
 @staff_member_required
@@ -826,7 +826,7 @@ def admin_feedback_detail(request, feedback_id):
             feedback.resolved_at = timezone.now()
         
         feedback.save()
-        messages.success(request, '反馈状态已更新')
+        messages.success(request, 'Feedback status updated')
         return redirect('calculator:admin_feedback_detail', feedback_id=feedback.id)
     
     context = {
@@ -834,26 +834,26 @@ def admin_feedback_detail(request, feedback_id):
         'status_choices': UserFeedback.STATUS_CHOICES,
         'priority_choices': UserFeedback.PRIORITY_CHOICES,
     }
-    return render(request, 'calculator/admin_feedback_detail.html', context)
+    return render(request, 'calculator/admin/admin_feedback_detail.html', context)
 
 
 def privacy_policy(request):
     """隐私政策页面"""
-    return render(request, 'calculator/privacy_policy.html')
+    return render(request, 'calculator/pages/privacy_policy.html')
 
 
 def terms_of_service(request):
     """服务条款页面"""
-    return render(request, 'calculator/terms_of_service.html')
+    return render(request, 'calculator/pages/terms_of_service.html')
 
 
 def about_us(request):
     """关于我们页面"""
-    return render(request, 'calculator/about_us.html')
+    return render(request, 'calculator/pages/about_us.html')
 
 def user_guide(request):
     """用户指南页面"""
-    return render(request, 'calculator/user_guide.html')
+    return render(request, 'calculator/pages/user_guide.html')
 
 
 @require_http_methods(["POST"])
@@ -890,12 +890,12 @@ def save_calculation_result(request):
         
         return JsonResponse({
             'success': True,
-            'message': '计算结果已保存到历史记录',
+            'message': 'Calculation results saved to history',
             'calculation_id': calculation.id
         })
         
     except Exception as e:
         return JsonResponse({
             'success': False,
-            'message': f'保存失败: {str(e)}'
+            'message': f'Save failed: {str(e)}'
         }, status=400)
