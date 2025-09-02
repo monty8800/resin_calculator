@@ -73,6 +73,19 @@
         transform: translateY(-8px) scale(1.02);
         box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     }
+
+    /* 隐藏下拉框默认箭头，避免与自定义箭头重复 */
+    select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: none;
+    }
+
+    /* 确保自定义箭头正确显示 */
+    select::-ms-expand {
+        display: none;
+    }
 </style>
 {% endblock %}
 
