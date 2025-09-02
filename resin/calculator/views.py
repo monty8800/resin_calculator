@@ -568,10 +568,22 @@ def admin_dashboard(request):
     user_calculations = CalculationHistory.objects.filter(user__isnull=False).count()
     guest_calculations = CalculationHistory.objects.filter(user__isnull=True).count()
     
+    # Feedback统计
+    total_feedback = UserFeedback.objects.count()
+    new_feedback = UserFeedback.objects.filter(status='new').count()
+    urgent_feedback = UserFeedback.objects.filter(priority='urgent').count()
+    feedback_by_type = {
+        'bug': UserFeedback.objects.filter(feedback_type='bug').count(),
+        'feature': UserFeedback.objects.filter(feedback_type='feature').count(),
+        'improvement': UserFeedback.objects.filter(feedback_type='improvement').count(),
+        'general': UserFeedback.objects.filter(feedback_type='general').count(),
+    }
+    
     # 最近活动
     recent_users = User.objects.filter(is_active=True).order_by('-date_joined')[:5]
     recent_calculations = CalculationHistory.objects.select_related('user', 'resin_type').order_by('-created_at')[:10]
     recent_templates = ProjectTemplate.objects.filter(is_system=False).select_related('created_by').order_by('-created_at')[:5]
+    recent_feedback = UserFeedback.objects.select_related('user').order_by('-created_at')[:5]
     
     # 本月统计
     from django.utils import timezone
@@ -583,6 +595,7 @@ def admin_dashboard(request):
     monthly_calculations = CalculationHistory.objects.filter(created_at__gte=month_start).count()
     monthly_users = User.objects.filter(date_joined__gte=month_start).count()
     monthly_templates = ProjectTemplate.objects.filter(created_at__gte=month_start, is_system=False).count()
+    monthly_feedback = UserFeedback.objects.filter(created_at__gte=month_start).count()
     
     context = {
         # 总体统计
@@ -600,15 +613,23 @@ def admin_dashboard(request):
         'user_calculations': user_calculations,
         'guest_calculations': guest_calculations,
         
+        # Feedback统计
+        'total_feedback': total_feedback,
+        'new_feedback': new_feedback,
+        'urgent_feedback': urgent_feedback,
+        'feedback_by_type': feedback_by_type,
+        
         # 本月统计
         'monthly_calculations': monthly_calculations,
         'monthly_users': monthly_users,
         'monthly_templates': monthly_templates,
+        'monthly_feedback': monthly_feedback,
         
         # 最近活动
         'recent_users': recent_users,
         'recent_calculations': recent_calculations,
         'recent_templates': recent_templates,
+        'recent_feedback': recent_feedback,
     }
     return render(request, 'calculator/admin/admin_dashboard.html', context)
 

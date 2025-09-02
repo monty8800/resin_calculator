@@ -1,271 +1,376 @@
-{% extends "calculator/base.html" %}
+{% extends "calculator/admin/admin_base.html" %}
 
-{% block title %}Admin Dashboard{% endblock title %}
+{% block admin_title %}Admin Dashboard{% endblock admin_title %}
 
-{% block content %}
-<div class="max-w-7xl mx-auto">
-    {# 头部区域：标题与系统概览 #}
-    <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-        <p class="mt-2 text-gray-600">System overview and management tools</p>
-    </div>
+{% block page_title %}Admin Dashboard{% endblock page_title %}
 
-    {# 统计概览网格：用户/模板/树脂/计算 #}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        {# 指标卡片：用户统计 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
-                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path>
-                        </svg>
-                    </div>
-                </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-500">Total Users</p>
-                    <p class="text-2xl font-semibold text-gray-900">{{ total_users }}</p>
-                    <p class="text-xs text-gray-500">{{ active_users }} active</p>
-                </div>
+{% block page_description %}System overview and management tools{% endblock page_description %}
+
+{% block admin_content %}
+{# 统计概览网格：用户/模板/树脂/计算/反馈 #}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+    {# 指标卡片：用户统计 #}
+    <div class="bg-white rounded-lg shadow-sm border p-6">
+        <div class="flex items-center">
+            <div class="p-2 bg-blue-100 rounded-lg">
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z">
+                    </path>
+                </svg>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Total Users</p>
+                <p class="text-2xl font-semibold text-gray-900">{{ total_users }}</p>
             </div>
         </div>
-
-        {# 指标卡片：模板统计 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center">
-                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
-                        </svg>
-                    </div>
-                </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-500">Templates</p>
-                    <p class="text-2xl font-semibold text-gray-900">{{ total_templates }}</p>
-                    <p class="text-xs text-gray-500">{{ system_templates }} system, {{ user_templates }} user</p>
-                </div>
-            </div>
-        </div>
-
-        {# 指标卡片：树脂统计 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center">
-                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2a2 2 0 002-2V5a1 1 0 100-2H3zm11.5 4.5a.5.5 0 00-1 0V8a.5.5 0 001 0V7.5zm-2.5.5a.5.5 0 01.5-.5h1a.5.5 0 010 1h-1a.5.5 0 01-.5-.5zm2.5 2.5a.5.5 0 00-1 0V11a.5.5 0 001 0v-.5z" clip-rule="evenodd"></path>
-                        </svg>
-                    </div>
-                </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-500">Resin Types</p>
-                    <p class="text-2xl font-semibold text-gray-900">{{ total_resins }}</p>
-                    <p class="text-xs text-gray-500">{{ system_resins }} system types</p>
-                </div>
-            </div>
-        </div>
-
-        {# 指标卡片：计算统计 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center">
-                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 2a1 1 0 000 2h6a1 1 0 100-2H7zm6 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-3 3a1 1 0 100 2h.01a1 1 0 100-2H10zm-4 1a1 1 0 011-1h.01a1 1 0 110 2H7a1 1 0 01-1-1zm1-4a1 1 0 100 2h.01a1 1 0 100-2H7zm2 0a1 1 0 100 2h.01a1 1 0 100-2H9zm2 0a1 1 0 100 2h.01a1 1 0 100-2H11z" clip-rule="evenodd"></path>
-                        </svg>
-                    </div>
-                </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-500">Calculations</p>
-                    <p class="text-2xl font-semibold text-gray-900">{{ total_calculations }}</p>
-                    <p class="text-xs text-gray-500">{{ user_calculations }} users, {{ guest_calculations }} guests</p>
-                </div>
+        <div class="mt-4">
+            <div class="flex items-center text-sm">
+                <span class="text-green-600 font-medium">+{{ monthly_users }}</span>
+                <span class="text-gray-500 ml-1">this month</span>
             </div>
         </div>
     </div>
 
-    {# 本月统计 #}
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="bg-white rounded-lg shadow-sm border p-6">
-            <h3 class="text-lg font-medium text-gray-900 mb-4">This Month</h3>
+    {# 指标卡片：模板统计 #}
+    <div class="bg-white rounded-lg shadow-sm border p-6">
+        <div class="flex items-center">
+            <div class="p-2 bg-green-100 rounded-lg">
+                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                    </path>
+                </svg>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Templates</p>
+                <p class="text-2xl font-semibold text-gray-900">{{ total_templates }}</p>
+            </div>
+        </div>
+        <div class="mt-4">
+            <div class="flex items-center text-sm">
+                <span class="text-green-600 font-medium">+{{ monthly_templates }}</span>
+                <span class="text-gray-500 ml-1">this month</span>
+            </div>
+        </div>
+    </div>
+
+    {# 指标卡片：树脂统计 #}
+    <div class="bg-white rounded-lg shadow-sm border p-6">
+        <div class="flex items-center">
+            <div class="p-2 bg-purple-100 rounded-lg">
+                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z">
+                    </path>
+                </svg>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Resin Types</p>
+                <p class="text-2xl font-semibold text-gray-900">{{ total_resins }}</p>
+            </div>
+        </div>
+        <div class="mt-4">
+            <div class="flex items-center text-sm">
+                <span class="text-gray-600 font-medium">{{ active_resins }}</span>
+                <span class="text-gray-500 ml-1">active</span>
+            </div>
+        </div>
+    </div>
+
+    {# 指标卡片：计算统计 #}
+    <div class="bg-white rounded-lg shadow-sm border p-6">
+        <div class="flex items-center">
+            <div class="p-2 bg-yellow-100 rounded-lg">
+                <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z">
+                    </path>
+                </svg>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Calculations</p>
+                <p class="text-2xl font-semibold text-gray-900">{{ total_calculations }}</p>
+            </div>
+        </div>
+        <div class="mt-4">
+            <div class="flex items-center text-sm">
+                <span class="text-green-600 font-medium">+{{ monthly_calculations }}</span>
+                <span class="text-gray-500 ml-1">this month</span>
+            </div>
+        </div>
+    </div>
+
+    {# 指标卡片：反馈统计 #}
+    <div class="bg-white rounded-lg shadow-sm border p-6">
+        <div class="flex items-center">
+            <div class="p-2 bg-red-100 rounded-lg">
+                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
+                    </path>
+                </svg>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Feedback</p>
+                <p class="text-2xl font-semibold text-gray-900">{{ total_feedback }}</p>
+            </div>
+        </div>
+        <div class="mt-4">
+            <div class="flex items-center text-sm">
+                <span class="text-orange-600 font-medium">{{ new_feedback }}</span>
+                <span class="text-gray-500 ml-1">new</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# 本月统计概览 #}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow-sm border p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">This Month</h3>
+        <div class="space-y-3">
+            <div class="flex justify-between">
+                <span class="text-gray-600">New Users</span>
+                <span class="font-medium">{{ monthly_users }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-600">New Templates</span>
+                <span class="font-medium">{{ monthly_templates }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-600">Calculations</span>
+                <span class="font-medium">{{ monthly_calculations }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-600">New Feedback</span>
+                <span class="font-medium">{{ monthly_feedback }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm border p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Quick Actions</h3>
+        <div class="space-y-3">
+            <a href="{% url 'calculator:admin_users' %}" class="block text-blue-600 hover:text-blue-800">
+                Manage Users →
+            </a>
+            <a href="{% url 'calculator:admin_all_templates' %}" class="block text-blue-600 hover:text-blue-800">
+                Manage Templates →
+            </a>
+            <a href="{% url 'calculator:admin_all_resins' %}" class="block text-blue-600 hover:text-blue-800">
+                Manage Resins →
+            </a>
+            <a href="{% url 'calculator:admin_feedback_list' %}" class="block text-blue-600 hover:text-blue-800">
+                Manage Feedback →
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm border p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Feedback by Type</h3>
+        <div class="space-y-3">
+            <div class="flex justify-between">
+                <span class="text-gray-600">Bug Reports</span>
+                <span class="font-medium">{{ feedback_by_type.bug }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-600">Feature Requests</span>
+                <span class="font-medium">{{ feedback_by_type.feature }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-600">Improvements</span>
+                <span class="font-medium">{{ feedback_by_type.improvement }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-600">General</span>
+                <span class="font-medium">{{ feedback_by_type.general }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm border p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">System Status</h3>
+        <div class="space-y-3">
+            <div class="flex items-center">
+                <div class="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
+                <span class="text-sm text-gray-600">System Online</span>
+            </div>
+            <div class="flex items-center">
+                <div class="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
+                <span class="text-sm text-gray-600">Database Connected</span>
+            </div>
+            <div class="flex items-center">
+                <div class="w-2 h-2 bg-green-400 rounded-full mr-2"></div>
+                <span class="text-sm text-gray-600">All Services Running</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# 最近活动网格 #}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    {# 最近用户 #}
+    <div class="bg-white rounded-lg shadow-sm border">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">Recent Users</h3>
+        </div>
+        <div class="p-6">
+            {% if recent_users %}
             <div class="space-y-3">
-                <div class="flex justify-between">
-                    <span class="text-sm text-gray-600">New Users</span>
-                    <span class="text-sm font-medium text-gray-900">{{ monthly_users }}</span>
+                {% for user in recent_users %}
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                            <span class="text-sm font-medium text-gray-600">{{ user.username|first|upper }}</span>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">{{ user.username }}</p>
+                            <p class="text-xs text-gray-500">{{ user.email }}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        {% if user.is_superuser %}
+                        <span
+                            class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800">
+                            Superuser
+                        </span>
+                        {% endif %}
+                        {% if user.is_staff %}
+                        <span
+                            class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                            Staff
+                        </span>
+                        {% endif %}
+                    </div>
                 </div>
-                <div class="flex justify-between">
-                    <span class="text-sm text-gray-600">New Calculations</span>
-                    <span class="text-sm font-medium text-gray-900">{{ monthly_calculations }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-sm text-gray-600">New Templates</span>
-                    <span class="text-sm font-medium text-gray-900">{{ monthly_templates }}</span>
-                </div>
+                {% endfor %}
             </div>
+            {% else %}
+            <p class="text-gray-500 text-sm">No recent users</p>
+            {% endif %}
         </div>
+    </div>
 
-        {# 快捷操作 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6">
-            <h3 class="text-lg font-medium text-gray-900 mb-4">Quick Actions</h3>
-            <div class="space-y-2">
-                <a href="{% url 'calculator:admin_users' %}" 
-                   class="block w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md">
-                    Manage Users
-                </a>
-                <a href="{% url 'calculator:admin_all_templates' %}" 
-                   class="block w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md">
-                    Manage Templates
-                </a>
-                <a href="{% url 'calculator:admin_all_resins' %}" 
-                   class="block w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md">
-                    Manage Resins
-                </a>
-                <a href="{% url 'calculator:admin_all_calculations' %}" 
-                   class="block w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md">
-                    View All Calculations
-                </a>
-            </div>
+    {# 最近计算 #}
+    <div class="bg-white rounded-lg shadow-sm border">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">Recent Calculations</h3>
         </div>
-
-        {# 系统信息 #}
-        <div class="bg-white rounded-lg shadow-sm border p-6">
-            <h3 class="text-lg font-medium text-gray-900 mb-4">System Info</h3>
+        <div class="p-6">
+            {% if recent_calculations %}
             <div class="space-y-3">
-                <div class="flex justify-between">
-                    <span class="text-sm text-gray-600">Staff Users</span>
-                    <span class="text-sm font-medium text-gray-900">{{ staff_users }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-sm text-gray-600">Superusers</span>
-                    <span class="text-sm font-medium text-gray-900">{{ superusers }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-sm text-gray-600">Active Templates</span>
-                    <span class="text-sm font-medium text-gray-900">{{ active_templates }}</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {# 最近活动 #}
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {# 最近注册用户 #}
-        <div class="bg-white rounded-lg shadow-sm border">
-            <div class="px-6 py-4 border-b border-gray-200">
-                <h3 class="text-lg font-medium text-gray-900">Recent Users</h3>
-            </div>
-            <div class="p-6">
-                {% if recent_users %}
-                    <div class="space-y-3">
-                        {% for user in recent_users %}
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center">
-                                <div class="flex-shrink-0 h-8 w-8">
-                                    <div class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center">
-                                        <span class="text-white text-xs font-medium">
-                                            {{ user.username|first|upper }}
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="ml-3">
-                                    <p class="text-sm font-medium text-gray-900">{{ user.username }}</p>
-                                    <p class="text-xs text-gray-500">{{ user.date_joined|date:"M d, Y" }}</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                {% if user.is_superuser %}
-                                <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
-                                    Super
-                                </span>
-                                {% elif user.is_staff %}
-                                <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
-                                    Staff
-                                </span>
-                                {% endif %}
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    <p class="text-gray-500 text-sm">No recent users</p>
-                {% endif %}
-            </div>
-        </div>
-
-        {# 最近计算记录 #}
-        <div class="bg-white rounded-lg shadow-sm border">
-            <div class="px-6 py-4 border-b border-gray-200">
-                <h3 class="text-lg font-medium text-gray-900">Recent Calculations</h3>
-            </div>
-            <div class="p-6">
-                {% if recent_calculations %}
-                    <div class="space-y-3">
-                        {% for calc in recent_calculations %}
-                        <div class="flex items-center justify-between">
-                            <div class="flex-1">
-                                <p class="text-sm font-medium text-gray-900">
-                                    {% if calc.project_name %}
-                                        {{ calc.project_name }}
-                                    {% else %}
-                                        Calculation #{{ calc.id }}
-                                    {% endif %}
-                                </p>
-                                <p class="text-xs text-gray-500">
-                                    {% if calc.user %}
-                                        by {{ calc.user.username }}
-                                    {% else %}
-                                        by Guest
-                                    {% endif %}
-                                    • {{ calc.created_at|date:"M d, H:i" }}
-                                </p>
-                            </div>
-                            <div class="text-right">
-                                <p class="text-sm text-gray-900">{{ calc.volume_ml|floatformat:1 }} ml</p>
-                                {% if calc.resin_type %}
-                                <p class="text-xs text-gray-500">{{ calc.resin_type.name }}</p>
-                                {% endif %}
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    <p class="text-gray-500 text-sm">No recent calculations</p>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-
-    {# 最近用户模板 #}
-    {% if recent_templates %}
-    <div class="mt-6">
-        <div class="bg-white rounded-lg shadow-sm border">
-            <div class="px-6 py-4 border-b border-gray-200">
-                <h3 class="text-lg font-medium text-gray-900">Recent User Templates</h3>
-            </div>
-            <div class="p-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {% for template in recent_templates %}
-                    <div class="border border-gray-200 rounded-lg p-4">
-                        <div class="flex items-center justify-between mb-2">
-                            <h4 class="text-sm font-medium text-gray-900">{{ template.name }}</h4>
-                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
-                                {{ template.get_template_type_display }}
-                            </span>
-                        </div>
-                        <p class="text-xs text-gray-500 mb-2">
-                            {{ template.length|floatformat:1 }} × {{ template.width|floatformat:1 }} × {{ template.height|floatformat:1 }} cm
+                {% for calc in recent_calculations %}
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">
+                            {% if calc.project_name %}
+                            {{ calc.project_name|truncatechars:25 }}
+                            {% else %}
+                            Calculation #{{ calc.id }}
+                            {% endif %}
                         </p>
                         <p class="text-xs text-gray-500">
-                            by {% if template.created_by %}{{ template.created_by.username }}{% else %}System{% endif %}
-                            • {{ template.created_at|date:"M d" }}
+                            {% if calc.user %}
+                            by {{ calc.user.username }}
+                            {% else %}
+                            by Guest
+                            {% endif %}
+                            • {{ calc.created_at|date:"M d, H:i" }}
                         </p>
+                        {% if calc.resin_type %}
+                        <p class="text-xs text-gray-500">{{ calc.resin_type.name }}</p>
+                        {% endif %}
                     </div>
-                    {% endfor %}
                 </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-gray-500 text-sm">No recent calculations</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {# 最近反馈 #}
+    <div class="bg-white rounded-lg shadow-sm border">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">Recent Feedback</h3>
+        </div>
+        <div class="p-6">
+            {% if recent_feedback %}
+            <div class="space-y-3">
+                {% for feedback in recent_feedback %}
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">
+                            {{ feedback.subject|truncatechars:30 }}
+                        </p>
+                        <p class="text-xs text-gray-500">
+                            {% if feedback.user %}
+                            by {{ feedback.user.username }}
+                            {% else %}
+                            by Anonymous
+                            {% endif %}
+                            • {{ feedback.created_at|date:"M d, H:i" }}
+                        </p>
+                        <div class="flex items-center space-x-2 mt-1">
+                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full 
+                                {% if feedback.feedback_type == 'bug' %}bg-red-100 text-red-800
+                                {% elif feedback.feedback_type == 'feature' %}bg-blue-100 text-blue-800
+                                {% elif feedback.feedback_type == 'improvement' %}bg-green-100 text-green-800
+                                {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                {{ feedback.get_feedback_type_display }}
+                            </span>
+                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full
+                                {% if feedback.priority == 'urgent' %}bg-red-100 text-red-800
+                                {% elif feedback.priority == 'high' %}bg-orange-100 text-orange-800
+                                {% elif feedback.priority == 'medium' %}bg-yellow-100 text-yellow-800
+                                {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                {{ feedback.get_priority_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-gray-500 text-sm">No recent feedback</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{# 最近用户模板 #}
+{% if recent_templates %}
+<div class="mt-6">
+    <div class="bg-white rounded-lg shadow-sm border">
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">Recent User Templates</h3>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {% for template in recent_templates %}
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-sm font-medium text-gray-900">{{ template.name }}</h4>
+                        <span
+                            class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                            {{ template.get_template_type_display }}
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-2">
+                        {{ template.length|floatformat:1 }} × {{ template.width|floatformat:1 }} × {{
+                        template.height|floatformat:1 }} cm
+                    </p>
+                    <p class="text-xs text-gray-500">
+                        by {% if template.created_by %}{{ template.created_by.username }}{% else %}System{% endif %}
+                        • {{ template.created_at|date:"M d" }}
+                    </p>
+                </div>
+                {% endfor %}
             </div>
         </div>
     </div>
-    {% endif %}
 </div>
-{% endblock content %}
+{% endif %}
+{% endblock admin_content %}

@@ -1,0 +1,177 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "🚀 启动项目",
+            "type": "shell",
+            "command": "docker",
+            "args": ["compose", "-f", "docker-compose.local.yml", "up", "-d"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "启动Django和PostgreSQL容器"
+        },
+        {
+            "label": "⏹️ 停止项目",
+            "type": "shell",
+            "command": "docker",
+            "args": ["compose", "-f", "docker-compose.local.yml", "down"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "停止并移除所有容器"
+        },
+        {
+            "label": "🔄 重启项目",
+            "type": "shell",
+            "command": "docker",
+            "args": ["compose", "-f", "docker-compose.local.yml", "restart"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "重启所有容器"
+        },
+        {
+            "label": "🔨 重新构建",
+            "type": "shell",
+            "command": "docker",
+            "args": ["compose", "-f", "docker-compose.local.yml", "build"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "重新构建Docker镜像"
+        },
+        {
+            "label": "📊 查看状态",
+            "type": "shell",
+            "command": "docker",
+            "args": ["compose", "-f", "docker-compose.local.yml", "ps"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "查看容器运行状态"
+        },
+        {
+            "label": "📝 查看日志",
+            "type": "shell",
+            "command": "docker",
+            "args": ["compose", "-f", "docker-compose.local.yml", "logs", "-f"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "实时查看容器日志"
+        },
+        {
+            "label": "🗄️ 初始化数据",
+            "type": "shell",
+            "command": "docker",
+            "args": ["compose", "-f", "docker-compose.local.yml", "exec", "django", "python", "manage.py", "load_sample_data"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "加载示例数据到数据库",
+            "dependsOn": "🚀 启动项目"
+        },
+        {
+            "label": "👤 创建超级用户",
+            "type": "shell",
+            "command": "docker",
+            "args": ["compose", "-f", "docker-compose.local.yml", "exec", "django", "python", "manage.py", "createsuperuser"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "创建Django超级用户",
+            "dependsOn": "🚀 启动项目"
+        },
+        {
+            "label": "🌐 打开主页",
+            "type": "shell",
+            "command": "open",
+            "args": ["http://localhost:8000/"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "在浏览器中打开项目主页"
+        },
+        {
+            "label": "⚙️ 打开管理后台",
+            "type": "shell",
+            "command": "open",
+            "args": ["http://localhost:8000/admin/"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "在浏览器中打开Django管理后台"
+        }
+    ]
+}

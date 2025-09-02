@@ -1,0 +1,128 @@
+{% extends "calculator/base.html" %}
+
+{% block title %}{% block admin_title %}Admin Panel{% endblock admin_title %}{% endblock title %}
+
+{% block content %}
+<div class="flex h-screen bg-gray-100">
+    {# 左侧导航栏 #}
+    <div class="w-64 bg-white shadow-lg">
+        {# 导航头部 #}
+        <div class="px-6 py-4 border-b border-gray-200">
+            <h1 class="text-xl font-bold text-gray-900">Admin Panel</h1>
+            <p class="text-sm text-gray-600">System Management</p>
+        </div>
+
+        {# 导航菜单 #}
+        <nav class="mt-6">
+            <div class="px-3">
+                <h3 class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    Dashboard
+                </h3>
+                <a href="{% url 'calculator:admin_dashboard' %}"
+                    class="group flex items-center px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-50 hover:text-gray-900 {% if request.resolver_match.url_name == 'admin_dashboard' %}bg-blue-50 border-r-2 border-blue-500 text-blue-900{% endif %}">
+                    <svg class="mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 {% if request.resolver_match.url_name == 'admin_dashboard' %}text-blue-500{% endif %}"
+                        fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z">
+                        </path>
+                    </svg>
+                    Dashboard
+                </a>
+            </div>
+
+            <div class="px-3 mt-6">
+                <h3 class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    Management
+                </h3>
+                <a href="{% url 'calculator:admin_users' %}"
+                    class="group flex items-center px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-50 hover:text-gray-900 {% if request.resolver_match.url_name == 'admin_users' %}bg-blue-50 border-r-2 border-blue-500 text-blue-900{% endif %}">
+                    <svg class="mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 {% if request.resolver_match.url_name == 'admin_users' %}text-blue-500{% endif %}"
+                        fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z">
+                        </path>
+                    </svg>
+                    Users
+                </a>
+                <a href="{% url 'calculator:admin_all_templates' %}"
+                    class="group flex items-center px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-50 hover:text-gray-900 {% if request.resolver_match.url_name == 'admin_all_templates' %}bg-blue-50 border-r-2 border-blue-500 text-blue-900{% endif %}">
+                    <svg class="mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 {% if request.resolver_match.url_name == 'admin_all_templates' %}text-blue-500{% endif %}"
+                        fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    Templates
+                </a>
+                <a href="{% url 'calculator:admin_all_resins' %}"
+                    class="group flex items-center px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-50 hover:text-gray-900 {% if request.resolver_match.url_name == 'admin_all_resins' %}bg-blue-50 border-r-2 border-blue-500 text-blue-900{% endif %}">
+                    <svg class="mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 {% if request.resolver_match.url_name == 'admin_all_resins' %}text-blue-500{% endif %}"
+                        fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2a2 2 0 002-2V5a1 1 0 100-2H3zm11.5 4.5a.5.5 0 00-1 0V8a.5.5 0 001 0V7.5zm-2.5.5a.5.5 0 01.5-.5h1a.5.5 0 010 1h-1a.5.5 0 01-.5-.5zm2.5 2.5a.5.5 0 00-1 0V11a.5.5 0 001 0v-.5z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    Resins
+                </a>
+                <a href="{% url 'calculator:admin_all_calculations' %}"
+                    class="group flex items-center px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-50 hover:text-gray-900 {% if request.resolver_match.url_name == 'admin_all_calculations' %}bg-blue-50 border-r-2 border-blue-500 text-blue-900{% endif %}">
+                    <svg class="mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 {% if request.resolver_match.url_name == 'admin_all_calculations' %}text-blue-500{% endif %}"
+                        fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 2a1 1 0 000 2h6a1 1 0 100-2H7zm6 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-3 3a1 1 0 100 2h.01a1 1 0 100-2H10zm-4 1a1 1 0 011-1h.01a1 1 0 110 2H7a1 1 0 01-1-1zm1-4a1 1 0 100 2h.01a1 1 0 100-2H7zm2 0a1 1 0 100 2h.01a1 1 0 100-2H9zm2 0a1 1 0 100 2h.01a1 1 0 100-2H11z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    Calculations
+                </a>
+                <a href="{% url 'calculator:admin_feedback_list' %}"
+                    class="group flex items-center px-3 py-2 text-sm font-medium text-gray-700 rounded-md hover:bg-gray-50 hover:text-gray-900 {% if request.resolver_match.url_name == 'admin_feedback_list' %}bg-blue-50 border-r-2 border-blue-500 text-blue-900{% endif %}">
+                    <svg class="mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 {% if request.resolver_match.url_name == 'admin_feedback_list' %}text-blue-500{% endif %}"
+                        fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    Feedback
+                </a>
+            </div>
+
+            {# 系统信息 #}
+            <div class="px-3 mt-6">
+                <h3 class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    System Info
+                </h3>
+                <div class="px-3 py-2 text-sm text-gray-600">
+                    <div class="flex justify-between mb-1">
+                        <span>Staff Users</span>
+                        <span class="font-medium">{{ staff_users|default:0 }}</span>
+                    </div>
+                    <div class="flex justify-between mb-1">
+                        <span>Superusers</span>
+                        <span class="font-medium">{{ superusers|default:0 }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Active Templates</span>
+                        <span class="font-medium">{{ active_templates|default:0 }}</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    {# 右侧内容区域 #}
+    <div class="flex-1 overflow-auto">
+        <div class="p-8">
+            {# 页面头部 #}
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">{% block page_title %}Admin Panel{% endblock page_title %}
+                </h1>
+                <p class="mt-2 text-gray-600">{% block page_description %}System management and administration
+                    {% endblock page_description %}</p>
+            </div>
+
+            {# 页面内容 #}
+            {% block admin_content %}{% endblock admin_content %}
+        </div>
+    </div>
+</div>
+{% endblock content %}

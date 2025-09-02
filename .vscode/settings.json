@@ -1,0 +1,72 @@
+{
+    "python.defaultInterpreterPath": "./venv/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": false,
+    "python.linting.flake8Enabled": false,
+    "python.linting.ruffEnabled": false,
+    "python.formatting.provider": "black",
+    "python.sortImports.args": [
+        "--profile",
+        "black"
+    ],
+    "files.associations": {
+        "*.py": "python",
+        "*.html": "django-html",
+        "*.css": "css",
+        "*.js": "javascript",
+        "*.yml": "yaml",
+        "*.yaml": "yaml",
+        "*.toml": "toml",
+        "*.md": "markdown"
+    },
+    "emmet.includeLanguages": {
+        "django-html": "html",
+        "html": "html"
+    },
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        "**/venv": true,
+        "**/.env": true,
+        "**/.env.*": true,
+        "**/node_modules": true,
+        "**/staticfiles": true,
+        "**/media": true,
+        "**/logs": true,
+        "**/.git": true
+    },
+    "search.exclude": {
+        "**/venv": true,
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        "**/staticfiles": true,
+        "**/media": true,
+        "**/logs": true
+    },
+    "python.analysis.extraPaths": [
+        "./resin",
+        "./config"
+    ],
+    "python.analysis.autoImportCompletions": true,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+    },
+    "terminal.integrated.defaultProfile.osx": "zsh",
+    "terminal.integrated.cwd": "${workspaceFolder}",
+    "docker.commands.attach": "docker compose -f docker-compose.local.yml exec ${containerName} /bin/bash",
+    "docker.commands.build": "docker compose -f docker-compose.local.yml build",
+    "docker.commands.up": "docker compose -f docker-compose.local.yml up -d",
+    "docker.commands.down": "docker compose -f docker-compose.local.yml down",
+    "files.watcherExclude": {
+        "**/venv/**": true,
+        "**/__pycache__/**": true,
+        "**/staticfiles/**": true,
+        "**/media/**": true,
+        "**/logs/**": true,
+        "**/.git/**": true
+    },
+    "containers.commands.build": "docker compose -f docker-compose.local.yml build",
+    "containers.commands.attach": "docker compose -f docker-compose.local.yml exec ${containerName} /bin/bash"
+}
