@@ -1,20 +1,49 @@
+<!--
+树脂计算器首页模板
+===================
+
+功能说明：
+- 树脂体积计算器主页面
+- 包含英雄区域、功能介绍、计算器表单、结果展示
+- 集成Alpine.js实现动态交互
+- 支持AJAX计算和模板加载
+- 包含FAQ、用户证言、品牌展示等营销内容
+
+技术特性：
+- 响应式设计，支持移动端
+- TailwindCSS样式框架
+- Alpine.js轻量级前端框架
+- Django模板继承
+- SEO优化（结构化数据、元标签）
+-->
+
 {% extends 'calculator/base.html' %}
 {% load static %}
 
-{% block title %}Resin Calculator - Calculate Perfect Amounts{% endblock %}
+{# SEO优化：页面标题，包含核心关键词 #}
+{% block title %}Free Resin Calculator - Epoxy & UV Resin Volume Calculator | Professional Tool{% endblock %}
 
+{# SEO优化：页面描述，突出免费和核心功能 #}
+{% block description %}Professional free resin volume calculator for epoxy, UV resin projects. Calculate exact amounts for jewelry, bookmarks, coasters. No registration required.{% endblock %}
+
+{# SEO优化：关键词列表，覆盖主要搜索词 #}
+{% block keywords %}free resin calculator, epoxy calculator, UV resin calculator, volume calculator, resin crafts, jewelry making, bookmarks, coasters, DIY projects, mold calculator{% endblock %}
+
+{# 页面专用CSS样式 #}
 {% block extra_css %}
 <style>
+    /* 计数器动画效果 */
     .counter-animation {
         animation: countUp 2s ease-out;
     }
     
+    /* 计数器向上滑入动画 */
     @keyframes countUp {
         from { opacity: 0; transform: translateY(20px); }
         to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 新增动画效果 */
+    /* 淡入向上动画：元素从下方滑入并淡入显示 */
     @keyframes fade-in-up {
         from {
             opacity: 0;
@@ -26,6 +55,7 @@
         }
     }
 
+    /* 渐变背景动画：创建流动的渐变效果 */
     @keyframes gradient {
         0%, 100% {
             background-size: 200% 200%;
@@ -37,6 +67,7 @@
         }
     }
 
+    /* 浮动动画：元素上下轻微浮动效果 */
     @keyframes float {
         0%, 100% {
             transform: translateY(0px);
@@ -46,76 +77,88 @@
         }
     }
 
+    /* 淡入向上动画类：应用于需要延迟显示的元素 */
     .animate-fade-in-up {
         animation: fade-in-up 0.8s ease-out forwards;
-        opacity: 0;
+        opacity: 0; /* 初始透明，等待动画触发 */
     }
 
+    /* 渐变文字动画类：创建彩色流动文字效果 */
     .animate-gradient {
-        background: linear-gradient(-45deg, #3b82f6, #8b5cf6, #3b82f6, #8b5cf6);
+        background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
         background-size: 400% 400%;
-        animation: gradient 3s ease infinite;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        animation: gradient 4s ease infinite;
+        -webkit-background-clip: text; /* WebKit浏览器文字裁剪 */
+        -webkit-text-fill-color: transparent; /* WebKit浏览器文字透明 */
+        background-clip: text; /* 标准文字裁剪 */
     }
 
+    /* 浮动动画类：应用于需要浮动效果的元素 */
     .animate-float {
         animation: float 3s ease-in-out infinite;
     }
 
     /* 卡片悬浮效果增强 */
+    /* 卡片悬停效果：鼠标悬停时轻微上浮并增强阴影 */
     .card-hover {
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: all 0.3s ease; /* 平滑过渡效果 */
     }
 
     .card-hover:hover {
-        transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        transform: translateY(-4px); /* 向上移动4px */
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); /* 增强阴影效果 */
     }
 
-    /* 隐藏下拉框默认箭头，避免与自定义箭头重复 */
+    /* 下拉框样式优化：移除默认箭头，使用自定义SVG箭头 */
     select {
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
+        -webkit-appearance: none; /* 移除WebKit默认样式 */
+        -moz-appearance: none; /* 移除Firefox默认样式 */
+        appearance: none; /* 移除标准默认样式 */
+        /* 自定义下拉箭头：使用SVG图标 */
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat; /* 不重复背景图 */
+        background-position: right 12px center; /* 箭头位置：右侧12px，垂直居中 */
+        background-size: 16px; /* 箭头大小16px */
+        padding-right: 40px; /* 右侧内边距，为箭头留出空间 */
+    }
+
+    /* 聚焦状态：隐藏自定义箭头，避免与浏览器默认行为冲突 */
+    select:focus {
         background-image: none;
     }
 
-    /* 确保自定义箭头正确显示 */
+    /* IE浏览器兼容：隐藏IE默认的下拉箭头 */
     select::-ms-expand {
         display: none;
     }
 </style>
 {% endblock %}
 
-{% block description %}Professional resin volume calculator for epoxy, UV resin, and polyurethane projects. Free tool with project templates for jewelry, bookmarks, coasters, and crafts. Calculate volume, weight, and material costs with metric and imperial unit support.{% endblock description %}
-
-{% block keywords %}resin volume calculator, epoxy calculator, UV resin calculator, resin crafts calculator, jewelry making calculator, epoxy volume, resin weight calculator, casting calculator, DIY resin projects, resin cost calculator{% endblock keywords %}
-
-
+{# ==================== 页面内容开始 ==================== #}
 {% block content %}
-{# 结构化数据标记 #}
+
+{# SEO优化：JSON-LD结构化数据标记，帮助搜索引擎理解页面内容 #}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Resin Volume Calculator",
-  "description": "Professional resin volume calculator for epoxy, UV resin, and polyurethane projects",
+  "@type": "WebApplication", 
+  "name": "Free Resin Volume Calculator",
+  "description": "Professional free resin volume calculator for epoxy, UV resin, and polyurethane projects. Calculate exact amounts for jewelry, bookmarks, coasters, and DIY crafts.",
   "url": "{{ request.build_absolute_uri }}",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "UtilitiesApplication", 
   "operatingSystem": "Web Browser",
   "offers": {
     "@type": "Offer",
-    "price": "0",
+    "price": "0", 
     "priceCurrency": "USD"
   },
   "featureList": [
-    "Volume calculation for resin projects",
-    "Weight and cost estimation",
-    "Project templates for common crafts",
-    "Metric and imperial unit support",
-    "Calculation history tracking"
+    "Free resin volume calculation for all projects", 
+    "Epoxy and UV resin weight estimation",
+    "Project templates for jewelry, bookmarks, coasters",
+    "Metric and imperial unit conversion", 
+    "No registration required - instant calculations",
+    "Professional accuracy for DIY and commercial use"
   ],
   "audience": {
     "@type": "Audience",
@@ -124,10 +167,12 @@
 }
 </script>
 
-{# Hero Section #}
+{# ==================== 英雄区域 ==================== #}
+{# 功能：页面主要视觉区域，包含标题、描述、行动按钮和视觉元素 #}
 <section class="mb-12">
     <div class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 rounded-3xl p-8 md:p-12 border border-blue-100">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            {# 左侧：文字内容区域 #}
             <div>
                 <div class="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-800 text-sm font-medium rounded-full mb-4">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -136,15 +181,15 @@
                     Free Professional Tool
                 </div>
                 <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight animate-fade-in-up">
-                    Perfect Resin 
+                    Free Resin Calculator for 
                     <span class="animate-gradient">
-                        Calculations
+                        Epoxy & UV Resin
                     </span>
-                    Every Time
+                    Projects
                 </h1>
                 <p class="text-xl text-gray-600 mb-8 leading-relaxed animate-fade-in-up" style="animation-delay: 0.2s;">
-                    Calculate exact volume, weight, and costs for epoxy, UV resin, and polyurethane projects. 
-                    Trusted by thousands of makers worldwide.
+                    Professional resin volume calculator for jewelry making, bookmarks, coasters, and DIY crafts. 
+                    Calculate exact amounts needed and avoid waste. Free to use, no registration required.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style="animation-delay: 0.4s;">
                     <a href="#calculator" class="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 hover:scale-105">
@@ -172,7 +217,7 @@
                             <svg class="w-20 h-20 text-blue-600 mx-auto mb-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                             </svg>
-                            <div class="text-2xl font-bold text-gray-900 counter" data-target="10000">0</div>
+                            <div class="text-2xl font-bold text-gray-900 counter" data-target="9999">0</div>
                             <div class="text-sm text-gray-600">Calculations Made</div>
                         </div>
                     </div>
@@ -191,8 +236,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                 </svg>
             </div>
-            <h3 class="text-xl font-semibold text-gray-900 mb-3">Precise Calculations</h3>
-            <p class="text-gray-600 leading-relaxed">Calculate exact volume, weight, and material costs for any resin project with professional accuracy.</p>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Precise Volume Calculations</h3>
+            <p class="text-gray-600 leading-relaxed">Calculate exact resin volume needed for molds, jewelry, bookmarks, and coasters. Prevent waste and save money with accurate measurements.</p>
         </div>
         
         <div class="bg-white rounded-xl p-6 shadow-sm border card-hover animate-fade-in-up" style="animation-delay: 1.0s;">
@@ -217,7 +262,7 @@
     </div>
 </section>
 
-<div class="grid grid-cols-1 lg:grid-cols-5 gap-8" id="calculator">
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-8" id="calculator" x-data="{ calculating: false, showError: false, errorMessage: '' }">
     {# 计算器主表单区域：包含项目名称、模板选择、单位制与尺寸输入、树脂类型与备注、提交按钮 #}
     <div class="lg:col-span-3">
         <div class="bg-white rounded-2xl shadow-xl border p-8 card-hover animate-fade-in-up" style="animation-delay: 1.4s;">
@@ -225,17 +270,21 @@
                 <div class="flex-shrink-0 mr-4">
                     <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg animate-float">
                         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 002 2v14a2 2 0 002 2z"></path>
                         </svg>
                     </div>
                 </div>
                 <div>
-                    <h2 class="text-3xl font-bold text-gray-900">Resin Calculator</h2>
-                    <p class="text-gray-600 mt-2">Enter your project details below to get precise calculations</p>
+                    <h2 class="text-3xl font-bold text-gray-900">Free Epoxy Resin Volume Calculator</h2>
+                    <p class="text-gray-600 mt-2">Enter your mold dimensions to calculate exact resin amounts needed for your project</p>
                 </div>
             </header>
             
-            <form id="calculator-form" method="post" x-data="{ calculating: false, showError: false, errorMessage: '' }" class="space-y-6">
+            <form method="post" class="space-y-8" id="calculator-form"
+                  hx-post="{% url 'calculator:save_calculation' %}"
+                  hx-trigger="submit"
+                  hx-target="#result-section"
+                  hx-swap="innerHTML">
                 {% csrf_token %}
                 {# 项目名称输入 #}
                 <div class="group">
@@ -1866,11 +1915,20 @@ function calculateVolume() {
     const form = document.getElementById('calculator-form');
     const formData = new FormData(form);
     
-    // 设置计算状态
-    const alpineData = Alpine.$data(form);
-    if (alpineData) {
-        alpineData.calculating = true;
-        alpineData.showError = false;
+    // 设置计算状态 - 查找包含Alpine.js数据的父元素
+    const alpineContainer = document.querySelector('[x-data]');
+    let alpineData = null;
+    
+    if (alpineContainer && Alpine) {
+        try {
+            alpineData = Alpine.$data(alpineContainer);
+            if (alpineData) {
+                alpineData.calculating = true;
+                alpineData.showError = false;
+            }
+        } catch (error) {
+            console.log('Alpine.js数据获取失败:', error);
+        }
     }
     
     // 发送AJAX请求
@@ -1895,17 +1953,23 @@ function calculateVolume() {
             // 暂时移除Recent Calculations的动态刷新，避免页面刷新
             // 用户可以手动刷新页面查看最新的计算历史
         } else {
-            alpineData.showError = true;
-            alpineData.errorMessage = data.error || '计算过程中发生错误';
+            if (alpineData) {
+                alpineData.showError = true;
+                alpineData.errorMessage = data.error || '计算过程中发生错误';
+            }
         }
     })
     .catch(error => {
         console.error('计算请求错误:', error);
-        alpineData.showError = true;
-        alpineData.errorMessage = '网络连接错误，请稍后重试';
+        if (alpineData) {
+            alpineData.showError = true;
+            alpineData.errorMessage = '网络连接错误，请稍后重试';
+        }
     })
     .finally(() => {
-        alpineData.calculating = false;
+        if (alpineData) {
+            alpineData.calculating = false;
+        }
     });
 };
 

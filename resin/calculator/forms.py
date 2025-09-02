@@ -5,6 +5,7 @@
 - CalculatorForm: 计算器输入表单，支持公制/英制输入，clean() 中将英制统一转换为公制存储
 - ResinTypeForm: 树脂类型的增改表单
 - ProjectTemplateForm: 项目模板的增改表单
+- UserFeedbackForm: 用户反馈表单
 
 注意：仅负责输入校验与字段渲染，不包含业务逻辑。
 """
@@ -20,7 +21,6 @@ class CalculatorForm(forms.Form):
     UNIT_CHOICES = [
         ('metric', _('cm')),
         ('imperial', _('inches')),
-        ('imperial', 'inches'),
     ]
     
     # 项目信息
@@ -205,66 +205,68 @@ class ProjectTemplateForm(forms.ModelForm):
         }
 
 
-class UserFeedbackForm(forms.ModelForm):
+class UserFeedbackForm(forms.Form):
     """用户反馈表单"""
+    email = forms.EmailField(
+        label='邮箱',
+        max_length=254,
+        widget=forms.EmailInput(attrs={
+            'class': 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent',
+            'placeholder': '您的邮箱地址'
+        })
+    )
     
-    class Meta:
-        model = UserFeedback
-        fields = ['email', 'subject', 'feedback_type', 'description', 
-                 'steps_to_reproduce', 'expected_behavior', 'actual_behavior']
-        
-        widgets = {
-            'email': forms.EmailInput(attrs={
-                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
-                'placeholder': 'your.email@example.com'
-            }),
-            'subject': forms.TextInput(attrs={
-                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
-                'placeholder': 'Brief description of your feedback'
-            }),
-            'feedback_type': forms.Select(attrs={
-                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'
-            }),
-            'description': forms.Textarea(attrs={
-                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
-                'rows': 4,
-                'placeholder': 'Please provide detailed information about your feedback...'
-            }),
-            'steps_to_reproduce': forms.Textarea(attrs={
-                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
-                'rows': 3,
-                'placeholder': 'Step 1: ...\nStep 2: ...\nStep 3: ...'
-            }),
-            'expected_behavior': forms.Textarea(attrs={
-                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
-                'rows': 2,
-                'placeholder': 'What did you expect to happen?'
-            }),
-            'actual_behavior': forms.Textarea(attrs={
-                'class': 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500',
-                'rows': 2,
-                'placeholder': 'What actually happened?'
-            }),
-        }
+    subject = forms.CharField(
+        label='主题',
+        max_length=200,
+        widget=forms.TextInput(attrs={
+            'class': 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent',
+            'placeholder': '反馈主题'
+        })
+    )
     
-    def __init__(self, *args, **kwargs):
-        self.user = kwargs.pop('user', None)
-        super().__init__(*args, **kwargs)
-        
-        # 如果用户已登录，预填邮箱并设为只读
-        if self.user and self.user.is_authenticated:
-            self.fields['email'].initial = self.user.email
-            if self.user.email:
-                self.fields['email'].widget.attrs['readonly'] = True
-                self.fields['email'].help_text = "Using your account email"
+    message = forms.CharField(
+        label='消息内容',
+        widget=forms.Textarea(attrs={
+            'class': 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent',
+            'placeholder': '请详细描述您的问题或建议...',
+            'rows': 6
+        })
+    )
     
-    def save(self, commit=True):
-        feedback = super().save(commit=False)
+    # 蜜罐字段 - 对用户隐藏，机器人可能会填写
+    honeypot = forms.CharField(
+        required=False,
+        widget=forms.TextInput(attrs={
+            'style': 'display:none !important;',
+            'tabindex': '-1',
+            'autocomplete': 'off'
+        })
+    )
+    
+    def clean_honeypot(self):
+        """验证蜜罐字段，如果有内容说明是机器人"""
+        honeypot = self.cleaned_data.get('honeypot')
+        if honeypot:
+            raise forms.ValidationError('检测到自动提交，请重试')
+        return honeypot
+    
+    def clean_message(self):
+        """清理和验证消息内容"""
+        message = self.cleaned_data.get('message')
+        if not message:
+            raise forms.ValidationError('消息内容不能为空')
         
-        # 设置用户关联
-        if self.user and self.user.is_authenticated:
-            feedback.user = self.user
+        # 检查垃圾内容
+        spam_keywords = ['viagra', 'casino', 'lottery', 'winner', 'click here', 'free money']
+        message_lower = message.lower()
         
-        if commit:
-            feedback.save()
-        return feedback
+        for keyword in spam_keywords:
+            if keyword in message_lower:
+                raise forms.ValidationError('消息内容包含不当内容，请重新编写')
+        
+        # 检查重复字符
+        if len(set(message)) < len(message) * 0.3:  # 如果唯一字符少于30%
+            raise forms.ValidationError('消息内容异常，请提供有意义的反馈')
+        
+        return message.strip()
